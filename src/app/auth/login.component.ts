@@ -21,8 +21,6 @@ export class LoginComponent {
   // Solo la compilación de Vercel usa este modo; el login local sigue habilitado.
   readonly isVisualPreview = environment.visualPreview;
 
-  readonly logoUrl = '/assets/LOGO-WEB-IST.webp';
-
   readonly form = this.fb.nonNullable.group({
     identifier: ['', [Validators.required]],
     password: ['', [Validators.required, Validators.minLength(6)]],

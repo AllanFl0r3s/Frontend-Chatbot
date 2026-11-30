@@ -1,10 +1,14 @@
 <section class="login">
   <div class="login__frame">
     <div class="login__brand">
-      <div class="brand-logo">
-        <img [src]="logoUrl" alt="Logo de la empresa" />
+      <div class="brand-visual">
+        <img class="brand-image" src="assets/somos-istmania.png" alt="Somos Istmania: distribución y logística" />
       </div>
-      <h1>Bienvenido</h1>
+      <div class="brand-caption">
+        <span class="brand-label">Asistente comercial</span>
+        <h1>La información de tu ruta,<br />en un solo lugar.</h1>
+        <p>Consulta productos, ventas y cartera para preparar tu próxima visita.</p>
+      </div>
     </div>
 
     <div class="login__panel">
@@ -43,7 +47,8 @@
               type="button"
               class="eye-button"
               (click)="showPassword = !showPassword"
-              aria-label="Mostrar contraseña"
+              [attr.aria-label]="showPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.aria-pressed]="showPassword"
             >
               <svg *ngIf="!showPassword" viewBox="0 0 24 24" class="eye-icon">
                 <path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-2a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" />
@@ -64,10 +69,14 @@
           {{ errorMessage }}
         </p>
       </form>
-      <p *ngIf="!isVisualPreview"><a routerLink="/forgot-password">Olvidé mi contraseña</a></p>
-      <p *ngIf="!isVisualPreview">¿No tienes cuenta? <a routerLink="/register">Crear cuenta</a></p>
+      <div class="account-help" *ngIf="!isVisualPreview">
+        <a class="recovery-link" routerLink="/forgot-password">Olvidé mi contraseña</a>
+        <div class="register-prompt">
+          <span>¿No tienes cuenta?</span>
+          <a class="register-link" routerLink="/register">Crear cuenta <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="login__glow"></div>
 </section>
