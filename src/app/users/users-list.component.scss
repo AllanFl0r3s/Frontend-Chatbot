@@ -2,6 +2,7 @@
 .roles-list {
   display: grid;
   gap: 1.5rem;
+  min-width: 0;
 }
 
 .section-header {
@@ -85,7 +86,19 @@
 
 table {
   width: 100%;
+  min-width: 1000px;
+  table-layout: fixed;
   border-collapse: collapse;
+}
+
+// Los textos largos se ajustan a la columna; el desplazamiento queda dentro de la tabla.
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
 }
 
 thead {
@@ -94,10 +107,22 @@ thead {
 
 th,
 td {
-  padding: 1rem;
+  padding: 0.9rem 0.75rem;
   text-align: left;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
 }
+
+// Mantiene Editar y Eliminar accesibles cuando la pantalla requiere desplazamiento.
+.actions-column {
+  position: sticky;
+  right: 0;
+  background: var(--card);
+  box-shadow: -1px 0 var(--line);
+}
+th.actions-column { background: #f3eee8; }
 
 tbody tr {
   border-bottom: 1px solid var(--line);
@@ -109,8 +134,9 @@ tbody tr:last-child {
 
 .actions {
   display: flex;
-  gap: 0.6rem;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: stretch;
 }
 
 .ghost,
@@ -325,14 +351,6 @@ tbody tr:last-child {
   .admin-main-button {
     flex: 1 1 auto;
     min-width: 140px;
-  }
-
-  .table-card {
-    overflow-x: auto;
-  }
-
-  table {
-    min-width: 760px;
   }
 
   .form-grid {
