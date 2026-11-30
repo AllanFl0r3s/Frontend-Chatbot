@@ -35,4 +35,36 @@ describe('Acceso guiado a la cartera de la ruta asignada', () => {
     expect(api.sendMessage).toHaveBeenCalledTimes(1);
     pending.error({}); expect(chat.sending()).toBeFalse();
   });
+
+  it('el menú automático sigue al saludo sin inventar mensajes del usuario y conserva el borrador', () => {
+    api.sendMessage.and.returnValue(of({ reply: 'Menú principal del servidor', followUp: 'Selecciona una opción' }));
+    chat.input = 'Consulta pendiente';
+    chat.showMainMenu();
+    expect(api.sendMessage.calls.allArgs()).toEqual([['menu']]);
+    expect(chat.messages().map(message => message.from)).toEqual(['bot', 'bot', 'bot']);
+    expect(chat.messages().at(-2)?.text).toBe('Menú principal del servidor');
+    expect(chat.input).toBe('Consulta pendiente');
+    expect(chat.sending()).toBeFalse();
+  });
+
+  it('un fallo al cargar el menú conserva el saludo y permite reintentar', () => {
+    api.sendMessage.and.returnValue(throwError(() => new Error('Sin conexión')));
+    chat.showMainMenu();
+    expect(chat.messages().length).toBe(1);
+    expect(chat.error()).toContain('reintentar');
+    expect(chat.sending()).toBeFalse();
+    api.sendMessage.and.returnValue(of({ reply: 'Menú recuperado' }));
+    chat.showMainMenu();
+    expect(chat.messages().at(-1)?.text).toBe('Menú recuperado');
+    expect(chat.error()).toBeNull();
+  });
+
+  it('el menú pendiente bloquea un segundo inicio y consultas simultáneas de cartera', () => {
+    const pending = new Subject<{ reply: string }>();
+    api.sendMessage.and.returnValue(pending);
+    chat.showMainMenu(); chat.showMainMenu(); chat.viewWallet();
+    expect(api.sendMessage).toHaveBeenCalledTimes(1);
+    pending.next({ reply: 'Menú' }); pending.complete();
+    expect(chat.sending()).toBeFalse();
+  });
 });

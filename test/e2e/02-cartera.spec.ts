@@ -6,6 +6,9 @@ test('vendedor entra, consulta su cartera, identifica pulpería y cierra sesión
   await page.locator('input[type="password"]').fill('SoloPruebaCI-2026!');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page).toHaveURL(/\/chat$/);
+  await expect(page.locator('.msg:not(.me) .text').last()).toContainText('Stock disponibles');
+  await expect(page.locator('.msg.me')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Eliminar', exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Consultar mi cartera', exact: true }).click();
   await expect(page.locator('.msg:not(.me) .text').last()).toContainText('Saldo pendiente: L 3,200.00');
   const composer = page.getByPlaceholder('Escribe tu mensaje… (máx 300)');

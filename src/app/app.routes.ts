@@ -33,6 +33,10 @@ export const routes: Routes = [
 
   // Consulta estructurada: usa el mismo JWT que el chat; el backend valida el acceso a rutas.
   {
+    path: 'metrics', canActivate: [authGuard], title: 'Métricas de compras | Istmania',
+    loadComponent: () => import('./metrics/metrics.component').then(m => m.MetricsComponent),
+  },
+  {
     path: 'visits',
     canActivate: [authGuard],
     title: 'Consulta de visitas | Chatbot',

@@ -7,6 +7,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
   padding: 1.5rem 2.5rem;
   border-bottom: 1px solid var(--line);
   background: rgba(255, 255, 255, 0.75);
@@ -42,11 +44,14 @@
 
 .shell__actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
 }
 
 .user-pill {
+  overflow-wrap: anywhere;
+  min-width: 0;
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
   background: rgba(15, 106, 106, 0.12);
