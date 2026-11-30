@@ -29,7 +29,7 @@ export class ChatComponent implements OnInit {
   messages = signal<Msg[]>([
     {
       from: 'bot',
-      text: 'Hola. Soy tu Bot 🤖 de asistencia Istmania en que puedo ayudarte?',
+      text: 'Hola. Soy tu bot 🤖 de asistencia Istmania. ¿En qué puedo ayudarte?',
       at: new Date(),
     },
   ]);
@@ -75,6 +75,14 @@ export class ChatComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // Usa el nombre de la sesión actual y conserva un saludo válido si no está disponible.
+    const name = this.auth.user()?.nombre;
+    const greeting = typeof name === 'string' && name.trim() ? `Hola, ${name.trim()}.` : 'Hola.';
+    this.messages.update(messages => [{
+      ...messages[0],
+      text: `${greeting} Soy tu bot 🤖 de asistencia Istmania. ¿En qué puedo ayudarte?`,
+    }, ...messages.slice(1)]);
+
     if (isPlatformBrowser(this.platformId)) {
       const rawUser = localStorage.getItem('manda_user');
 
