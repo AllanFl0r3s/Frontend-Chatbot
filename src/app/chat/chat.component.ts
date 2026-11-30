@@ -11,7 +11,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../core/auth.service';
-import { ChatApiService } from './chat-api.service';
+import { ChatApiService, ChatReply } from './chat-api.service';
 import { EMPTY, concatMap, defer, finalize, tap } from 'rxjs';
 
 type Msg = { from: 'user' | 'bot'; text: string; at: Date };
@@ -38,10 +38,7 @@ export class ChatComponent implements OnInit {
   sending = signal(false);
   error = signal<string | null>(null);
 
-  menuIndex: number | null = null;
-  private pressTimer: any;
-
-  showCompanyProfile = signal(false);
+showCompanyProfile = signal(false);
   isAdmin = false;
   isEditingCompanyProfile = false;
 
@@ -94,6 +91,7 @@ export class ChatComponent implements OnInit {
           this.isAdmin = false;
         }
       }
+      this.showMainMenu();
     }
 
     this.api.getPerfil().subscribe({
@@ -121,17 +119,35 @@ export class ChatComponent implements OnInit {
     this.send();
   }
 
+  /** Abre el menú real sin añadir un mensaje ficticio del usuario ni borrar su borrador. */
+  showMainMenu(): void {
+    if (this.sending()) return;
+    this.error.set(null);
+    this.sending.set(true);
+    this.api.sendMessage('menu').pipe(
+      finalize(() => { this.sending.set(false); this.scrollToBottom(); }),
+    ).subscribe({
+      next: reply => this.appendBotReply(reply),
+      error: () => this.error.set('No se pudo cargar el menú. Pulsa «Menú principal» para reintentar.'),
+    });
+  }
+
+  /** Conserva el orden de las respuestas y los mensajes adicionales del backend. */
+  private appendBotReply(reply: ChatReply): void {
+    const texts = [reply.reply, reply.followUp].filter((text): text is string => !!text);
+    this.messages.update(messages => [...messages,
+      ...texts.map(text => ({ from: 'bot' as const, text, at: new Date() })),
+    ]);
+    this.scrollToBottom();
+  }
+
   viewWallet(): void {
     if (this.sending()) return;
     this.error.set(null);
     this.sending.set(true);
     const send = (text: string) => defer(() => {
       this.messages.update(messages => [...messages, { from: 'user', text, at: new Date() }]);
-      return this.api.sendMessage(text).pipe(tap(reply => {
-        const texts = [reply.reply, reply.followUp].filter((text): text is string => !!text);
-        this.messages.update(messages => [...messages, ...texts.map(text => ({ from: 'bot' as const, text, at: new Date() }))]);
-        this.scrollToBottom();
-      }));
+      return this.api.sendMessage(text).pipe(tap(reply => this.appendBotReply(reply)));
     });
     send('menu').pipe(
       concatMap(() => send('7')),
@@ -237,37 +253,6 @@ export class ChatComponent implements OnInit {
       next: () => { if (!this.auth.token) void this.router.navigate(['/login']); },
       error: () => { /* El servicio muestra el error y conserva la sesión para reintentar. */ },
     });
-  }
-
-  removeMessage(index: number): void {
-    this.messages.update((arr) => arr.filter((_, i) => i !== index));
-    this.menuIndex = null;
-  }
-
-  toggleMenu(index: number): void {
-    this.menuIndex = this.menuIndex === index ? null : index;
-  }
-
-  closeMenu(): void {
-    this.menuIndex = null;
-  }
-
-  startPress(index: number): void {
-    this.clearPressTimer();
-    this.pressTimer = setTimeout(() => {
-      this.menuIndex = index;
-    }, 500);
-  }
-
-  cancelPress(): void {
-    this.clearPressTimer();
-  }
-
-  private clearPressTimer(): void {
-    if (this.pressTimer) {
-      clearTimeout(this.pressTimer);
-      this.pressTimer = null;
-    }
   }
 
   toggleCompanyProfile(): void {
