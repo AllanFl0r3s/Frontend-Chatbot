@@ -8,4 +8,6 @@ Los filtros anteriores no conservan cifras en pantalla mientras se carga una con
 
 La tabla tiene desplazamiento interno en móvil. Las cantidades provienen del historial académico, no equivalen a cajas o litros. Los registros no se presentan como facturas independientes. Se informa período, ruta y hora de consulta en Honduras.
 
-Se agregaron cinco pruebas de filtros/estados HTTP. Se mantiene el pipeline de frontend y el E2E de cartera; el backend está fijado por SHA y su referencia debe actualizarse después del commit/push del backend, cuando exista un SHA real revisable.
+Se agregaron cinco pruebas de filtros/estados HTTP. El pipeline usa el backend publicado d1d27a8d2dbab8ec841d03dd627541f87df6a1ac, prepara la vista 015 en el fixture y ejecuta la integración HTTP/JWT/SQL del backend. Playwright incluye el recorrido de métricas: login, S08, monto, cantidad, regreso al chat y logout. Las cuatro pruebas Playwright pasaron localmente; también se revisaron los tipos y la sintaxis YAML del workflow.
+
+El 30/11/2026 el endpoint público pasó de 404 a 401 sin sesión y health respondió 200. El propietario confirmó la ejecución correcta de la migración 015 en Azure. Esto verifica la disponibilidad y conserva su confirmación de la migración; la consulta autenticada en producción aún debe comprobarse después de publicar el frontend. Los cambios del pipeline están pendientes del commit/push del propietario y de su ejecución remota.

@@ -78,6 +78,8 @@ async function ownedDatabase(name) {
     for (const file of ['database/academic/008_vendedores_S01_S10.sql','database/academic/009_solo_zona_norte.sql',
       'database/academic/011_cortes_cartera_navidad.sql','database/academic/013_cincuenta_pulperias.sql'])
       await business.request().batch(migration(file));
+    // La 015 admite expresamente este fixture con su marca de propiedad.
+    await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic/015_metricas_compras.sql'),'utf8'));
     const count = await business.request().query('SELECT COUNT(*) AS count FROM academico.VendedorClientes');
     if (count.recordset[0].count !== 50) throw Error('La fixture debe tener 50 pulperías.');
   } finally { await business.close(); }
