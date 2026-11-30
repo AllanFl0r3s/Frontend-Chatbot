@@ -1,2 +1,3 @@
 import '../src/app/core/auth-session.spec';
 import '../src/app/chat/chat-wallet.spec';
+import '../src/app/metrics/metrics.spec';
