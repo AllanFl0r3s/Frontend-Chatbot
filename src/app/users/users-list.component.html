@@ -6,9 +6,6 @@
     </div>
 
     <div class="header-actions">
-      <a routerLink="/users" class="admin-tab active">Usuarios</a>
-      
-
       <a routerLink="/users/new" class="primary admin-main-button">
         Nuevo usuario
       </a>
@@ -22,11 +19,13 @@
     <input
       type="text"
       placeholder="Buscar por nombre, correo o teléfono..."
+      aria-label="Buscar usuarios"
       [ngModel]="searchTerm()"
       (ngModelChange)="searchTerm.set($any($event)); resetPage()"
     />
 
     <select
+      aria-label="Filtrar por rol"
       [ngModel]="selectedRole()"
       (ngModelChange)="selectedRole.set($any($event)); resetPage()"
     >
@@ -41,15 +40,13 @@
     <div class="table-scroll" role="region" aria-label="Usuarios registrados; desplaza horizontalmente para ver todas las columnas" tabindex="0">
     <table>
       <colgroup>
-        <col style="width: 16%" /><col style="width: 12%" />
-        <col style="width: 21%" /><col style="width: 9%" />
-        <col style="width: 11%" /><col style="width: 13%" />
-        <col style="width: 8%" /><col style="width: 10%" />
+        <col style="width: 21%" /><col style="width: 24%" />
+        <col style="width: 9%" /><col style="width: 13%" />
+        <col style="width: 14%" /><col style="width: 9%" /><col style="width: 10%" />
       </colgroup>
       <thead>
         <tr>
-          <th>Usuario</th>
-          <th>Nombre</th>
+          <th>Cuenta</th>
           <th>Correo</th>
           <th>Teléfono</th>
           <th>Rol</th>
@@ -61,28 +58,27 @@
 
       <tbody>
         <tr *ngFor="let user of paginatedUsers()">
-          <td>
+          <td class="account-cell">
             <strong>{{ user.usuario }}</strong>
+            <span>{{ user.nombre }}</span>
           </td>
-
-          <td>{{ user.nombre }}</td>
 
           <td>{{ user.email }}</td>
 
           <td>{{ user.telefonoNumero || '-' }}</td>
 
-          <td>{{ user.roleName || ('Rol #' + user.roleId) }}</td>
+          <td><span class="role-pill" [class.role-pill--admin]="user.roleId === 1">{{ user.roleId === 1 ? 'Administrador' : user.roleId === 2 ? 'Usuario' : user.roleName || ('Rol #' + user.roleId) }}</span></td>
           <td>{{ routeLabels(user.rutasAsignadas, user.rutaCodigo) }}</td>
 
           <td>{{ user.fechaRegistro | date: 'short' }}</td>
 
           <td class="actions-column">
             <div class="actions">
-            <a [routerLink]="['/users', user.id, 'edit']" class="ghost">
+            <a [routerLink]="['/users', user.id, 'edit']" class="ghost" [attr.aria-label]="'Editar usuario ' + user.usuario">
               Editar
             </a>
 
-            <button type="button" class="danger" (click)="deleteUser(user)">
+            <button type="button" class="danger" (click)="deleteUser(user)" [attr.aria-label]="'Eliminar usuario ' + user.usuario">
               Eliminar
             </button>
             </div>
@@ -90,8 +86,8 @@
         </tr>
 
         <tr *ngIf="filteredUsers().length === 0">
-          <td colspan="8" class="empty">
-            No hay usuarios registrados.
+          <td colspan="7" class="empty">
+            No hay usuarios que coincidan con la búsqueda.
           </td>
         </tr>
       </tbody>

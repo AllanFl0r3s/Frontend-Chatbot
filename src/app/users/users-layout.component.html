@@ -3,13 +3,12 @@
     <div class="brand">
       <img [src]="logoUrl" alt="Logo de la empresa" />
       <div>
-        <span class="brand__name">Inicio</span>
-        <span class="brand__tag">Administración</span>
+        <span class="brand__name">Administración</span>
+        <span class="brand__tag">Istmania · Usuarios y rutas</span>
       </div>
     </div>
 
     <div class="shell__actions">
-      <a routerLink="/visits" class="ghost">Visitas</a>
       <button type="button" class="ghost" (click)="goChat()">
         Ir al chat
       </button>
@@ -23,7 +22,7 @@
       </button>
     </div>
   </header>
-  <p *ngIf="authService.logoutError()" role="alert">{{ authService.logoutError() }}</p>
+  <p *ngIf="authService.logoutError()" role="alert" class="session-error">{{ authService.logoutError() }}</p>
 
   <main class="shell__content">
     <router-outlet />
