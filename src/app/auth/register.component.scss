@@ -1,26 +1,25 @@
-:host { display: block; }
-.registration { min-height: 100vh; padding: clamp(1rem, 4vw, 3rem); display: grid; place-items: center; background: radial-gradient(circle at top, #fff7e9, #f4efe9 65%); }
-.registration__card { width: min(100%, 580px); padding: clamp(1.25rem, 4vw, 2.5rem); border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow); }
-h1, h2 { font-family: var(--font-display); margin: 0 0 1rem; }
-h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); }
-h2 { font-size: 1.5rem; }
-p { line-height: 1.6; }
-.eyebrow { color: var(--brand); font-weight: 600; margin-top: 0; }
-fieldset { border: 0; margin: 0; padding: 0; display: grid; }
-label { margin: 1rem 0 .45rem; font-weight: 600; }
-input { width: 100%; min-height: 46px; border: 1px solid var(--muted); border-radius: var(--radius-sm); padding: .75rem; font: inherit; }
-input[aria-invalid="true"] { border-color: #a52c2c; }
-.hint { color: var(--muted); font-size: .9rem; margin: .4rem 0 0; }
-.field-error, .error { color: #942727; }
-.field-error { margin: .35rem 0 0; font-size: .9rem; }
-.error { padding: .8rem; background: #fff0ef; border-radius: var(--radius-sm); }
-.notice { margin: 1rem 0; padding: 1rem; border-radius: var(--radius-sm); background: #edf8f5; color: #20564d; border: 1px solid #b8dcd6; }
-button, .primary-link { padding: .85rem 1rem; min-height: 46px; border: 1px solid var(--brand); border-radius: var(--radius-sm); background: var(--brand); color: #fff; font: inherit; font-weight: 600; text-align: center; }
-button { margin-top: 1.5rem; cursor: pointer; }
-button:disabled { opacity: .55; cursor: default; }
-button:hover:not(:disabled), .primary-link:hover { background: var(--brand-strong); }
+// Reutiliza el marco, imagen, degradado, paleta y campos del inicio de sesión.
+@use './login.component';
+
+.registration__panel { gap: 1.5rem; padding: 2.5rem 3rem; }
+.panel-header h1 { margin: .65rem 0; font-size: 2rem; letter-spacing: -.03em; }
+.brand-caption h2 { margin: 1rem 0; font-size: clamp(1.65rem,2.2vw,2rem); font-weight: 600; line-height: 1.25; }
+fieldset { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem 1rem; padding: 0; margin: 0; border: 0; min-width: 0; }
+.field { min-width: 0; align-content: start; }
+.field--full, .register-submit { grid-column: 1 / -1; }
+.hint, .field-error { margin: 0; font-size: .8rem; font-weight: 400; line-height: 1.5; }
+.hint { color: #657585; }
+.field-error { color: #a32f24; }
+input[aria-invalid="true"] { border-color: #a32f24; }
+.register-submit, .primary-link { min-height: 52px; padding: .85rem 1rem; border: 0; border-radius: 10px; background: var(--login-blue); color: white; font-size: 1rem; font-weight: 600; text-align: center; }
+.register-submit:hover:not(:disabled), .primary-link:hover { background: #063954; }
+.register-submit:disabled { opacity: .6; cursor: wait; }
 .primary-link { display: block; }
-.back-link { text-align: center; margin: 1.5rem 0 0; }
-.back-link a { color: var(--brand-strong); text-decoration: underline; }
-:is(input, button, a):focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.notice { padding: 1.25rem; border: 1px solid #b9d7ce; border-radius: 12px; background: #edf8f3; color: #20564d; }
+.notice h2 { margin: 0 0 .5rem; font-size: 1.3rem; }
+.notice p { margin: 0; line-height: 1.6; }
+.back-link { margin: 0; padding-top: 1.25rem; border-top: 1px solid #e0e7ee; text-align: center; color: #657585; font-size: .9rem; line-height: 1.8; }
+.back-link a { display: inline-block; padding: .25rem; color: var(--login-blue); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media(max-width:900px) { .registration__panel { padding: 2rem; } fieldset { grid-template-columns: 1fr; } }
+@media(max-width:640px) { .registration__panel { padding: 2rem 1.5rem; } .brand-caption h2 { display: none; } .panel-header h1 { font-size: 1.75rem; } }
