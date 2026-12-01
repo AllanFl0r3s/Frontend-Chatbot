@@ -68,9 +68,9 @@ jobs:
       - run: npm run build --prefix .ci/backend
       - run: npm test --prefix .ci/backend -- --runInBand
       - run: node scripts/ci/bootstrap-db.cjs
-      - name: Métricas con HTTP, JWT y SQL real
+      - name: Métricas y top de productos con SQL real
         working-directory: .ci/backend
-        run: node --test test/metrics-http.integration.cjs
+        run: node --test --test-concurrency=1 test/metrics-http.integration.cjs test/products-sql.integration.cjs
       - run: npx playwright install --with-deps chromium
       - name: Unitarias Angular en navegador
         run: npm run test:browser:ci
