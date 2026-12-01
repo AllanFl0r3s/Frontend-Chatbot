@@ -1,12 +1,12 @@
+<app-platform-header subtitle="Métricas de tu ruta" />
 <main class="metrics">
-  <header>
-    <div><span class="eyebrow">Istmania · Asistente comercial</span><h1>Métricas de compras</h1><p>Conoce las pulperías que más compran en tu ruta.</p></div>
-    <nav aria-label="Navegación de métricas"><a routerLink="/chat">Volver al chat</a></nav>
-  </header>
+  <div class="page-heading">
+    <span class="eyebrow">Asistente comercial</span><h1>Métricas de compras</h1><p>Conoce las pulperías que más compran en tu ruta.</p>
+  </div>
   <p class="notice">Datos ficticios de demostración, sin validez comercial.</p>
   <form (ngSubmit)="load()" class="filters">
     <label>Mes de compra<input type="month" name="month" [(ngModel)]="month" min="2000-01" [max]="maxMonth" required /></label>
-    <label>Ordenar pulperías por<select name="sort" [(ngModel)]="sort"><option value="amount">Mayor monto comprado</option><option value="quantity">Mayor cantidad registrada</option></select></label>
+    <label>Ordenar pulperías por<select name="sort" [(ngModel)]="sort"><option value="amount">Mayor monto vendido</option><option value="quantity">Mayor cantidad registrada</option></select></label>
     <button type="submit" [disabled]="loading()">{{ loading() ? 'Consultando…' : 'Consultar' }}</button>
   </form>
   <p *ngIf="loading()" role="status">Consultando las compras de tu ruta…</p>
@@ -14,20 +14,21 @@
   <ng-container *ngIf="data() as result">
     <div class="period"><strong>{{ routeLabel(result.route) }}</strong><span>{{ result.from | date:'dd/MM/yyyy' }} al {{ result.to | date:'dd/MM/yyyy' }}</span></div>
     <section class="summary" aria-label="Resumen de compras">
-      <article><span>Monto comprado</span><strong>{{ result.totals.amount | currency:'HNL':'L ':'1.2-2' }}</strong><small>Con impuestos y descuentos</small></article>
+      <article><span>Monto vendido</span><strong>{{ result.totals.amount | currency:'HNL':'L ':'1.2-2' }}</strong><small>Con impuestos y descuentos</small></article>
       <article><span>Cantidad registrada</span><strong>{{ result.totals.quantity | number:'1.0-3' }}</strong><small>Unidades del historial académico</small></article>
       <article><span>Pulperías con compras</span><strong>{{ result.totals.clients | number }}</strong><small>{{ result.totals.records }} registros de venta</small></article>
     </section>
     <section class="ranking">
       <div class="table-heading"><h2>Pulperías que más compran</h2><span>Orden: {{ result.sort === 'amount' ? 'monto' : 'cantidad' }}</span></div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Ranking de compras; desplaza para ver todas las columnas">
-        <table><thead><tr><th scope="col">#</th><th scope="col">Código</th><th scope="col">Pulpería</th><th scope="col">Monto comprado</th><th scope="col">Cantidad registrada</th><th scope="col">Registros de venta</th></tr></thead>
-          <tbody><tr *ngFor="let client of result.rows; let i=index"><td>{{ i+1 }}</td><td>{{ client.code }}</td><td>{{ client.name }}</td><td class="numeric">{{ client.amount | currency:'HNL':'L ':'1.2-2' }}</td><td class="numeric">{{ client.quantity | number:'1.0-3' }}</td><td class="numeric">{{ client.records }}</td></tr>
-          <tr *ngIf="!result.rows.length"><td colspan="6" class="empty">No hay compras registradas para tu ruta en este período.</td></tr></tbody>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Código</th><th scope="col">Pulpería</th><th scope="col">Monto vendido</th><th scope="col">Cantidad registrada</th><th scope="col">Registros de venta</th><th scope="col">Última compra</th></tr></thead>
+          <tbody><tr *ngFor="let client of result.rows; let i=index"><td>{{ i+1 }}</td><td>{{ client.code }}</td><td>{{ client.name }}</td><td class="numeric">{{ client.amount | currency:'HNL':'L ':'1.2-2' }}</td><td class="numeric">{{ client.quantity | number:'1.0-3' }}</td><td class="numeric">{{ client.records }}</td><td class="purchase-date">{{ client.lastPurchase ? (client.lastPurchase | date:'dd/MM/yyyy') : '—' }}</td></tr>
+          <tr *ngIf="!result.rows.length"><td colspan="7" class="empty">No hay compras registradas para tu ruta en este período.</td></tr></tbody>
         </table>
       </div>
     </section>
     <p class="footnote">Hasta {{ result.limit }} pulperías; el resumen incluye todas las coincidencias. Las cantidades no equivalen a cajas o litros y los registros no representan necesariamente facturas independientes.</p>
+    <p class="footnote">Última compra: fecha más reciente de cada pulpería dentro del mes seleccionado.</p>
     <p class="footnote">Consulta: {{ result.updatedAt | date:'dd/MM/yyyy HH:mm':'-0600' }} (Honduras). Compras históricas de los clientes actualmente asignados a tu ruta.</p>
   </ng-container>
 </main>

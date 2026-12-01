@@ -1,12 +1,12 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { PlatformHeaderComponent } from '../shared/platform-header.component';
 import { finalize, Subscription } from 'rxjs';
 import { MetricsService, PurchaseMetrics } from './metrics.service';
 import { routeLabel } from '../core/cortes-routes';
 
-@Component({standalone:true,imports:[CommonModule,FormsModule,RouterLink],
+@Component({standalone:true,imports:[CommonModule,FormsModule,PlatformHeaderComponent],
   templateUrl:'./metrics.component.html',styleUrl:'./metrics.component.scss'})
 export class MetricsComponent implements OnInit, OnDestroy {
   private readonly service = inject(MetricsService);

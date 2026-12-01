@@ -21,6 +21,9 @@ test('vendedor consulta métricas reales por monto y cantidad de su ruta', async
     await expect(page.getByRole('button',{name:'Consultar',exact:true})).toBeEnabled();
     await page.getByRole('button',{name:'Consultar',exact:true}).click();
     await expect(page.locator('tbody')).toContainText('CLI-038');
+    await expect(page.getByRole('columnheader',{name:'Monto vendido',exact:true})).toBeVisible();
+    await expect(page.getByRole('columnheader',{name:'Última compra',exact:true})).toBeVisible();
+    await expect(page.locator('tbody tr').filter({hasText:'CLI-038'}).locator('.purchase-date')).toHaveText(/^\d{2}\/\d{2}\/\d{4}$/);
     await expect(page.locator('.period')).toContainText('S08');
     await expect(page.locator('.summary')).toContainText('L 2,438.60');
     await expect(page.locator('.summary')).toContainText('69');
@@ -28,7 +31,7 @@ test('vendedor consulta métricas reales por monto y cantidad de su ruta', async
     await page.getByLabel('Ordenar pulperías por').selectOption('quantity');
     await page.getByRole('button',{name:'Consultar',exact:true}).click();
     await expect(page.locator('.table-heading')).toContainText('Orden: cantidad');
-    await page.getByRole('link',{name:'Volver al chat'}).click();
+    await page.getByRole('link',{name:'Volver al chat',exact:true}).click();
     await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
     await expect(page).toHaveURL(/\/login$/);
     await page.goto('/metrics');

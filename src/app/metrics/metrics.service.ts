@@ -6,7 +6,7 @@ export interface PurchaseMetrics {
   sort: 'amount'|'quantity';
   route: string; month: string; from: string; to: string; updatedAt: string; source: string; limit: number;
   totals: { amount: number; quantity: number; clients: number; records: number };
-  rows: { code: string; name: string; amount: number; quantity: number; records: number }[];
+  rows: { code: string; name: string; amount: number; quantity: number; records: number; lastPurchase?: string | null }[];
 }
 
 @Injectable({providedIn:'root'})
