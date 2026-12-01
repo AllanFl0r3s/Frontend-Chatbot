@@ -5,8 +5,9 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { finalize } from 'rxjs';
 import { ClientRoute, ClientsService, CreatedClient } from './clients.service';
+import { PlatformHeaderComponent } from '../shared/platform-header.component';
 
-@Component({standalone: true, imports: [CommonModule, ReactiveFormsModule, RouterLink],
+@Component({standalone: true, imports: [CommonModule, ReactiveFormsModule, RouterLink, PlatformHeaderComponent],
   templateUrl: './client-form.component.html', styleUrl: './client-form.component.scss'})
 export class ClientFormComponent implements OnInit {
   private readonly api = inject(ClientsService);

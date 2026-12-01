@@ -7,7 +7,7 @@ import { MetricsComponent } from './metrics.component';
 describe('Filtros y estados de las métricas',()=>{
   let metrics:MetricsComponent, http:HttpTestingController;
   const ranking={route:'S08',month:'2026-11',from:'2026-11-01',to:'2026-11-30',sort:'amount',
-    rows:[{code:'CLI-038',name:'Pulpería',amount:100.05,quantity:2,records:1}],
+    rows:[{code:'CLI-038',name:'Pulpería',amount:100.05,quantity:2,records:1,lastPurchase:'2026-11-29'}],
     totals:{amount:100.05,quantity:2,clients:1,records:1}};
   beforeEach(()=>{
     TestBed.configureTestingModule({providers:[provideZonelessChangeDetection(),provideHttpClient(),provideHttpClientTesting()]});
@@ -26,6 +26,7 @@ describe('Filtros y estados de las métricas',()=>{
     pending.flush({...ranking,sort:'quantity'});
     expect(metrics.data()?.rows[0].amount).toBe(100.05);
     expect(metrics.data()?.rows[0].quantity).toBe(2);
+    expect(metrics.data()?.rows[0].lastPurchase).toBe('2026-11-29');
     expect(metrics.loading()).toBeFalse();
   });
   it('una cuenta sin ruta muestra denegación en lugar de un saldo de cero',()=>{
