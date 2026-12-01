@@ -33,6 +33,10 @@ export const routes: Routes = [
 
   // Consulta estructurada: usa el mismo JWT que el chat; el backend valida el acceso a rutas.
   {
+    path: 'sales/new', canActivate: [authGuard], title: 'Registrar venta | Istmania',
+    loadComponent: () => import('./sales/sale-form.component').then(m => m.SaleFormComponent),
+  },
+  {
     path: 'clients/new', canActivate: [authGuard], title: 'Crear cliente | Istmania',
     loadComponent: () => import('./clients/client-form.component').then(m => m.ClientFormComponent),
   },

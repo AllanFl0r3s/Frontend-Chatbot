@@ -1,6 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
 import { PlatformHeaderComponent } from '../shared/platform-header.component';
 import { finalize, Observable, Subscription, tap } from 'rxjs';
 import { MetricsService, ProductMetrics, PurchaseMetrics } from './metrics.service';
@@ -10,6 +11,7 @@ import { routeLabel } from '../core/cortes-routes';
   templateUrl:'./metrics.component.html',styleUrl:'./metrics.component.scss'})
 export class MetricsComponent implements OnInit, OnDestroy {
   private readonly service = inject(MetricsService);
+  private readonly route = inject(ActivatedRoute);
   private request?: Subscription;
   private pdfRequest?: Subscription;
   readonly maxMonth = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Tegucigalpa',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).slice(0,7);
@@ -24,7 +26,13 @@ export class MetricsComponent implements OnInit, OnDestroy {
   readonly downloadError = signal('');
   readonly routeLabel = routeLabel;
 
-  ngOnInit() { this.load(); }
+  /** Al volver de una venta abre sus productos y el mes en que se guardó. */
+  ngOnInit() {
+    const params = this.route.snapshot.queryParamMap, month = params.get('month');
+    if (params.get('view') === 'products') this.selectedView = 'products';
+    if (month && /^(20\d{2}|2100)-(0[1-9]|1[0-2])$/.test(month) && month <= this.maxMonth) this.month = month;
+    this.load();
+  }
 
   /** Cambia de ranking y conserva el mes seleccionado. */
   selectView(view: 'clients'|'products') {

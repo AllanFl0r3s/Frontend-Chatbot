@@ -1,0 +1,10 @@
+@use '../clients/client-form.component';
+.sale-page { max-width: 860px; margin: auto; padding: 2rem; }
+select { width: 100%; min-height: 48px; border: 1px solid #bfceda; border-radius: 8px; padding: .75rem; background: white; color: inherit; font: inherit; }
+.sale-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+.total-preview { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1.2rem; margin-top: 1.5rem; background: #edf4f9; color: #08496c; border-radius: 10px; }
+.total-preview strong { font-size: 1.3rem; overflow-wrap: anywhere; }
+.sale-total { display: inline-block; font-size: 1.8rem; color: #08496c; background: #e8f2f8; padding: .75rem 1rem; border-radius: 8px; }
+.sale-help { font-size: .85rem; margin: 1.2rem 0; }
+select:focus-visible { outline: 3px solid #2f7da6; outline-offset: 3px; }
+@media(max-width:600px) { .sale-page { padding: 1.25rem; } .sale-grid { grid-template-columns: 1fr; gap: 0; } }
