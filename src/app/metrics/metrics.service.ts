@@ -9,11 +9,21 @@ export interface PurchaseMetrics {
   rows: { code: string; name: string; amount: number; quantity: number; records: number; lastPurchase?: string | null }[];
 }
 
+export interface ProductMetrics extends Omit<PurchaseMetrics, 'totals' | 'rows'> {
+  totals: { amount: number; quantity: number; products: number; records: number };
+  rows: { code: string; name: string; amount: number; quantity: number; records: number; lastSale: string }[];
+}
+
 @Injectable({providedIn:'root'})
 export class MetricsService {
   private readonly http = inject(HttpClient);
   /** El servidor determina la ruta desde la sesión y valida los filtros. */
   purchases(month: string, sort: 'amount'|'quantity') {
     return this.http.get<PurchaseMetrics>(`${environment.apiUrl}/metrics/purchases`, {params:{month,sort}});
+  }
+
+  /** Consulta el top por cantidad; el servidor autoriza la ruta en cada petición. */
+  products(month: string) {
+    return this.http.get<ProductMetrics>(`${environment.apiUrl}/metrics/products`, {params: {month}});
   }
 }
