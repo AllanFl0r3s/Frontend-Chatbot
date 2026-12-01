@@ -72,3 +72,7 @@
     </footer>
   </form>
 </section>
+<app-save-confirmation *ngIf="saveSucceeded"
+  [title]="isEdit ? 'Cambios guardados' : 'Usuario creado'"
+  message="El usuario y su ruta se guardaron correctamente."
+  (acknowledged)="finishSave()" />

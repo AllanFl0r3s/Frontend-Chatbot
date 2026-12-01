@@ -1,15 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { UsersService } from '../core/users.service';
 import { User, UserInput } from '../core/models';
 import { CORTES_ROUTES, routeLabel, routeLabels } from '../core/cortes-routes';
+import { SaveConfirmationComponent } from '../shared/save-confirmation.component';
 
 @Component({
   selector: 'app-user-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, SaveConfirmationComponent],
   templateUrl: './user-form.component.html',
   styleUrl: './user-form.component.scss',
 })
@@ -18,10 +19,12 @@ export class UserFormComponent implements OnInit {
   private readonly usersService = inject(UsersService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly view = inject(ChangeDetectorRef);
 
   isEdit = false;
   userId: number | null = null;
   isSubmitting = false;
+  saveSucceeded = false;
   errorMessage = '';
   loadingUser = false;
   loadFailed = false;
@@ -68,17 +71,19 @@ export class UserFormComponent implements OnInit {
           estado: user.estado,
           rutaCodigo: user.rutaCodigo ?? '',
         });
+        this.view.markForCheck();
       },
       error: () => {
         this.loadingUser = false;
         this.loadFailed = true;
         this.errorMessage = 'No se pudo cargar la información del usuario.';
+        this.view.markForCheck();
       },
     });
   }
 
   submit() {
-    if (this.isSubmitting || this.loadingUser || this.loadFailed) return;
+    if (this.isSubmitting || this.loadingUser || this.loadFailed || this.saveSucceeded) return;
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
@@ -97,9 +102,9 @@ export class UserFormComponent implements OnInit {
 
     request.subscribe({
       next: () => {
-      this.isSubmitting = false;
-      alert('Usuario guardado correctamente');
-      void this.router.navigate(['/users']);
+        this.isSubmitting = false;
+        this.saveSucceeded = true;
+        this.view.markForCheck();
       },
       error: (error) => {
         this.isSubmitting = false;
@@ -109,8 +114,16 @@ export class UserFormComponent implements OnInit {
         } else {
           this.errorMessage = 'Ocurrió un error al guardar el usuario.';
         }
+        this.view.markForCheck();
       },
     });
+  }
+
+  /** Vuelve a la lista únicamente cuando el usuario cierra la confirmación del guardado. */
+  finishSave() {
+    if (!this.saveSucceeded) return;
+    this.saveSucceeded = false;
+    void this.router.navigate(['/users']);
   }
 
   private setPasswordValidators() {
