@@ -53,4 +53,28 @@ describe('Filtros y estados de las métricas',()=>{
     http.expectNone(req=>req.url.endsWith('/metrics/purchases'));
     expect(metrics.error()).toContain('Selecciona un mes');
   });
+
+  it('cambia al top de productos conservando el mes y limpia el ranking anterior',()=>{
+    metrics.load(); request().flush(ranking);
+    metrics.selectView('products');
+    expect(metrics.data()).toBeNull();
+    const pending=http.expectOne(req=>req.url.endsWith('/metrics/products'));
+    expect(pending.request.params.get('month')).toBe('2026-11');
+    expect(pending.request.params.has('sort')).toBeFalse();
+    pending.flush({...ranking,sort:'quantity',totals:{amount:100.05,quantity:2,products:1,records:1},
+      rows:[{code:'PT990000001',name:'Agua Quartz',amount:100.05,quantity:2,records:1,lastSale:'2026-11-29'}]});
+    expect(metrics.products()?.rows[0].name).toBe('Agua Quartz');
+    metrics.selectView('products'); http.expectNone(req=>req.url.endsWith('/metrics/products'));
+    metrics.selectView('clients'); request().flush(ranking);
+    expect(metrics.products()).toBeNull(); expect(metrics.data()?.rows[0].code).toBe('CLI-038');
+  });
+
+  it('cancela solicitudes al cambiar de vista y no deja resultados viejos tras un error',()=>{
+    metrics.load(); const clients=request();
+    metrics.selectView('products'); expect(clients.cancelled).toBeTrue();
+    const products=http.expectOne(req=>req.url.endsWith('/metrics/products'));
+    products.flush({}, {status:503,statusText:'Unavailable'});
+    expect(metrics.products()).toBeNull(); expect(metrics.loading()).toBeFalse();
+    expect(metrics.error()).toContain('No se pudieron');
+  });
 });
