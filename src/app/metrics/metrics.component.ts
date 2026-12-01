@@ -11,6 +11,7 @@ import { routeLabel } from '../core/cortes-routes';
 export class MetricsComponent implements OnInit, OnDestroy {
   private readonly service = inject(MetricsService);
   private request?: Subscription;
+  private pdfRequest?: Subscription;
   readonly maxMonth = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Tegucigalpa',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).slice(0,7);
   month = this.maxMonth;
   sort: 'amount'|'quantity' = 'amount';
@@ -19,6 +20,8 @@ export class MetricsComponent implements OnInit, OnDestroy {
   readonly products = signal<ProductMetrics|null>(null);
   readonly loading = signal(false);
   readonly error = signal('');
+  readonly downloading = signal(false);
+  readonly downloadError = signal('');
   readonly routeLabel = routeLabel;
 
   ngOnInit() { this.load(); }
@@ -32,6 +35,8 @@ export class MetricsComponent implements OnInit, OnDestroy {
   /** Cancela la consulta anterior para evitar mostrar resultados de un filtro viejo. */
   load() {
     this.request?.unsubscribe();
+    this.pdfRequest?.unsubscribe();
+    this.downloadError.set('');
     this.data.set(null);
     this.products.set(null);
     this.error.set('');
@@ -47,5 +52,25 @@ export class MetricsComponent implements OnInit, OnDestroy {
         : 'No se pudieron cargar las métricas. Intenta de nuevo en unos momentos.'),
     });
   }
-  ngOnDestroy() { this.request?.unsubscribe(); }
+  /** Exporta el período y orden del resultado visible, aunque se hayan editado filtros sin consultar. */
+  downloadPdf() {
+    const report = this.selectedView === 'products' ? this.products() : this.data();
+    if (!report || this.loading() || this.downloading()) return;
+    const view = this.selectedView;
+    this.downloadError.set(''); this.downloading.set(true);
+    this.pdfRequest = this.service.salesPdf(report.month, view, report.sort).pipe(finalize(() => this.downloading.set(false))).subscribe({
+      next: file => {
+        if (file.type !== 'application/pdf') { this.downloadError.set('El servidor no devolvió un PDF válido. Intenta de nuevo.'); return; }
+        const url = URL.createObjectURL(file);
+        const link = document.createElement('a');
+        link.href = url; link.download = `ventas-${report.route}-${report.month}-${view === 'products' ? 'productos' : 'pulperias'}.pdf`;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      },
+      error: response => this.downloadError.set(response.status === 403
+        ? 'No tienes una ruta disponible para descargar el reporte. Solicita la asignación al administrador.'
+        : 'No fue posible descargar el PDF. Intenta de nuevo.'),
+    });
+  }
+  ngOnDestroy() { this.request?.unsubscribe(); this.pdfRequest?.unsubscribe(); }
 }

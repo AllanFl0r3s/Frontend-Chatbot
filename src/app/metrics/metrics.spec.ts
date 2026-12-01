@@ -77,4 +77,26 @@ describe('Filtros y estados de las métricas',()=>{
     expect(metrics.products()).toBeNull(); expect(metrics.loading()).toBeFalse();
     expect(metrics.error()).toContain('No se pudieron');
   });
+
+  it('exporta el mes consultado y bloquea descargas duplicadas',()=>{
+    metrics.load();request().flush(ranking); metrics.month='2026-10';
+    metrics.downloadPdf();
+    const pdf=http.expectOne(req=>req.url.endsWith('/metrics/sales.pdf'));
+    expect(pdf.request.params.get('month')).toBe('2026-11');
+    expect(pdf.request.params.get('view')).toBe('clients');
+    expect(pdf.request.responseType).toBe('blob');
+    expect(pdf.request.params.has('userId')).toBeFalse();
+    metrics.downloadPdf();http.expectNone(req=>req.url.endsWith('/metrics/sales.pdf'));
+    pdf.flush(new Blob(['No autorizado']),{status:403,statusText:'Forbidden'});
+    expect(metrics.downloading()).toBeFalse();expect(metrics.downloadError()).toContain('ruta disponible');
+    expect(metrics.data()?.rows[0].code).toBe('CLI-038');
+  });
+  it('no exporta sin datos y cancela la descarga al cambiar de vista',()=>{
+    metrics.downloadPdf();http.expectNone(req=>req.url.endsWith('/metrics/sales.pdf'));
+    metrics.load();request().flush(ranking); metrics.downloadPdf();
+    const pdf=http.expectOne(req=>req.url.endsWith('/metrics/sales.pdf'));
+    metrics.selectView('products'); expect(pdf.cancelled).toBeTrue();
+    expect(metrics.downloading()).toBeFalse();
+    http.expectOne(req=>req.url.endsWith('/metrics/products')).flush({...ranking,totals:{amount:0,quantity:0,products:0,records:0},rows:[]});
+  });
 });

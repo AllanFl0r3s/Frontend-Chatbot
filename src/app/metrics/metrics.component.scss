@@ -35,6 +35,7 @@ td:nth-child(3) { min-width: 200px; max-width: 360px; overflow-wrap: anywhere; }
 .metric-views { display: flex; gap: .75rem; flex-wrap: wrap; margin-bottom: 1rem; }
 .metric-views button { background: white; color: #08496c; }
 .metric-views button[aria-pressed='true'] { background: #08496c; color: white; }
+.metric-views .pdf-download { margin-left: auto; background: #08496c; color: white; }
 .filter-note { margin: 0; padding-block: .65rem; font-size: .9rem; color: #526a7b; }
 .product-leader { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; padding: 1.5rem; margin-bottom: 1rem; border: 1px solid #c9dce8; border-radius: 12px; background: linear-gradient(110deg,#e5f1f8,white); }
 .leader-position { display: grid; place-items: center; width: 52px; height: 52px; flex-shrink: 0; background: #08496c; color: white; border-radius: 12px; font-size: 1.4rem; font-weight: 700; }
