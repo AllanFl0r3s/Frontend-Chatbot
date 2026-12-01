@@ -7,7 +7,9 @@
   <nav class="metric-views" aria-label="Tipo de métricas">
     <button type="button" [attr.aria-pressed]="selectedView === 'clients'" (click)="selectView('clients')">Pulperías que más compran</button>
     <button type="button" [attr.aria-pressed]="selectedView === 'products'" (click)="selectView('products')">Producto más vendido</button>
+    <button *ngIf="data() || products()" type="button" class="pdf-download" (click)="downloadPdf()" [disabled]="loading() || downloading()" title="Descargar el reporte mostrado">{{ downloading() ? 'Preparando PDF…' : 'Descargar PDF' }}</button>
   </nav>
+  <p *ngIf="downloadError()" class="error" role="alert">{{ downloadError() }}</p>
   <form (ngSubmit)="load()" class="filters">
     <label>Mes de compra<input type="month" name="month" [(ngModel)]="month" min="2000-01" [max]="maxMonth" required /></label>
     <label *ngIf="selectedView === 'clients'">Ordenar pulperías por<select name="sort" [(ngModel)]="sort"><option value="amount">Mayor monto vendido</option><option value="quantity">Mayor cantidad registrada</option></select></label>

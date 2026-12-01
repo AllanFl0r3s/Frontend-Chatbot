@@ -26,4 +26,9 @@ export class MetricsService {
   products(month: string) {
     return this.http.get<ProductMetrics>(`${environment.apiUrl}/metrics/products`, {params: {month}});
   }
+
+  /** Descarga con el JWT habitual; el servidor consulta los datos y verifica el vendedor. */
+  salesPdf(month: string, view: 'clients'|'products', sort: 'amount'|'quantity') {
+    return this.http.get(`${environment.apiUrl}/metrics/sales.pdf`, { params: {month, view, sort}, responseType: 'blob' });
+  }
 }
