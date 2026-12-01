@@ -1,8 +1,16 @@
+<header class="platform-header">
+  <div class="platform-header__inner">
+    <a routerLink="/chat" class="platform-brand" aria-label="Istmania, volver al chat">
+      <span class="platform-logo"><img src="assets/istmania-logo-grande.webp" alt="Istmania" width="164" height="52"></span>
+      <span><strong>Istmania Chatbot</strong><small>Clientes de tu ruta</small></span>
+    </a>
+    <a routerLink="/chat" class="platform-back">Volver al chat</a>
+  </div>
+</header>
 <main class="client-page">
-  <header>
-    <div><span class="eyebrow">Istmania · Clientes</span><h1>Crear cliente</h1><p>Registra una pulpería en tu ruta asignada.</p></div>
-    <a routerLink="/chat">Volver al chat</a>
-  </header>
+  <div class="page-heading">
+    <span class="eyebrow">Gestión de clientes</span><h1>Crear cliente</h1><p>Registra una pulpería en tu ruta asignada.</p>
+  </div>
   <p class="notice">Demostración académica: registra únicamente datos ficticios.</p>
   <p *ngIf="loading()" role="status">Cargando tu ruta…</p>
   <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
