@@ -3,20 +3,31 @@ import { provideZonelessChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { MetricsComponent } from './metrics.component';
+import { ActivatedRoute, convertToParamMap } from '@angular/router';
 
 describe('Filtros y estados de las métricas',()=>{
   let metrics:MetricsComponent, http:HttpTestingController;
+  let route = {snapshot:{queryParamMap:convertToParamMap({})}};
   const ranking={route:'S08',month:'2026-11',from:'2026-11-01',to:'2026-11-30',sort:'amount',
     rows:[{code:'CLI-038',name:'Pulpería',amount:100.05,quantity:2,records:1,lastPurchase:'2026-11-29'}],
     totals:{amount:100.05,quantity:2,clients:1,records:1}};
   beforeEach(()=>{
-    TestBed.configureTestingModule({providers:[provideZonelessChangeDetection(),provideHttpClient(),provideHttpClientTesting()]});
+    route = {snapshot:{queryParamMap:convertToParamMap({})}};
+    TestBed.configureTestingModule({providers:[provideZonelessChangeDetection(),provideHttpClient(),provideHttpClientTesting(),
+      {provide:ActivatedRoute,useValue:route}]});
     metrics=TestBed.runInInjectionContext(()=>new MetricsComponent());
     metrics.month='2026-11';
     http=TestBed.inject(HttpTestingController);
   });
   afterEach(()=>{metrics.ngOnDestroy();http.verify();TestBed.resetTestingModule();});
   const request=()=>http.expectOne(req=>req.url.endsWith('/metrics/purchases'));
+
+  it('abre el mes y el ranking de productos al volver de una venta',()=>{
+    route.snapshot.queryParamMap=convertToParamMap({view:'products',month:'2026-11'});
+    metrics.ngOnInit();const pending=http.expectOne(req=>req.url.endsWith('/metrics/products'));
+    expect(pending.request.params.get('month')).toBe('2026-11');
+    pending.flush({...ranking,totals:{amount:0,quantity:0,products:0,records:0},rows:[]});
+  });
 
   it('consulta por mes y criterio y conserva ambas medidas del servidor',()=>{
     metrics.sort='quantity';metrics.load();

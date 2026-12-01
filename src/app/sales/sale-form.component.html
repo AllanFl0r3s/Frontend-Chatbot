@@ -1,0 +1,37 @@
+<app-platform-header subtitle="Ventas de tu ruta" />
+<main class="sale-page">
+  <div class="page-heading"><span class="eyebrow">Asistente comercial</span><h1>Registrar venta</h1><p>Vende un producto a una pulpería de tu ruta.</p></div>
+  <p class="notice">Demostración académica: este registro usa datos ficticios.</p>
+  <p *ngIf="loading()" role="status">Cargando pulperías y productos…</p>
+  <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
+  <button *ngIf="!options() && !loading() && !saved()" type="button" (click)="loadOptions()">Recargar datos</button>
+  <section *ngIf="saved() as sale; else saleForm" class="success" role="status" aria-labelledby="sale-saved-title">
+    <span class="eyebrow">Guardado en la base de datos</span><h2 id="sale-saved-title">Venta registrada correctamente</h2>
+    <strong class="sale-total">{{ +sale.total | currency:'HNL':'L ':'1.2-2' }}</strong>
+    <dl><dt>Registro</dt><dd>#{{ sale.id }}</dd><dt>Pulpería</dt><dd>{{ sale.clientCode }} · {{ sale.clientName }}</dd>
+      <dt>Producto</dt><dd>{{ sale.productName }}</dd><dt>Unidades</dt><dd>{{ sale.quantity | number }}</dd>
+      <dt>Precio unitario</dt><dd>{{ +sale.unitPrice | currency:'HNL':'L ':'1.2-2' }}</dd>
+      <dt>Ruta</dt><dd>{{ routeLabel(sale.route) }}</dd><dt>Fecha</dt><dd>{{ sale.date | date:'dd/MM/yyyy' }}</dd></dl>
+    <p>La venta ya cuenta en el historial, las métricas y los PDF. Consulta el mes de {{ sale.date | date:'MM/yyyy' }} para verla.</p>
+    <div class="actions"><a routerLink="/metrics" [queryParams]="{view:'products',month:sale.date.slice(0,7)}">Ver productos vendidos</a><button type="button" (click)="anotherSale()">Registrar otra venta</button></div>
+  </section>
+  <ng-template #saleForm>
+    <form *ngIf="options() as data" [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="saving()">
+      <div class="territory"><span class="eyebrow">Tu ruta asignada</span><strong>{{ routeLabel(data.route) }}</strong><small>Fecha de registro: {{ data.date | date:'dd/MM/yyyy' }} (Honduras)</small></div>
+      <p *ngIf="!data.clients.length">Todavía no hay pulperías disponibles en tu ruta. <a routerLink="/clients/new">Crear cliente</a></p>
+      <p *ngIf="!data.products.length">No hay productos activos disponibles para vender.</p>
+      <fieldset [disabled]="saving() || !data.clients.length || !data.products.length">
+        <legend>Datos de la venta</legend>
+        <label for="sale-client">Pulpería</label><select id="sale-client" formControlName="clientCode"><option value="">Selecciona una pulpería</option><option *ngFor="let client of data.clients" [value]="client.code">{{ client.code }} · {{ client.name }}</option></select>
+        <small *ngIf="form.controls.clientCode.touched && form.controls.clientCode.invalid" class="invalid">Selecciona una pulpería.</small>
+        <label for="sale-product">Producto</label><select id="sale-product" formControlName="productCode"><option value="">Selecciona un producto</option><option *ngFor="let product of data.products" [value]="product.code">{{ product.code }} · {{ product.name }}</option></select>
+        <small *ngIf="form.controls.productCode.touched && form.controls.productCode.invalid" class="invalid">Selecciona un producto.</small>
+        <div class="sale-grid"><div><label for="sale-quantity">Unidades</label><input id="sale-quantity" formControlName="quantity" type="number" min="1" max="100000" step="1" inputmode="numeric" aria-describedby="quantity-help"><small id="quantity-help" [class.invalid]="form.controls.quantity.touched && form.controls.quantity.invalid">Entre 1 y 100000 unidades enteras.</small></div>
+          <div><label for="sale-price">Precio unitario (L)</label><input id="sale-price" formControlName="unitPrice" type="text" inputmode="decimal" placeholder="Ej.: 25.50" aria-describedby="price-help"><small id="price-help" [class.invalid]="form.controls.unitPrice.touched && (form.controls.unitPrice.invalid || total() === null)">Precio final por unidad, mayor que cero y con hasta dos decimales. Puedes ajustar el sugerido.</small></div></div>
+      </fieldset>
+      <div class="total-preview" aria-live="polite"><span>Total de la venta</span><strong>{{ total() === null ? 'Revisa unidades y precio' : (total() | currency:'HNL':'L ':'1.2-2') }}</strong></div>
+      <p class="sale-help">El total no agrega impuestos ni descuentos. El registro actualiza ventas y métricas; no modifica existencias ni genera deuda en cartera.</p>
+      <div class="actions"><a routerLink="/chat">Cancelar</a><button type="submit" [disabled]="saving() || !data.clients.length || !data.products.length">{{ saving() ? 'Guardando…' : 'Guardar venta' }}</button></div>
+    </form>
+  </ng-template>
+</main>

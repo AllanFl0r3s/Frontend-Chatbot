@@ -595,7 +595,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px sol
   .content { padding: 8px; }
   .brand-text { display: none; }
   .topbar { height: auto; min-height: 80px; flex-wrap: wrap; padding-block: 10px; }
-  .topbar-links { flex-wrap: wrap; }
+  .topbar-links { flex-wrap: wrap; order: 3; flex-basis: 100%; }
+  .logout-btn { margin-left: auto; }
   .card { border-radius: 12px; }
   .chat { padding: 12px; }
   .composer-meta .muted { display: none; }
