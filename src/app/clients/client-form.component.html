@@ -1,0 +1,40 @@
+<main class="client-page">
+  <header>
+    <div><span class="eyebrow">Istmania · Clientes</span><h1>Crear cliente</h1><p>Registra una pulpería en tu ruta asignada.</p></div>
+    <a routerLink="/chat">Volver al chat</a>
+  </header>
+  <p class="notice">Demostración académica: registra únicamente datos ficticios.</p>
+  <p *ngIf="loading()" role="status">Cargando tu ruta…</p>
+  <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
+  <button *ngIf="!route() && !loading()" type="button" (click)="loadRoute()">Reintentar</button>
+
+  <section *ngIf="saved() as client; else clientForm" class="success" aria-labelledby="saved-title" role="status">
+    <span class="eyebrow">Guardado en la base de datos</span>
+    <h2 id="saved-title">Cliente creado correctamente</h2>
+    <strong class="client-code">{{ client.code }}</strong>
+    <dl><dt>Nombre</dt><dd>{{ client.name }}</dd><dt>Zona o colonia</dt><dd>{{ client.zone }}</dd>
+      <dt>Ruta</dt><dd>{{ client.route }} · {{ client.municipality }}, {{ client.department }}</dd></dl>
+    <p>Conserva el código para consultar este cliente. Las compras y los saldos se registran por separado.</p>
+    <div class="actions"><a routerLink="/chat">Volver al chat</a><button type="button" (click)="createAnother()">Crear otro cliente</button></div>
+  </section>
+
+  <ng-template #clientForm>
+    <form *ngIf="route() as territory" [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="submitting()">
+      <div class="territory"><span class="eyebrow">Tu ruta asignada</span><strong>{{ territory.route }} · {{ territory.municipality }}</strong>
+        <span>{{ territory.department }}, zona norte</span><small>El cliente quedará vinculado automáticamente a esta ruta.</small></div>
+      <fieldset [disabled]="submitting()">
+        <legend>Datos de la pulpería</legend>
+        <label for="client-name">Nombre de la pulpería</label>
+        <input id="client-name" formControlName="nombre" type="text" maxlength="150" placeholder="Ej.: Pulpería Los Amigos"
+          [attr.aria-invalid]="form.controls.nombre.touched && form.controls.nombre.invalid" aria-describedby="name-help">
+        <small id="name-help" [class.invalid]="form.controls.nombre.touched && form.controls.nombre.invalid">Escribe entre 3 y 150 caracteres.</small>
+        <label for="client-zone">Zona o colonia</label>
+        <input id="client-zone" formControlName="zona" type="text" maxlength="80" placeholder="Ej.: Colonia Las Palmas"
+          [attr.aria-invalid]="form.controls.zona.touched && form.controls.zona.invalid" aria-describedby="zone-help">
+        <small id="zone-help" [class.invalid]="form.controls.zona.touched && form.controls.zona.invalid">Zona o colonia dentro del municipio de tu ruta. Entre 3 y 80 caracteres.</small>
+      </fieldset>
+      <p class="code-help">El código del cliente se generará automáticamente al guardar.</p>
+      <div class="actions"><a routerLink="/chat">Cancelar</a><button type="submit" [disabled]="submitting()">{{ submitting() ? 'Guardando…' : 'Guardar cliente' }}</button></div>
+    </form>
+  </ng-template>
+</main>

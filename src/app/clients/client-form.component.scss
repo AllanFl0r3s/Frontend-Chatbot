@@ -1,0 +1,24 @@
+:host { display: block; min-height: 100vh; background: #edf3f8; color: #172f42; font-family: 'Segoe UI', sans-serif; }
+.client-page { max-width: 860px; margin: auto; padding: 2rem; }
+header, .actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+h1 { margin: .6rem 0; font-size: 2rem; } h2 { font-size: 1.4rem; }
+p, small, dt { color: #526a7b; line-height: 1.6; }
+header p { margin: 0; }
+.eyebrow { color: #08496c; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+a, button { border: 1px solid #08496c; border-radius: 8px; padding: .8rem 1rem; min-height: 44px; font: inherit; font-weight: 600; background: white; color: #08496c; text-align: center; }
+button { background: #08496c; color: white; cursor: pointer; } button:disabled { opacity: .65; cursor: wait; }
+.notice { background: #fff6da; padding: .8rem 1rem; border-radius: 8px; font-size: .85rem; }
+form, .success { background: white; border: 1px solid #d6e2eb; border-radius: 16px; padding: 2rem; box-shadow: 0 8px 30px #172f4208; }
+.territory { display: grid; gap: .5rem; padding: 1rem; background: #f0f6fa; border-radius: 9px; margin-bottom: 1.5rem; }
+fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+legend { font-weight: 700; margin-bottom: 1.2rem; }
+label { display: block; font-weight: 600; margin: 1rem 0 .5rem; }
+input { width: 100%; min-height: 48px; border: 1px solid #bfceda; border-radius: 8px; padding: .75rem; font: inherit; color: inherit; box-sizing: border-box; }
+small { display: block; font-size: .8rem; margin-top: .4rem; }
+.invalid, .error { color: #a32f24; } .error { padding: 1rem; border-radius: 8px; background: #fff0ef; }
+.code-help { font-size: .85rem; margin: 1.5rem 0; }
+.actions { justify-content: flex-end; border-top: 1px solid #d6e2eb; padding-top: 1.2rem; }
+.client-code { display: inline-block; color: #08496c; background: #e8f2f8; font-size: 1.7rem; padding: .7rem 1rem; border-radius: 8px; }
+dl { display: grid; grid-template-columns: 140px 1fr; gap: .75rem; } dd { margin: 0; overflow-wrap: anywhere; }
+:focus-visible { outline: 3px solid #2f7da6; outline-offset: 3px; }
+@media(max-width:600px) { .client-page { padding: 1.25rem; } form, .success { padding: 1.25rem; } h1 { font-size: 1.6rem; } .actions > * { flex: 1; } dl { grid-template-columns: 1fr; gap: .4rem; } dd { margin-bottom: .6rem; } }

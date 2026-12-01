@@ -582,7 +582,8 @@
 }
 .wallet-shortcut:disabled { opacity: .6; cursor: wait; }
 
-.visits-link { margin-left: auto; padding: 8px 16px; border: 1px solid #ffffff70; border-radius: 8px; color: #fff; font-size: 14px; }
+.topbar-links { margin-left: auto; display: flex; gap: 8px; }
+.visits-link { padding: 8px 12px; border: 1px solid #ffffff70; border-radius: 8px; color: #fff; font-size: 14px; white-space: nowrap; }
 .chat-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .visits-link:hover { background: #ffffff18; }
 .wallet-shortcut:hover:not(:disabled) { background: #eaf2f8; }
@@ -593,6 +594,8 @@ button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px sol
   .logo { width: 152px; height: 48px; }
   .content { padding: 8px; }
   .brand-text { display: none; }
+  .topbar { height: auto; min-height: 80px; flex-wrap: wrap; padding-block: 10px; }
+  .topbar-links { flex-wrap: wrap; }
   .card { border-radius: 12px; }
   .chat { padding: 12px; }
   .composer-meta .muted { display: none; }
