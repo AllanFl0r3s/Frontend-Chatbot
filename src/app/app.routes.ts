@@ -1,12 +1,17 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './core/auth.guard';
 import { adminGuard } from './core/admin.guard';
+import { commercialWriterGuard } from './core/commercial-writer.guard';
 
 export const routes: Routes = [
   // Redirección inicial
   { path: '', pathMatch: 'full', redirectTo: 'login' },
 
   // Ruta Pública
+  {
+    path: 'privacidad', title: 'Privacidad | Istmania',
+    loadComponent: () => import('./privacy/privacy.component').then(m => m.PrivacyComponent),
+  },
   {
     path: 'login',
     loadComponent: () =>
@@ -33,11 +38,11 @@ export const routes: Routes = [
 
   // Consulta estructurada: usa el mismo JWT que el chat; el backend valida el acceso a rutas.
   {
-    path: 'sales/new', canActivate: [authGuard], title: 'Registrar venta | Istmania',
+    path: 'sales/new', canActivate: [authGuard, commercialWriterGuard], title: 'Registrar venta | Istmania',
     loadComponent: () => import('./sales/sale-form.component').then(m => m.SaleFormComponent),
   },
   {
-    path: 'clients/new', canActivate: [authGuard], title: 'Crear cliente | Istmania',
+    path: 'clients/new', canActivate: [authGuard, commercialWriterGuard], title: 'Crear cliente | Istmania',
     loadComponent: () => import('./clients/client-form.component').then(m => m.ClientFormComponent),
   },
   {

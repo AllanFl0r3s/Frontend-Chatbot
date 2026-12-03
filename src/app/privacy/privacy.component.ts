@@ -1,0 +1,48 @@
+import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+/** Informa del tratamiento de datos sin exigir iniciar sesion. */
+@Component({
+  standalone: true,
+  imports: [RouterLink],
+  template: `
+    <main>
+      <a routerLink="/login">← Volver al inicio de sesión</a>
+      <p class="eyebrow">ISTMANIA · DEMOSTRACIÓN ACADÉMICA</p>
+      <h1>Política de privacidad</h1>
+      <p>Actualizada el 3 de diciembre de 2026.</p>
+      <h2>Finalidad y datos que se guardan</h2>
+      <p>Esta réplica se utiliza para una demostración académica. Las pulperías, ventas,
+         pedidos y saldos son ficticios y no tienen validez comercial. Registramos los datos
+         de la cuenta, su rol y ruta, las sesiones y los mensajes enviados al chatbot.
+         Las contraseñas se almacenan mediante un hash; no se muestran en los reportes.</p>
+      <h2>Acceso y proveedores</h2>
+      <p>El administrador gestiona las cuentas. Los reportes por ruta requieren una sesión
+         y una asignación vigente. La aplicación utiliza Vercel, Render y Azure SQL para
+         publicar el servicio y guardar los datos de la réplica; Brevo para recuperar
+         contraseñas. Si se activa la integración con OpenAI, los mensajes necesarios para
+         esa consulta pueden enviarse al proveedor.</p>
+      <h2>Sesión y reportes</h2>
+      <p>El navegador conserva el token de acceso y los datos básicos de la sesión en su
+         almacenamiento local. Usa Salir al terminar, especialmente en equipos compartidos.
+         Los PDF descargados quedan bajo el control de quien los descarga.</p>
+      <h2>Conservación y solicitudes</h2>
+      <p>Los datos se conservan durante la evaluación del proyecto. No hay eliminación
+         automática por plazo implementada. Para solicitar revisión, corrección o eliminación
+         de tu cuenta, contacta al responsable que te proporcionó el acceso. La eliminación
+         se revisa junto con los registros relacionados y las copias de respaldo.</p>
+      <h2>Qué información ingresar</h2>
+      <p>Usa datos ficticios para las pruebas. No ingreses contraseñas en el chat, datos
+         bancarios, documentos personales ni información real de clientes de la empresa.</p>
+    </main>
+  `,
+  styles: `
+    :host { display: block; min-height: 100dvh; padding: 2rem 1rem; background: #edf4f8; color: #17394b; }
+    main { max-width: 760px; margin: auto; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 20px; background: white; border-top: 5px solid #0b4b6a; }
+    a { color: #08496c; text-underline-offset: 4px; }
+    .eyebrow { margin-top: 2rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); } h2 { margin-top: 1.8rem; font-size: 1.2rem; }
+    p { line-height: 1.7; } a:focus-visible { outline: 3px solid #4d85aa; outline-offset: 4px; }
+  `,
+})
+export class PrivacyComponent {}

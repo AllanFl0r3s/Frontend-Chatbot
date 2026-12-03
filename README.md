@@ -1,5 +1,18 @@
 ﻿LEARN-CAP-72EA885A
-# Chatbot académico — semana 7 en preparación
+# Chatbot académico — Istmania
+
+## Semana 8 en desarrollo
+
+Revision de seguridad y pendientes en [docs/seguridad.md](docs/seguridad.md);
+avance en [docs/bitacora/semana-8.md](docs/bitacora/semana-8.md).
+Incluye cabeceras HTTP, politica de privacidad, token publico y permisos de
+Supervisor. Son cambios preparados para validar y publicar, no una certificacion
+de la entrega completa. La carga segura de archivos y la auditoria en la app
+siguen pendientes.
+
+Los apartados de semanas anteriores conservan su estado historico; para el estado
+actual consultar la bitacora de semana 8. Publicar primero el backend y actualizar
+`scripts/ci/backend-ref` con su commit antes de publicar este frontend.
 
 ## Semana 7
 

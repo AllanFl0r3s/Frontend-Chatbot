@@ -11,6 +11,7 @@
     "build:preview": "ng build --configuration preview",
     "build:cloud": "node scripts/cloud-environment.cjs && ng build --configuration cloud",
     "test:cloud-config": "node --test test/cloud-environment.test.cjs",
+    "test:security-config": "node --test test/security-config.test.cjs",
     "test:auth-session:node": "node test/run-auth-session-unit.cjs",
     "test:unit:ci": "node test/run-auth-session-unit.cjs test/week7-unit-entry.ts",
     "test:e2e": "playwright test",

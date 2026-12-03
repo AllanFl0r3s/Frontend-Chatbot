@@ -75,6 +75,12 @@ export class AuthService {
     return !!this.token;
   }
 
+  /** Solo controla la interfaz; los permisos reales se resuelven en la API. */
+  canWriteCommercial(): boolean {
+    const role = this.user()?.roleId;
+    return role === 1 || role === 2;
+  }
+
   private get storage(): Storage | null {
     if (!isPlatformBrowser(this.platformId)) {
       return null;
