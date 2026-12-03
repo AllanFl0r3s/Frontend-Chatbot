@@ -7,8 +7,11 @@ Revision de seguridad y pendientes en [docs/seguridad.md](docs/seguridad.md);
 avance en [docs/bitacora/semana-8.md](docs/bitacora/semana-8.md).
 Incluye cabeceras HTTP, politica de privacidad, token publico y permisos de
 Supervisor. Son cambios preparados para validar y publicar, no una certificacion
-de la entrega completa. La carga segura de archivos y la auditoria en la app
-siguen pendientes.
+de la entrega completa. El siguiente avance incorpora
+[comprobantes privados y auditoria comercial](docs/comprobantes-auditoria.md),
+con SQL 022 para DW_ISTMA y dos nuevos recorridos de pantalla en Playwright.
+Faltan publicar y verificar estos cambios en HTTPS, completar el export del curso
+y cerrar la entrega.
 
 Los apartados de semanas anteriores conservan su estado historico; para el estado
 actual consultar la bitacora de semana 8. Publicar primero el backend y actualizar

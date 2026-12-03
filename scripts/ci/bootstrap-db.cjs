@@ -60,8 +60,16 @@ async function ownedDatabase(name) {
     await auth.request().batch(migration('database/academic/010_CHATBOT_rutas_usuarios.sql', 'transaction'));
     const roles = await auth.request().query('SELECT COUNT(*) AS count FROM dbo.TBL_ROLES');
     if (!roles.recordset[0].count) await auth.request().query("INSERT dbo.TBL_ROLES(Nombre,Estado_Rol) VALUES(N'ADMINISTRADOR',1),(N'USUARIO',1)");
+    await auth.request().query(`
+      IF EXISTS(SELECT 1 FROM dbo.TBL_ROLES WHERE ID_ROL=3 AND Nombre<>N'SUPERVISOR')
+        THROW 54500,N'Rol 3 inesperado en fixture CI.',1;
+      IF NOT EXISTS(SELECT 1 FROM dbo.TBL_ROLES WHERE ID_ROL=3) BEGIN
+        SET IDENTITY_INSERT dbo.TBL_ROLES ON;
+        INSERT dbo.TBL_ROLES(ID_ROL,Nombre,Estado_Rol) VALUES(3,N'SUPERVISOR',1);
+        SET IDENTITY_INSERT dbo.TBL_ROLES OFF;
+      END;`);
     const hash = await bcrypt.hash('SoloPruebaCI-2026!', 10);
-    for (const [username, role] of [['ci.admin', 1], ['ci.vendedor', 2]]) {
+    for (const [username, role] of [['ci.admin', 1], ['ci.vendedor', 2], ['ci.supervisor', 3], ['ci.otro', 2]]) {
       await auth.request().input('username', username).input('hash', hash).input('role', role).query(`
         IF NOT EXISTS(SELECT 1 FROM dbo.TBL_USUARIOS WHERE Usuario=@username)
         INSERT dbo.TBL_USUARIOS(Id_Rol,Nombre,Usuario,Email,PasswordHash,Estado,RutaCodigo,RutaGestionada)
@@ -80,8 +88,10 @@ async function ownedDatabase(name) {
       await business.request().batch(migration(file));
     // La 015 admite expresamente este fixture con su marca de propiedad.
     await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic/015_metricas_compras.sql'),'utf8'));
+    for (const file of ['017_crear_clientes.sql','018_metricas_productos.sql','019_registrar_ventas.sql','022_comprobantes_auditoria.sql'])
+      await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic',file),'utf8'));
     const count = await business.request().query('SELECT COUNT(*) AS count FROM academico.VendedorClientes');
     if (count.recordset[0].count !== 50) throw Error('La fixture debe tener 50 pulperías.');
   } finally { await business.close(); }
-  console.log('Fixture CI lista: dos bases aisladas, dos cuentas ficticias y 50 pulperías.');
+  console.log('Fixture CI lista: dos bases aisladas, cuatro cuentas de tres roles y 50 pulperías.');
 })().catch(error => { console.error(error.message); process.exitCode = 1; });

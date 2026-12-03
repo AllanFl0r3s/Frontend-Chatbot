@@ -17,6 +17,8 @@
 
     <nav class="topbar-links" aria-label="Herramientas de la ruta">
       <a *ngIf="auth.canWriteCommercial()" routerLink="/sales/new" class="visits-link">Registrar venta</a>
+      <a *ngIf="auth.canWriteCommercial()" routerLink="/sales/receipts" class="visits-link">Mis ventas</a>
+      <a *ngIf="auth.user()?.roleId === 1" routerLink="/audit" class="visits-link">Auditoría</a>
       <a *ngIf="auth.canWriteCommercial()" routerLink="/clients/new" class="visits-link">Crear cliente</a>
       <a routerLink="/metrics" class="visits-link">Métricas</a>
     </nav>
