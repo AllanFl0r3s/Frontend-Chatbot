@@ -1,5 +1,10 @@
 # Permisos y propiedad de los datos
 
+> Avance 03/12/2026: se preparo el rol Supervisor (3), de consulta por ruta sin
+> altas de clientes ni ventas. Ver la matriz vigente del avance en
+> [seguridad.md](seguridad.md). Requiere aplicar 021 en CHATBOT y publicar el
+> backend. El contenido siguiente conserva la revision historica de noviembre.
+
 Actualizado: 6 de noviembre de 2026. Alcance: aplicación académica, con datos ficticios y bases locales CHATBOT/DW_ISTMA. Las funciones pendientes se indican expresamente; esta matriz no certifica todavía el despliegue público de semana 4.
 
 ## Roles actuales

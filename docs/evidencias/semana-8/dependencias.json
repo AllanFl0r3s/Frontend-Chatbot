@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-03",
+  "scope": "npm audit completo, incluidas dependencias de desarrollo; resultado local, no del despliegue",
+  "frontend": {
+    "before": {
+      "info": 0,
+      "low": 1,
+      "moderate": 22,
+      "high": 36,
+      "critical": 5,
+      "total": 64
+    },
+    "after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 10,
+      "high": 1,
+      "critical": 0,
+      "total": 11
+    }
+  },
+  "backend": {
+    "before": {
+      "info": 0,
+      "low": 1,
+      "moderate": 26,
+      "high": 17,
+      "critical": 3,
+      "total": 47
+    },
+    "after": {
+      "info": 0,
+      "low": 0,
+      "moderate": 20,
+      "high": 0,
+      "critical": 0,
+      "total": 20
+    }
+  },
+  "note": "Cero criticas no significa ausencia de vulnerabilidades. Persiste un aviso alto de tar en frontend y avisos moderados en ambos."
+}

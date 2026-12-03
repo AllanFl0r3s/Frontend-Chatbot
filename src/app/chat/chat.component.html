@@ -16,8 +16,8 @@
     </button>
 
     <nav class="topbar-links" aria-label="Herramientas de la ruta">
-      <a routerLink="/sales/new" class="visits-link">Registrar venta</a>
-      <a routerLink="/clients/new" class="visits-link">Crear cliente</a>
+      <a *ngIf="auth.canWriteCommercial()" routerLink="/sales/new" class="visits-link">Registrar venta</a>
+      <a *ngIf="auth.canWriteCommercial()" routerLink="/clients/new" class="visits-link">Crear cliente</a>
       <a routerLink="/metrics" class="visits-link">Métricas</a>
     </nav>
     <button class="logout-btn" type="button" (click)="logout()" [disabled]="auth.loggingOut()" title="Cerrar sesión" aria-label="Cerrar sesión">
