@@ -22,6 +22,8 @@ article span, article small, .footnote { color: #526a7b; }
 .table-heading { padding: 1.25rem; border-bottom: 1px solid #d6e2eb; }
 .table-heading span { font-size: .85rem; color: #526a7b; }
 .table-scroll { overflow-x: auto; }
+.table-hint { display: none; font-size: .85rem; color: #526a7b; padding: 0 1.25rem; }
+@media(max-width:700px) { .table-hint { display: block; } }
 table { width: 100%; border-collapse: collapse; min-width: 940px; }
 th, td { padding: 1rem; text-align: left; font-size: .9rem; border-bottom: 1px solid #e6edf3; }
 th { background: #f5f8fb; color: #08496c; }

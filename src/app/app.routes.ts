@@ -38,6 +38,14 @@ export const routes: Routes = [
 
   // Consulta estructurada: usa el mismo JWT que el chat; el backend valida el acceso a rutas.
   {
+    path: 'sales/receipts', canActivate: [authGuard, commercialWriterGuard], title: 'Ventas y comprobantes | Istmania',
+    loadComponent: () => import('./sales/sales-receipts.component').then(m => m.SalesReceiptsComponent),
+  },
+  {
+    path: 'audit', canActivate: [adminGuard], title: 'Auditoría comercial | Istmania',
+    loadComponent: () => import('./audit/audit.component').then(m => m.AuditComponent),
+  },
+  {
     path: 'sales/new', canActivate: [authGuard, commercialWriterGuard], title: 'Registrar venta | Istmania',
     loadComponent: () => import('./sales/sale-form.component').then(m => m.SaleFormComponent),
   },

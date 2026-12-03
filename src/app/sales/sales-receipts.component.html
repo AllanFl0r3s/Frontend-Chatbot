@@ -1,0 +1,34 @@
+<app-platform-header subtitle="Ventas y comprobantes" />
+<main class="metrics">
+  <div class="page-heading"><span class="eyebrow">Asistente comercial</span><h1>Mis ventas y comprobantes</h1><p>Consulta las ventas registradas desde la plataforma y adjunta su comprobante.</p></div>
+  <p class="notice">Demostración académica: utiliza únicamente imágenes con datos ficticios.</p>
+  <form class="filters" (ngSubmit)="load()"><label>Mes de venta<input name="month" type="month" [(ngModel)]="month" [max]="maxMonth" [disabled]="loading() || uploading()" required></label>
+    <button type="submit" [disabled]="loading() || uploading()">{{ loading() ? 'Consultando…' : 'Consultar' }}</button><a routerLink="/sales/new">Registrar venta</a></form>
+  <p *ngIf="loading()" role="status">Cargando ventas…</p>
+  <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
+  <p *ngIf="message()" class="success-note" role="status">{{ message() }}</p>
+  <ng-container *ngIf="data() as report">
+    <p class="period"><strong>{{ routeLabel(report.route) }}</strong><span>Mes: {{ report.month }}</span></p>
+    <section class="ranking" aria-labelledby="receipt-sales-title"><div class="table-heading"><h2 id="receipt-sales-title">Ventas registradas</h2><span>Hasta {{ report.limit }} ventas más recientes del mes</span></div>
+      <p class="table-hint">Desliza la tabla hacia los lados para ver el producto y el comprobante.</p>
+      <div class="table-scroll" role="region" aria-label="Ventas y comprobantes; desplaza para ver las acciones" tabindex="0">
+        <table><thead><tr><th>Venta</th><th>Fecha</th><th>Pulpería</th><th>Producto</th><th>Monto vendido</th><th>Comprobante</th></tr></thead>
+          <tbody><tr *ngFor="let sale of report.rows"><td>#{{ sale.id }}</td><td>{{ sale.date | date:'dd/MM/yyyy' }}</td><td>{{ sale.clientCode }} · {{ sale.clientName }}</td><td>{{ sale.productName }}</td><td class="numeric">{{ +sale.total | currency:'HNL':'L ':'1.2-2' }}</td>
+            <td class="receipt-status"><button *ngIf="!sale.receiptId; else receiptDownload" type="button" (click)="choose(sale)" [disabled]="uploading()" [attr.aria-label]="'Adjuntar comprobante de venta ' + sale.id">Adjuntar imagen</button>
+              <ng-template #receiptDownload><button type="button" (click)="download(sale)" [disabled]="downloading() !== null" [attr.aria-label]="'Descargar comprobante de venta ' + sale.id">{{ downloading() === sale.id ? 'Descargando…' : 'Descargar PNG' }}</button></ng-template></td></tr></tbody>
+        </table>
+      </div><p *ngIf="!report.rows.length" class="empty">No hay ventas registradas desde la plataforma en este mes.</p>
+    </section>
+  </ng-container>
+  <section *ngIf="selected() as sale" class="upload-panel" aria-labelledby="upload-title">
+    <h2 id="upload-title">Comprobante de la venta #{{ sale.id }}</h2><p>{{ sale.clientName }} · {{ sale.productName }}</p>
+    <fieldset [disabled]="uploading()"><label for="receipt-file">Imagen del comprobante</label><input #receiptFile id="receipt-file" type="file" accept="image/png,image/jpeg" (change)="selectFile($event)" aria-describedby="receipt-help">
+      <p id="receipt-help" class="footnote">PNG o JPG, hasta 2 MB y 4096 × 4096 píxeles. Un comprobante por venta; se guarda y descarga como PNG.</p>
+      <p *ngIf="file() as chosen" class="footnote">Seleccionado: {{ chosen.name }}</p>
+      <p *ngIf="uploadError()" class="error" role="alert">{{ uploadError() }}</p>
+      <button type="button" (click)="upload()" [disabled]="!file() || uploading()">{{ uploading() ? 'Guardando imagen…' : 'Guardar comprobante' }}</button>
+      <button type="button" (click)="selected.set(null)">Cancelar</button>
+    </fieldset>
+  </section>
+  <p class="footnote">El vendedor consulta sus propias ventas. El administrador puede consultar las ventas de su ruta asignada. Los comprobantes requieren iniciar sesión y no tienen enlaces públicos.</p>
+</main>

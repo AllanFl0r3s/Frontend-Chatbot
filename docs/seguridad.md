@@ -11,7 +11,7 @@ la entrega completa de semana 8 ni el despliegue de los cambios de esta rama.
 | Acceso a datos ajenos y elevacion de permisos | Administracion restringida a rol 1; metricas y ventas comprueban la ruta en SQL. Faltaba diferenciar un supervisor de consulta. | JwtStrategy consulta rol y estado vigentes. OperationalWriterGuard permite altas solo a roles 1 y 2; el rol 3 no registra ventas ni clientes. Angular oculta las acciones y redirige al reporte. | Guardas probadas; falta aplicar 021 en CHATBOT y comprobar el supervisor con una cuenta real en produccion. |
 | Inyeccion SQL y entradas manipuladas | Clientes, ventas y metricas usan parametros; los importes y cantidades se validan en servidor. | SalesService y ClientsService usan parametros @0, @1 y procedimientos. El registro publico fija rol 2; no acepta elevar privilegios desde el formulario. | Conservar pruebas HTTP/SQL de cantidades, precios, campos ajenos y ruta. Esta revision no afirma haber auditado cada consulta heredada del chat. |
 | Robo o reutilizacion de sesiones | El token vive en localStorage: un XSS podria leerlo. | Contrasenas bcrypt; JWT con caducidad, sesion SQL y huella de credenciales. Logout revoca la sesion en servidor. No usar HTML sin sanitizar para mensajes. | Pruebas de revocacion existentes. Pendiente revisar todo el renderizado del chat y repetir los recorridos en produccion. No se ha migrado a cookies HttpOnly. |
-| Archivos maliciosos o acceso publico a documentos | No hay carga de archivos implementada. Descargar PDF no equivale a cargar un archivo seguro. | Todavia no se habilito un endpoint de subida. | Pendiente implementar un caso util con limites de tamano, firma real del archivo, nombre generado, acceso autenticado por propietario/ruta y pruebas de rechazo. No declarar este requisito cumplido. |
+| Archivos maliciosos o acceso publico a documentos | El primer avance no tenia cargas. | Comprobantes PNG/JPG: limite de 2 MB, firma/MIME/extension, decodificacion y regeneracion con Sharp, nombre generado, almacenamiento privado SQL y autorizacion por venta/ruta. No admite SVG ni PDF. | Pruebas reales de rechazo, propiedad, reintentos y descarga; SQL 022 y despliegue publico pendientes. Ver comprobantes-auditoria.md. |
 | Exposicion de datos, configuracion insegura y dependencias | Faltaban cabeceras explicitas y aviso de privacidad; npm audit encontro avisos criticos. | Cabeceras nosniff, DENY, HSTS en produccion y politica de referente. Politica publica /privacidad. Actualizaciones compatibles en los lockfiles y npm audit al nivel critical en CI. | Cero criticas observadas tras actualizar. Quedan avisos no criticos documentados; repetir audit y verificar las cabeceras HTTPS despues del merge. |
 
 ## Donde esta cada control
@@ -64,12 +64,24 @@ guardar una conversacion no equivale a autorizar escrituras comerciales.
 
 ## Puertas pendientes de la entrega
 
-- Carga segura de archivos y pantalla de bitacora de auditoria persistida en SQL.
+- Publicar comprobantes y auditoria preparados en esta rama; aplicar 022 en DW_ISTMA.
 - Exportacion `docs/db-export.json` con el formato exigido por el modulo 3.
   El inventario local supera veinte tablas, pero el conteo no reemplaza el export.
-- Cinco flujos completos de interfaz en el pipeline. Los cinco tests actuales
-  incluyen dos pruebas HTTP: no deben contarse como cinco recorridos de pantalla.
+- Comprobar en GitHub los siete tests Playwright: cinco recorridos de interfaz
+  y dos pruebas HTTP. Los dos recorridos nuevos cubren comprobantes y auditoria.
 - Recorrido publico con cada rol, cabeceras HTTPS, token publico y politica accesible.
 - Evidencia de commits reales, bitacora final y release `semana-8`, despues de validar.
 
 No fabricar commits, fechas ni resultados para completar los minimos de la plataforma.
+
+## Segundo avance: comprobantes y auditoria comercial
+
+Ver [comprobantes-auditoria.md](comprobantes-auditoria.md) para permisos, limites,
+operaciones realmente auditadas y fuentes de codigo. Auditoria solo para rol 1;
+comprobantes para vendedor propietario o administrador de la ruta asignada.
+Supervisor no accede a archivos ni altas. Los eventos se guardan dentro de la
+transaccion de la operacion; no son una simulacion del navegador.
+
+El alcance no incluye auditoria de login ni cambios de usuarios. Los filtros y
+la paginacion se validan en servidor. SSR no solicita estos datos privados sin
+el token del navegador. La prueba de produccion sigue pendiente hasta el despliegue.

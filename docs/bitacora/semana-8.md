@@ -40,19 +40,60 @@ Los controles y limites de la revision estan en `../seguridad.md`.
 No se equipara un build local con un pipeline remoto aprobado. No se han creado
 commits, merge, etiqueta ni release automaticamente.
 
-## Pendiente
+## Correccion del primer pipeline
 
 Correccion del pipeline del 03/12: el run 47206396133 aprobo backend, preparacion
 SQL y metricas con SQL real, pero fallo en cuatro pruebas de Supervisor del navegador
 por NG0908 (faltaba configurar Angular sin Zone.js en el TestBed). Se agrego
 `provideZonelessChangeDetection()` al spec. La misma orden del pipeline con CI=true
 aprobo localmente las 42 pruebas de Chromium; las 40 pruebas Node/Angular tambien
-aprobaron. Falta publicar este ajuste y comprobar la nueva ejecucion en GitHub.
+aprobaron. El autor publico el ajuste y la captura posterior mostro el check de
+push aprobado y el de pull_request en progreso. Esa captura no certifica por si
+sola el merge y el recorrido publico final.
 
-Carga segura de archivos; bitacora de auditoria en la app; export del modulo 3;
-completar cinco recorridos de interfaz; aplicar el rol en la replica, publicar
-primero backend y luego frontend con su SHA actualizado; comprobacion HTTPS y
-release semana-8 al cerrar la entrega.
+## Segundo avance: comprobantes y auditoria
+
+Implementado en `semana-8/comprobantes-auditoria`, sin commits ni publicacion automatica:
+
+- Mis ventas permite adjuntar PNG/JPG de hasta 2 MB, conservarlo en SQL y descargarlo
+  con autenticacion. Se comprueba creador, ruta vigente, MIME, extension, firma y
+  decodificacion; se genera un PNG nuevo sin metadatos originales.
+- Auditoria comercial de clientes nuevos, ventas y comprobantes mediante triggers
+  dentro de la transaccion. Vista para administrador con filtros y paginacion.
+- Migracion 022 para DW_ISTMA y verificador SQL de IDs, tamanos y eventos. Aplicada
+  y repetida solo en fixture local aislado; no ejecutada automaticamente en Azure.
+- UI con la marca azul, accesos desde chat y administracion; politica de privacidad
+  actualizada. Las dos pantallas privadas no consultan datos durante SSR sin token.
+- Dos recorridos Playwright adicionales: comprobante con recarga/descarga/logout y
+  auditoria con filtros/logout y rechazo de Supervisor. Ahora hay cinco recorridos
+  de pantalla y dos integraciones HTTP en Playwright.
+
+El alcance, controles y limites estan en [comprobantes-auditoria.md](../comprobantes-auditoria.md).
+
+Validacion final local de este segundo avance:
+
+- Backend: build y 298 pruebas Jest aprobadas; npm audit al nivel critical aprobado
+  (permanecen 20 avisos moderados). Sharp 0.35.6 y lockfiles npm/pnpm sincronizados;
+  frozen-lockfile aprobado y dependencias Linux incluidas para CI y Render.
+- Integraciones SQL del pipeline: cuatro aprobadas (metricas HTTP, top de productos,
+  ventas y comprobantes/auditoria), sin omisiones. Incluyen archivos de mas de 8 KB,
+  aislamiento entre cuentas, revocacion de ruta, SQL limitado, paginacion y rollback.
+- Frontend: build cloud, 44 pruebas Node/Angular, 46 pruebas en Chromium y dos de
+  configuracion de seguridad aprobadas. Quedan advertencias de tamano de estilos.
+- Playwright completo: siete pruebas aprobadas, cinco con recorridos de pantalla
+  y dos de integracion HTTP. API, JWT y SQL reales en las bases CI aisladas.
+- Se inspeccionaron capturas de comprobantes y auditoria en escritorio y movil.
+  Las tablas se desplazan dentro de su contenedor y tienen una indicacion visible
+  en movil. No se publico informacion real de clientes.
+
+La ejecucion remota de esta rama y las pruebas en produccion quedan pendientes
+de los commits, SHA del backend, PR, migracion de Azure y despliegue del autor.
+
+## Pendientes actuales
+
+Publicar primero backend y luego frontend con su SHA actualizado; ejecutar 022 en
+DW_ISTMA de Azure y repetir los recorridos en HTTPS; export del modulo 3; terminar
+revision de secretos/historial y comprobaciones de entrega; release semana-8 al cerrar.
 
 ## Autoria y herramientas
 

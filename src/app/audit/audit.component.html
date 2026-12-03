@@ -1,0 +1,23 @@
+<app-platform-header subtitle="Administración · Auditoría" />
+<main class="metrics">
+  <div class="page-heading"><span class="eyebrow">Administración</span><h1>Auditoría comercial</h1><p>Consulta quién creó un cliente, registró una venta o adjuntó un comprobante.</p></div>
+  <p class="notice">Se registran las operaciones nuevas desde que se habilita esta función. Los datos de la demostración son ficticios.</p>
+  <form class="filters" (ngSubmit)="load()">
+    <label>Mes del registro<input name="month" type="month" [(ngModel)]="month" (ngModelChange)="data.set(null)" [max]="maxMonth" [disabled]="loading()" required></label>
+    <label>Acción<select aria-label="Acción" name="action" [(ngModel)]="action" (ngModelChange)="data.set(null)" [disabled]="loading()"><option value="">Todas las acciones</option><option value="CLIENTE_CREADO">Cliente creado</option><option value="VENTA_REGISTRADA">Venta registrada</option><option value="COMPROBANTE_ADJUNTADO">Comprobante adjuntado</option></select></label>
+    <label>Ruta<select aria-label="Ruta" name="route" [(ngModel)]="route" (ngModelChange)="data.set(null)" [disabled]="loading()"><option value="">Todas las rutas</option><option *ngFor="let item of routes" [value]="item.code">{{ item.code }} · {{ item.municipality }}</option></select></label>
+    <button type="submit" [disabled]="loading()">{{ loading() ? 'Consultando…' : 'Consultar' }}</button><a routerLink="/users">Administrar usuarios</a>
+  </form>
+  <p *ngIf="loading()" role="status">Cargando auditoría…</p><p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
+  <section *ngIf="data() as report" class="ranking" aria-labelledby="audit-records-title">
+    <div class="table-heading"><h2 id="audit-records-title">Registros de actividad</h2><span>50 registros por página · Hora de Honduras</span></div>
+    <p class="table-hint">Desliza la tabla hacia los lados para ver la cuenta, la ruta y el detalle.</p>
+    <div class="table-scroll" role="region" aria-label="Auditoría comercial; desplaza para ver el detalle" tabindex="0"><table>
+      <thead><tr><th>Fecha y hora</th><th>Acción</th><th>Cuenta</th><th>Ruta</th><th>Registro</th><th>Detalle</th></tr></thead>
+      <tbody><tr *ngFor="let row of report.rows"><td>{{ row.createdAt | date:'dd/MM/yyyy HH:mm':'-0600' }}</td><td>{{ labels[row.action] || row.action }}</td><td>#{{ row.userId }}</td><td>{{ row.route }}</td><td>#{{ row.record }}</td><td>{{ row.detail }}</td></tr></tbody>
+    </table></div>
+    <p *ngIf="!report.rows.length" class="empty">No hay registros con estos filtros.</p>
+    <div class="table-heading"><button *ngIf="report.next as cursor" type="button" (click)="load(cursor)" [disabled]="loading()">Ver registros anteriores</button><button type="button" (click)="load()" [disabled]="loading()">Volver a los más recientes</button></div>
+  </section>
+  <p class="footnote">La cuenta se muestra por su identificador interno. Esta pantalla no permite modificar ni eliminar registros.</p>
+</main>

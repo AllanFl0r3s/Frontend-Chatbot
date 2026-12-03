@@ -15,13 +15,15 @@ import { RouterLink } from '@angular/router';
       <p>Esta réplica se utiliza para una demostración académica. Las pulperías, ventas,
          pedidos y saldos son ficticios y no tienen validez comercial. Registramos los datos
          de la cuenta, su rol y ruta, las sesiones y los mensajes enviados al chatbot.
-         Las contraseñas se almacenan mediante un hash; no se muestran en los reportes.</p>
+         También guardamos los comprobantes de venta que adjuntes y la auditoría de altas
+         comerciales. Las contraseñas se almacenan mediante un hash; no se muestran en los reportes.</p>
       <h2>Acceso y proveedores</h2>
       <p>El administrador gestiona las cuentas. Los reportes por ruta requieren una sesión
          y una asignación vigente. La aplicación utiliza Vercel, Render y Azure SQL para
          publicar el servicio y guardar los datos de la réplica; Brevo para recuperar
          contraseñas. Si se activa la integración con OpenAI, los mensajes necesarios para
-         esa consulta pueden enviarse al proveedor.</p>
+         esa consulta pueden enviarse al proveedor. Los comprobantes se guardan en la réplica
+         y no se envían a OpenAI. La auditoría comercial la consulta el administrador.</p>
       <h2>Sesión y reportes</h2>
       <p>El navegador conserva el token de acceso y los datos básicos de la sesión en su
          almacenamiento local. Usa Salir al terminar, especialmente en equipos compartidos.
