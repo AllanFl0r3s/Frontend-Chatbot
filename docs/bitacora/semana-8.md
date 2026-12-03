@@ -42,6 +42,13 @@ commits, merge, etiqueta ni release automaticamente.
 
 ## Pendiente
 
+Correccion del pipeline del 03/12: el run 47206396133 aprobo backend, preparacion
+SQL y metricas con SQL real, pero fallo en cuatro pruebas de Supervisor del navegador
+por NG0908 (faltaba configurar Angular sin Zone.js en el TestBed). Se agrego
+`provideZonelessChangeDetection()` al spec. La misma orden del pipeline con CI=true
+aprobo localmente las 42 pruebas de Chromium; las 40 pruebas Node/Angular tambien
+aprobaron. Falta publicar este ajuste y comprobar la nueva ejecucion en GitHub.
+
 Carga segura de archivos; bitacora de auditoria en la app; export del modulo 3;
 completar cinco recorridos de interfaz; aplicar el rol en la replica, publicar
 primero backend y luego frontend con su SHA actualizado; comprobacion HTTPS y

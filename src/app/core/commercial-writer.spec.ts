@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { AuthService } from './auth.service';
@@ -7,7 +8,7 @@ import { commercialWriterGuard } from './commercial-writer.guard';
 describe('Navegacion comercial por rol', () => {
   const router = { createUrlTree: (commands: string[]) => commands.join('') };
   beforeEach(() => TestBed.configureTestingModule({ providers: [
-    provideHttpClient(), { provide: Router, useValue: router },
+    provideZonelessChangeDetection(), provideHttpClient(), { provide: Router, useValue: router },
   ] }));
   afterEach(() => localStorage.clear());
   const navigate = () => TestBed.runInInjectionContext(() => commercialWriterGuard({} as any, {} as any));
