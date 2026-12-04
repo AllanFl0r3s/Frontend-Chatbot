@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-04T22:27:49.4346253Z",
+  "cause": "El fixture recien creado solo tenia ventas S08; el test global necesita otra ruta.",
+  "fix": "Semilla CI idempotente S01 con producto resuelto por ProductCode; guardas y permisos conservados.",
+  "validation": {
+    "freshDatabases": true,
+    "bootstrapRunsPerFixture": 2,
+    "seedOccurrencesAfterRepeat": 1,
+    "nativeSqlIntegrationsPassed": 4,
+    "playwrightPassed": 9,
+    "playwrightSeconds": 42.1,
+    "temporaryDatabasesCleaned": true
+  },
+  "scope": "SQL Server local, bases temporales nuevas marcadas; adaptacion exclusiva de nombres CI. No se modifico Azure.",
+  "githubVerification": "pending-commit-and-push"
+}

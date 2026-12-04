@@ -221,3 +221,26 @@ el mismo codigo confirmado. El marcador serverControlUncommitted ahora es false.
 Comprobacion de igualdad del control y los tres tests de export/release aprobados.
 Falta commit/push del ajuste en el mismo PR #35 para repetir los checks remotos.
 No requiere nuevas migraciones ni cambios adicionales en el backend.
+
+## Fixture limpio del pipeline de metricas
+
+El run 47437020095 ya aprobo la referencia y la igualdad del backend, pero fallo
+en la integracion de metricas: el total global no superaba al de S08. La base nueva
+del runner solo tenia ventas en esa ruta; el entorno local tambien tenia datos S01.
+La prueba dependia de esos datos previos sin declararlos en la preparacion de CI.
+
+Se agrego una venta ficticia minima de S01 al bootstrap exclusivo de CI, idempotente,
+fechada 15/11/2026. El producto se resuelve por la vista y su codigo publico, no
+suponiendo que el SKU interno coincide con el alias PT. La preparacion verifica
+ventas de S01 y S08 antes de continuar. No modifica Azure ni datos publicados.
+
+Para comprobarlo se crearon dos bases locales nuevas y marcadas, con nombres
+temporales; se aplico el bootstrap dos veces y la semilla aparecio una sola vez.
+Las cuatro integraciones del pipeline aprobaron contra esas bases desde cero.
+El adaptador del experimento solo cambia los nombres de las bases CI y conserva
+las marcas/guardas. Las bases temporales se eliminan tras la comprobacion.
+
+Tambien se repitieron los nueve casos Playwright contra otro par de bases nuevas:
+nueve aprobados en 42,1 segundos. Esto evita validar solo con datos acumulados
+del entorno local. El runner de GitHub debe confirmar el cambio despues del push;
+no se afirma que ese nuevo run remoto ya haya aprobado.
