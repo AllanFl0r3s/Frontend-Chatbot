@@ -89,11 +89,32 @@ Validacion final local de este segundo avance:
 La ejecucion remota de esta rama y las pruebas en produccion quedan pendientes
 de los commits, SHA del backend, PR, migracion de Azure y despliegue del autor.
 
-## Pendientes actuales
+## Navegacion lateral del 04/12/2026
 
-Publicar primero backend y luego frontend con su SHA actualizado; ejecutar 022 en
-DW_ISTMA de Azure y repetir los recorridos en HTTPS; export del modulo 3; terminar
-revision de secretos/historial y comprobaciones de entrega; release semana-8 al cerrar.
+Se preparo `mejora/menu-lateral` desde main para sustituir los enlaces superiores
+por un panel izquierdo desplegable. Se comparte entre chat, administracion y
+las pantallas comerciales, con las opciones de administrador, vendedor y supervisor.
+El cierre de sesion tambien se centralizo y conserva la confirmacion del servidor.
+Se retiraron las cabeceras y estilos duplicados. No cambia API, SQL ni permisos.
+
+El panel admite Escape, clic exterior, teclado con foco contenido y retorno al
+boton Menu. Las pruebas existentes navegan a traves del panel y conservan sus
+comprobaciones de cartera, ventas, PDF, comprobantes y auditoria.
+
+Build cloud, 50 pruebas Node/Angular, 52 de navegador y ocho casos Playwright
+aprobados localmente. Capturas de los tres perfiles inspeccionadas; comprobado
+ancho de 320 px y pagina activa aun con filtros en URL. Ver
+[menu-lateral.md](../menu-lateral.md). Pendientes commit, PR y despliegue del autor.
+
+## Pendientes de publicacion y entrega
+
+El autor publico el avance de comprobantes y auditoria. Su captura de produccion
+mostro una venta nueva, #620 de S01, en Auditoria comercial y despues el selector
+de imagen. Aun falta confirmar el guardado y recuperacion del archivo en HTTPS y
+completar las comprobaciones publicas de los tres roles.
+
+Para este nuevo menu solo falta publicar el frontend. Siguen pendientes el export
+del modulo 3, la revision final de secretos/historial y entrega, y el release semana-8.
 
 ## Autoria y herramientas
 

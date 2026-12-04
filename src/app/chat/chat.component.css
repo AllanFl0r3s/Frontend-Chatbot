@@ -29,101 +29,6 @@
   border-bottom: 1px solid #e6d6a7;
 }
 
-.topbar {
-  height: 80px;
-  min-height: 80px;
-  padding: 0 24px;
-  background: #08496c;
-  color: #fff;
-  box-shadow: 0 3px 14px #042f4930;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 3px solid #ed1745;
-  gap: 12px;
-}
-
-.brand {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  color: inherit;
-  text-align: left;
-  font: inherit;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.profile-trigger {
-  cursor: pointer;
-  transition: opacity 0.2s ease;
-}
-
-.profile-trigger:hover {
-  opacity: 0.92;
-}
-
-.logo {
-  position: relative;
-  flex-shrink: 0;
-  width: 176px;
-  height: 52px;
-  border-radius: 10px;
-  box-shadow: 0 3px 10px #002b4640;
-  overflow: hidden;
-  background: #fff;
-  display: grid;
-  place-items: center;
-}
-
-.logo-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Oculta solo el margen blanco del archivo original; conserva la marca completa. */
-.logo-img.brand-original { object-fit: cover; }
-
-.brand-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-name {
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.brand-sub {
-  font-size: 12px;
-  color: #d2e4ef;
-  margin-top: 2px;
-}
-
-.logout-btn {
-  width: 40px;
-  height: 40px;
-  border: none;
-  border-radius: 50%;
-  background: transparent;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.logout-btn:hover {
-  background: #eaf2f8;
-  color: #08496c;
-}
-
 .content {
   padding: 24px;
   flex: 1;
@@ -529,9 +434,6 @@
 }
 
 @media (max-width: 768px) {
-  .topbar {
-    padding: 0 12px;
-  }
 
   .card-header {
     padding: 10px 14px;
@@ -582,23 +484,11 @@
 }
 .wallet-shortcut:disabled { opacity: .6; cursor: wait; }
 
-.topbar-links { margin-left: auto; display: flex; gap: 8px; }
-.visits-link { padding: 8px 12px; border: 1px solid #ffffff70; border-radius: 8px; color: #fff; font-size: 14px; white-space: nowrap; }
 .chat-shortcuts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.visits-link:hover { background: #ffffff18; }
 .wallet-shortcut:hover:not(:disabled) { background: #eaf2f8; }
-.topbar button:focus-visible, .topbar a:focus-visible { outline-color: #fff; }
 button:focus-visible, a:focus-visible, textarea:focus-visible { outline: 2px solid #08496c; outline-offset: 3px; }
-@media (max-width: 1100px) {
-  .topbar { height: auto; min-height: 80px; flex-wrap: wrap; padding-block: 10px; }
-  .topbar-links { flex-wrap: wrap; order: 3; flex-basis: 100%; }
-  .logout-btn { margin-left: auto; }
-}
 @media (max-width: 600px) {
-  .topbar { padding: 0 12px; }
-  .logo { width: 152px; height: 48px; }
   .content { padding: 8px; }
-  .brand-text { display: none; }
   .card { border-radius: 12px; }
   .chat { padding: 12px; }
   .composer-meta .muted { display: none; }

@@ -3,6 +3,9 @@
 
 ## Semana 8 en desarrollo
 
+04/12: [menu lateral por perfil](docs/menu-lateral.md), preparado en
+`mejora/menu-lateral` y pendiente de publicacion por PR del frontend.
+
 Revision de seguridad y pendientes en [docs/seguridad.md](docs/seguridad.md);
 avance en [docs/bitacora/semana-8.md](docs/bitacora/semana-8.md).
 Incluye cabeceras HTTP, politica de privacidad, token publico y permisos de
