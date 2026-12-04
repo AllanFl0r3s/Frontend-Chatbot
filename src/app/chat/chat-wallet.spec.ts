@@ -8,6 +8,14 @@ describe('Acceso guiado a la cartera de la ruta asignada', () => {
     api = { sendMessage: jasmine.createSpy('sendMessage') };
     chat = new ChatComponent({} as any, api as any, {});
   });
+  it('muestra el HTML recibido como texto y solo resalta los importes', () => {
+    const formatted = chat.formatMessage('<img src=x onerror="alert(1)"><script>alert(2)</script> L 3,200.00 & saldo');
+    expect(formatted).not.toContain('<img');
+    expect(formatted).not.toContain('<script');
+    expect(formatted).toContain('&lt;img');
+    expect(formatted).toContain('<b>L 3,200.00</b> &amp; saldo');
+    expect(chat.formatMessage('')).toBe('');
+  });
   it('muestra el saldo del servidor y conserva el borrador del usuario', () => {
     api.sendMessage.and.returnValues(of({ reply: 'Menú' }), of({ reply: 'Cartera y vencimientos' }), of({ reply: 'Saldo pendiente: L 3,200.00' }));
     chat.input = 'CLI-001'; chat.viewWallet();

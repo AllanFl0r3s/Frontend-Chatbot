@@ -1,87 +1,70 @@
 # Seguridad de la replica academica
 
-Revision: 3 de diciembre de 2026. Repositorios: Frontend-Chatbot y ChatbotBackendLocal.
-Este informe distingue codigo preparado, pruebas locales y publicacion. No certifica
-la entrega completa de semana 8 ni el despliegue de los cambios de esta rama.
+Revision: 04/12/2026. Repositorios Frontend-Chatbot y ChatbotBackendLocal.
+Estado y pasos de cierre en [entrega-semana-8.md](entrega-semana-8.md).
+Se distingue implementacion, prueba local y comprobacion publica. Release pendiente.
 
 ## Cinco amenazas revisadas
 
-| Amenaza | Encontrado | Control existente o cambio | Comprobacion y pendiente |
+| Amenaza | Hallazgo | Control y codigo del backend, salvo indicacion | Comprobacion y limite |
 |---|---|---|---|
-| Acceso a datos ajenos y elevacion de permisos | Administracion restringida a rol 1; metricas y ventas comprueban la ruta en SQL. Faltaba diferenciar un supervisor de consulta. | JwtStrategy consulta rol y estado vigentes. OperationalWriterGuard permite altas solo a roles 1 y 2; el rol 3 no registra ventas ni clientes. Angular oculta las acciones y redirige al reporte. | Guardas probadas; falta aplicar 021 en CHATBOT y comprobar el supervisor con una cuenta real en produccion. |
-| Inyeccion SQL y entradas manipuladas | Clientes, ventas y metricas usan parametros; los importes y cantidades se validan en servidor. | SalesService y ClientsService usan parametros @0, @1 y procedimientos. El registro publico fija rol 2; no acepta elevar privilegios desde el formulario. | Conservar pruebas HTTP/SQL de cantidades, precios, campos ajenos y ruta. Esta revision no afirma haber auditado cada consulta heredada del chat. |
-| Robo o reutilizacion de sesiones | El token vive en localStorage: un XSS podria leerlo. | Contrasenas bcrypt; JWT con caducidad, sesion SQL y huella de credenciales. Logout revoca la sesion en servidor. No usar HTML sin sanitizar para mensajes. | Pruebas de revocacion existentes. Pendiente revisar todo el renderizado del chat y repetir los recorridos en produccion. No se ha migrado a cookies HttpOnly. |
-| Archivos maliciosos o acceso publico a documentos | El primer avance no tenia cargas. | Comprobantes PNG/JPG: limite de 2 MB, firma/MIME/extension, decodificacion y regeneracion con Sharp, nombre generado, almacenamiento privado SQL y autorizacion por venta/ruta. No admite SVG ni PDF. | Pruebas reales de rechazo, propiedad, reintentos y descarga; SQL 022 y despliegue publico pendientes. Ver comprobantes-auditoria.md. |
-| Exposicion de datos, configuracion insegura y dependencias | Faltaban cabeceras explicitas y aviso de privacidad; npm audit encontro avisos criticos. | Cabeceras nosniff, DENY, HSTS en produccion y politica de referente. Politica publica /privacidad. Actualizaciones compatibles en los lockfiles y npm audit al nivel critical en CI. | Cero criticas observadas tras actualizar. Quedan avisos no criticos documentados; repetir audit y verificar las cabeceras HTTPS despues del merge. |
+| Datos ajenos y elevacion de rol | Era necesario separar Supervisor y no confiar en rutas/roles enviados por el navegador. | JwtStrategy consulta cuenta/rol/sesion vigentes; AdminGuard, OperationalWriterGuard y RouteAccessService comprueban permisos. SQL revalida ruta/propiedad de venta. Registro publico fija rol 2. | HTTP/SQL prueban otra cuenta, ruta revocada y supervisor. API publica devuelve 401 sin sesion. Falta recorrido HTTPS autenticado de los tres roles. |
+| Inyeccion SQL y entradas manipuladas | Las altas requieren validar cantidades, centavos, campos ajenos y reintentos. | SalesService y ClientsService enlazan parametros y validan; procedimientos SQL con idempotencia. IA no produce SQL ejecutable. | Pruebas de cantidades, precios, rutas, pagos y rollback. Existen interpolaciones heredadas de limites/objetos internos de configuracion: no se certifica formalmente cada consulta heredada. |
+| XSS y robo/reutilizacion de sesion | JWT en localStorage: XSS podria leerlo. Chat usaba innerHTML con sanitizacion Angular para resaltar importes. | Ahora ChatComponent.formatMessage escapa HTML antes de resaltar. Sin bypassSecurityTrustHtml. Bcrypt, caducidad, sesion SQL, huella de credenciales y logout con revocacion. | Nueva prueba img/script y formato monetario aprobada; revocacion probada. Escape nuevo pendiente de publicar. No se migro a cookies HttpOnly. |
+| Archivos maliciosos o ajenos | Faltaba carga privada con validacion del contenido. | receipt-image.ts: 2 MB, PNG/JPG, extension/MIME/firma, 4096 px/lado, una imagen. Sharp regenera PNG sin metadatos/contenido anexado. SQL privado, nombre generado, propiedad/ruta y limites de intentos/concurrencia. | Integracion real: falsos, truncados, grandes, otra cuenta, ruta cambiada, reintento/descarga. En HTTPS falta confirmar guardar, recargar y descargar. |
+| Exposicion y configuracion insegura | Faltaban cabeceras/privacidad; moderacion podia llamar OpenAI aun desactivando el clasificador. | Nosniff, DENY y HSTS; /privacidad. ModerationService ahora respeta OPENAI_ENABLED. Entorno privado y control de criticas en CI. | Cabeceras, politica y token comprobados en publico. Moderacion corregida/probada localmente, pendiente publicar. Gitleaks cero hallazgos; npm audit cero criticas. Persisten avisos no criticos. |
 
-## Donde esta cada control
+## Matriz y fuentes de permisos
 
-Backend:
-
-- `src/auth/jwt.strategy.ts`: cuenta, rol y sesion vigentes.
-- `src/auth/guards/admin.guard.ts`: administracion de cuentas y roles.
-- `src/auth/guards/operational-writer.guard.ts`: escritura comercial para administrador/vendedor.
-- `src/route-access/route-access.service.ts`: asignacion de rutas comprobada en servidor.
-- `src/sales/sales.service.ts` y `src/clients/clients.service.ts`: validacion y SQL parametrizado.
-- `src/security/security-headers.ts`: cabeceras de todas las respuestas, incluidos errores.
-- `database/academic/021_CHATBOT_supervisor.sql`: rol SUPERVISOR, sin crear cuentas ni reasignar usuarios.
-
-Frontend:
-
-- `vercel.json`: cabeceras del documento y recursos estaticos.
-- `src/app/core/commercial-writer.guard.ts`: navegacion por rol, sin sustituir a la API.
-- `src/app/privacy/privacy.component.ts`: politica de privacidad publica.
-- `public/verificacion.txt` y `src/index.html`: token publico LEARN-CAP-72EA885A.
-
-## Secretos, IA y datos
-
-Resultados de dependencias: [evidencia local](evidencias/semana-8/dependencias.json).
-El aviso alto restante esta en tar del frontend; las dependencias no estan libres
-de todos los avisos. El umbral de CI de este avance es cero criticas.
-
-La configuracion real se obtiene del entorno. `.env` y archivos de claves estan
-excluidos; `.env.example` solo debe contener ejemplos. No publicar credenciales de
-las cuentas de evaluacion. El token LEARN-CAP es publico y no autoriza operaciones.
-Falta completar un escaneo del historial antes de certificar ausencia de secretos.
-
-La app es una replica con datos ficticios. Si se activa OpenAI, se deben revisar las
-entradas y respuestas y documentar su uso. La IA no debe decidir permisos ni elegir
-una conexion SQL. No se afirma que todas las consultas heredadas esten ya auditadas.
-
-## Matriz de roles de este avance
-
-| Accion | Administrador (1) | Usuario / vendedor (2) | Supervisor (3) |
+| Accion | Administrador (1) | Usuario/vendedor (2) | Supervisor (3) |
 |---|---|---|---|
-| Administrar cuentas y asignar rutas | Si | No | No |
-| Consultar reportes y descargar PDF | Ruta asignada | Ruta asignada | Ruta asignada |
-| Crear clientes y registrar ventas | Ruta asignada | Ruta asignada | No |
-| Leer datos sin sesion | No | No | No |
+| Administrar cuentas/rutas | Si | No | No |
+| Reportes/PDF | Su ruta | Su ruta | Su ruta |
+| Crear clientes/ventas | Su ruta | Su ruta | No |
+| Comprobantes | Ventas de su ruta | Sus ventas de su ruta | No |
+| Auditoria comercial | Si | No | No |
+| Datos privados sin sesion | No | No | No |
 
-El registro publico siempre crea USUARIO. El supervisor se asigna desde la
-administracion despues de instalar el SQL y publicar el backend. Cambiar el rol en
-localStorage no concede permisos en la API. El chat sigue disponible para consultas;
-guardar una conversacion no equivale a autorizar escrituras comerciales.
+Fuentes: src/auth/jwt.strategy.ts, src/auth/guards/admin.guard.ts,
+src/auth/guards/operational-writer.guard.ts, src/route-access/route-access.service.ts,
+src/sales/sales-receipts.service.ts y src/audit/audit.service.ts del backend.
+El administrador tampoco recibe acceso comercial global sin ruta asignada.
+Registro publico fija USUARIO. El autor confirmo SQL 021 en Azure con tres roles.
+SQL 022 guarda eventos dentro de la transaccion comercial. No audita login ni
+edicion de cuentas y no ofrece modificar/borrar eventos desde la aplicacion.
 
-## Puertas pendientes de la entrega
+## Secretos y dependencias
 
-- Publicar comprobantes y auditoria preparados en esta rama; aplicar 022 en DW_ISTMA.
-- Exportacion `docs/db-export.json` con el formato exigido por el modulo 3.
-  El inventario local supera veinte tablas, pero el conteo no reemplaza el export.
-- Comprobar en GitHub los siete tests Playwright: cinco recorridos de interfaz
-  y dos pruebas HTTP. Los dos recorridos nuevos cubren comprobantes y auditoria.
-- Recorrido publico con cada rol, cabeceras HTTPS, token publico y politica accesible.
-- Evidencia de commits reales, bitacora final y release `semana-8`, despues de validar.
+[Gitleaks](evidencias/semana-8/secretos.json): version 8.30.1, binario verificado
+por checksum, cero hallazgos en el historial disponible de ambos repositorios,
+sin exclusiones personalizadas. Escaneo por patrones, no garantia absoluta.
+Nuevo workflow de secretos revisa historial con salida redactada. No publicar
+.env, claves, hashes ni contrasenas de evaluacion. LEARN-CAP-72EA885A es publico.
 
-No fabricar commits, fechas ni resultados para completar los minimos de la plataforma.
+[npm audit del cierre](evidencias/semana-8/dependencias-cierre.json): frontend
+0 criticas, 1 alta (tar), 10 moderadas; backend 0 criticas/altas, 20 moderadas.
+No se afirma ausencia de vulnerabilidades. Umbral CI: cero criticas; no se fuerzan
+actualizaciones mayores sin pruebas.
 
-## Segundo avance: comprobantes y auditoria comercial
+## IA, renderizado y autoria
 
-Ver [comprobantes-auditoria.md](comprobantes-auditoria.md) para permisos, limites,
-operaciones realmente auditadas y fuentes de codigo. Auditoria solo para rol 1;
-comprobantes para vendedor propietario o administrador de la ruta asignada.
-Supervisor no accede a archivos ni altas. Los eventos se guardan dentro de la
-transaccion de la operacion; no son una simulacion del navegador.
+OpenAiService clasifica a una intencion estructurada de un conjunto cerrado;
+no decide permisos/rutas/conexiones ni ejecuta SQL producido por el modelo.
+ModerationService corregido no crea cliente externo ni transmite mensajes cuando
+OPENAI_ENABLED no es exactamente true. Activado, conserva el rechazo de contenido
+marcado. Archivos no se envian a OpenAI. Esta correccion necesita publicar backend.
+La entrada del chat tiene limite de 300 caracteres y requiere JWT. La respuesta
+se escapa antes del resaltado y conserva la sanitizacion de Angular.
 
-El alcance no incluye auditoria de login ni cambios de usuarios. Los filtros y
-la paginacion se validan en servidor. SSR no solicita estos datos privados sin
-el token del navegador. La prueba de produccion sigue pendiente hasta el despliegue.
+Datos ficticios. Codex asistio en implementacion, revision y pruebas; Allan
+define el alcance, revisa y debe explicar los controles. Ver bitacora de semana 8.
+
+## Evidencia y pendientes
+
+[HTTP e historial](evidencias/semana-8/verificacion-publica.json),
+[navegador publico](evidencias/semana-8/navegador-publico.json) y
+[export real](db-export.json): HTTPS/cabeceras, propiedad, privacidad, rutas privadas,
+29 tablas fisicas, 22 comerciales y 31 FK. Export de SQL local CI, no inspeccion Azure.
+Falta comparar el ejemplo JSON exacto del modulo 3 y completar cinco recorridos
+HTTPS autenticados. Captura de venta #620 acredita una venta auditada, no todos
+los recorridos. No se creo release automaticamente; consultar guia de entrega.

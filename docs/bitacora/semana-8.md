@@ -121,3 +121,41 @@ del modulo 3, la revision final de secretos/historial y entrega, y el release se
 El autor definio el alcance y aprobo el rol Supervisor. Se utilizo Codex para la
 revision, implementacion y pruebas locales. El autor debe revisar los cambios,
 explicar sus controles y confirmar las pruebas publicas con las cuentas de evaluacion.
+
+
+## Cierre preparado el 04/12/2026
+
+Actualiza los pendientes historicos anteriores. Menu lateral en main por PR #33
+(dff859a); backend de comprobantes en main (109a66c). CI sigue fijado a 56a248f
+hasta publicar la nueva correccion de moderacion y copiar su SHA.
+
+- Export de metadatos reales de SQL Server local CI: 29 tablas, 22 comerciales,
+  cinco de acceso/chat, dos de infraestructura, 31 FK. Sin filas/credenciales.
+  Mermaid y diccionario actualizados. Generador de solo lectura con marca de CI.
+- El modulo 3 remite a un ejemplo JSON no incluido en el fragmento recibido;
+  integridad comprobada, formato exacto del importador aun sin certificar.
+- Gitleaks 8.30.1 con checksum verificado: cero hallazgos en ambos historiales.
+- npm audit: cero criticas; frontend una alta/diez moderadas; backend veinte moderadas.
+- HTTPS: login 394 ms, health 500 ms en esta medicion. Nosniff, DENY, HSTS,
+  token, titulo/es/viewport. Tres API privadas devuelven 401 sin sesion.
+  Navegador publico comprobo politica y cuatro redirecciones al login.
+- Frontend main: 78 commits en 15 dias, 30 commits de codigo sin merge recientes,
+  3415 lineas agregadas fuera de docs/Markdown/locks; backend 38 commits en 13 dias.
+  No se suman repositorios ni se cambian fechas.
+- Moderacion corregida: no llama OpenAI en modo desactivado. Tres pruebas nuevas;
+  301 Jest y build aprobados. Requiere PR del backend, sin migracion.
+- Escape de HTML antes del resaltado en chat. 51 unitarias frontend y dos de
+  seguridad aprobadas; dos pruebas nuevas de integridad/export y bloqueo de release.
+- Build cloud y 53 pruebas Chromium aprobados despues del escape. Cuatro
+  integraciones HTTP/JWT/SQL reales del pipeline aprobadas con el backend corregido,
+  sin omisiones. Persisten las advertencias de tamano de estilos conocidas.
+- Playwright completo repetido con ambas correcciones: ocho casos aprobados en
+  40,3 segundos, incluidos los cinco recorridos comerciales y el menu por rol.
+  Escaneo adicional de los archivos actuales, incluidos nuevos sin commit: cero
+  hallazgos en 219 archivos frontend y 212 backend.
+- Guia de cinco recorridos, evidencia y workflow manual de release preparados.
+  No se creo release ni se afirmo nueva evidencia autenticada en produccion.
+
+Ramas: backend semana-8/control-ia y frontend semana-8/cierre-entrega. Faltan
+PR/Live, SHA backend, PR/CI/Ready frontend, pruebas publicas finales y formato JSON.
+Pasos en [entrega-semana-8.md](../entrega-semana-8.md).

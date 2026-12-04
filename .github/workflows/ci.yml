@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=critical
       - run: npm run test:security-config
+      - run: node --test test/week8-delivery.test.cjs
       - run: npm run test:cloud-config
       - run: npm run test:unit:ci
       - run: npm run test:e2e:types

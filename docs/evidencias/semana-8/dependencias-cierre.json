@@ -1,0 +1,20 @@
+{
+  "checkedAt": "2026-12-04T21:38:00.677Z",
+  "command": "npm audit --json",
+  "frontend": {
+    "info": 0,
+    "low": 0,
+    "moderate": 10,
+    "high": 1,
+    "critical": 0,
+    "total": 11
+  },
+  "backend": {
+    "info": 0,
+    "low": 0,
+    "moderate": 20,
+    "high": 0,
+    "critical": 0,
+    "total": 20
+  }
+}

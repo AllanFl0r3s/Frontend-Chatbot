@@ -1,0 +1,149 @@
+{
+  "checkedAt": "2026-12-04T21:32:04.199Z",
+  "history": [
+    {
+      "repository": "Frontend-Chatbot",
+      "ref": "origin/main",
+      "sha": "dff859abe07b6e8d25a12b5f2a6bcaee9e35835b",
+      "commits": 78,
+      "distinctCommitDays": 15,
+      "recentNonMergeCodeCommits": 30,
+      "recentCodeLinesAdded": 3415,
+      "recentCodeLinesRemoved": 1723,
+      "calculation": "Ultimos diez dias; sin merges, docs, Markdown ni lockfiles. Fechas del commit, sin modificar el historial."
+    },
+    {
+      "repository": "Chatbotbackend",
+      "ref": "origin/main",
+      "sha": "109a66c17d088057c4f3982fadc8977095f742cb",
+      "commits": 38,
+      "distinctCommitDays": 13,
+      "recentNonMergeCodeCommits": 16,
+      "recentCodeLinesAdded": 5010,
+      "recentCodeLinesRemoved": 281,
+      "calculation": "Ultimos diez dias; sin merges, docs, Markdown ni lockfiles. Fechas del commit, sin modificar el historial."
+    }
+  ],
+  "publicChecks": [
+    {
+      "url": "https://frontend-chatbot-alpha-six.vercel.app/login",
+      "kind": "login",
+      "status": 200,
+      "expectedStatus": 200,
+      "milliseconds": 394,
+      "https": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": null
+      },
+      "languageSpanish": true,
+      "hasTitle": true,
+      "viewport": true,
+      "ownershipMeta": true
+    },
+    {
+      "url": "https://frontend-chatbot-alpha-six.vercel.app/privacidad",
+      "kind": "privacy",
+      "status": 200,
+      "expectedStatus": 200,
+      "milliseconds": 68,
+      "https": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": null
+      },
+      "containsPrivacyText": false
+    },
+    {
+      "url": "https://frontend-chatbot-alpha-six.vercel.app/verificacion.txt",
+      "kind": "ownership",
+      "status": 200,
+      "expectedStatus": 200,
+      "milliseconds": 98,
+      "https": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": null
+      },
+      "tokenMatches": true
+    },
+    {
+      "url": "https://frontend-chatbot-alpha-six.vercel.app/audit",
+      "kind": "privatePage",
+      "status": 200,
+      "expectedStatus": 200,
+      "milliseconds": 129,
+      "https": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": null
+      },
+      "hasPrivateAuditData": false,
+      "finalUrl": "https://frontend-chatbot-alpha-six.vercel.app/audit"
+    },
+    {
+      "url": "https://chatbotbackendlocal-1.onrender.com/health",
+      "kind": "health",
+      "status": 200,
+      "expectedStatus": 200,
+      "milliseconds": 500,
+      "https": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": null
+      }
+    },
+    {
+      "url": "https://chatbotbackendlocal-1.onrender.com/audit?month=2026-12",
+      "kind": "anonymousApi",
+      "status": 401,
+      "expectedStatus": 401,
+      "milliseconds": 181,
+      "https": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": null
+      }
+    },
+    {
+      "url": "https://chatbotbackendlocal-1.onrender.com/sales/history?month=2026-12",
+      "kind": "anonymousApi",
+      "status": 401,
+      "expectedStatus": 401,
+      "milliseconds": 175,
+      "https": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": null
+      }
+    },
+    {
+      "url": "https://chatbotbackendlocal-1.onrender.com/users",
+      "kind": "anonymousApi",
+      "status": 401,
+      "expectedStatus": 401,
+      "milliseconds": 171,
+      "https": true,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "strict-transport-security": "max-age=31536000",
+        "content-security-policy": null
+      }
+    }
+  ]
+}
