@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const {spawnSync}=require('node:child_process');
 
 test('el export contiene tablas fisicas y relaciones consistentes, sin filas',()=>{
-  const schema=JSON.parse(fs.readFileSync('docs/db-export.json','utf8').replace(/^\uFEFF/,''));
+  const schema=JSON.parse(fs.readFileSync('docs/db-inventory.json','utf8').replace(/^\uFEFF/,''));
   assert.equal(schema.source.containsRows,false);
   assert.ok(schema.tables.length>=20);
   assert.ok(schema.businessTableCount>=20);
@@ -33,4 +33,32 @@ test('el release no se publica desde una terminal local',()=>{
   });
   assert.equal(result.status,1);
   assert.match(result.stderr,/Ejecutar desde Actions/);
+});
+
+test('el formato del modulo 3 contiene negocio, datos, indices y control de acceso comprobable',()=>{
+  const schema=JSON.parse(fs.readFileSync('docs/db-export.json','utf8').replace(/^\uFEFF/,''));
+  assert.equal(schema.motor,'sqlserver');
+  assert.ok(Date.now()-Date.parse(schema.generado_at)<45*24*60*60*1000);
+  const inventory=JSON.parse(fs.readFileSync('docs/db-inventory.json','utf8').replace(/^\uFEFF/,''));
+  assert.equal(schema.tablas.length,inventory.businessTableCount);
+  assert.ok(schema.tablas.length>=20);
+  assert.ok(schema.tablas.filter(table=>table.filas>0).length>=3);
+  assert.ok(schema.tablas.some(table=>table.indices.length>0));
+  const tables=new Map(schema.tablas.map(table=>[table.nombre,table]));
+  let relationships=0;
+  for(const table of schema.tablas){
+    assert.ok(!table.nombre.startsWith('TBL_') && !table.nombre.startsWith('__'));
+    assert.ok(table.columnas.some(column=>column.pk===true));
+    assert.ok(Number.isSafeInteger(table.filas) && table.filas>=0);
+    assert.deepEqual(table.politicas_rls,[]);
+    for(const relation of table.relaciones){
+      const [target,column]=relation.referencia.split('.');
+      assert.ok(tables.get(target)?.columnas.some(item=>item.nombre===column));
+      assert.ok(table.columnas.some(item=>item.nombre===relation.columna));
+      relationships++;
+    }
+  }
+  assert.ok(relationships>=7);
+  assert.equal(schema.control_acceso,'servidor');
+  assert.ok(fs.existsSync(schema.verificacion_path));
 });

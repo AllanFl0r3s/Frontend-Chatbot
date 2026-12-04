@@ -67,10 +67,19 @@ async function main() {
   for (const file of ['docs/seguridad.md', 'docs/bitacora/semana-8.md', 'docs/entrega-semana-8.md',
     'docs/db-export.json', 'docs/releases/semana-8.md']) requireCondition(fs.existsSync(file), 'Falta ' + file);
   const exported = JSON.parse(read('docs/db-export.json'));
-  requireCondition(Array.isArray(exported.tables) && exported.tables.length >= 20, 'El export debe contener al menos veinte tablas reales.');
+  requireCondition(exported.source.serverControlUncommitted === false,
+    'Publicar primero el backend y regenerar el export con su control de acceso ya confirmado en Git.');
+  requireCondition(Array.isArray(exported.tablas) && exported.tablas.length >= 20
+    && exported.tablas.every(table => table.columnas.some(column => column.pk === true))
+    && exported.tablas.filter(table => table.filas > 0).length >= 3
+    && exported.tablas.some(table => table.indices.length > 0)
+    && exported.tablas.reduce((sum, table) => sum + table.relaciones.length, 0) >= 7
+    && fs.existsSync(exported.verificacion_path), 'Revisar tablas de negocio, PK, filas, indices, relaciones y control del export del curso.');
   requireCondition(read('README.md').includes(token) && read('public/verificacion.txt').trim() === token, 'Falta token en el repositorio.');
   const backendRef = read('scripts/ci/backend-ref').trim();
   requireCondition(/^[a-f0-9]{40}$/.test(backendRef), 'Falta referencia completa del backend publicado.');
+  requireCondition(exported.source.backendCommit === backendRef,
+    'Regenerar el export desde el mismo commit de backend que figura en backend-ref.');
   const backendResponse = await fetch('https://api.github.com/repos/AllanFl0r3s/ChatbotBackendLocal/commits/' + backendRef,
     { headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'User-Agent': 'semana-8-release' } });
   requireCondition(backendResponse.ok, 'El commit del backend no esta accesible en GitHub.');
@@ -87,7 +96,7 @@ async function main() {
   const pr = prs.find(item => item.base.ref === 'main' && item.merged_at);
   requireCondition(pr, 'El commit debe proceder de un PR mezclado en main.');
   const checks = await publicChecks();
-  const body = read('docs/releases/semana-8.md') + `\n\n## Evidencia al publicar\n\n- Commit: ${sha}\n- Backend CI: ${backendRef}\n- PR: ${pr.html_url}\n- CI: ${run.html_url}\n- Historial: ${total} commits en ${distinctDays} dias; ${codeCommits} commits y ${codeLines} lineas recientes fuera de docs/lockfiles.\n- Tablas exportadas: ${exported.tables.length}.\n- Comprobaciones HTTPS: ${JSON.stringify(checks)}\n- @${process.env.GITHUB_ACTOR} confirmo los cinco recorridos publicos, los tres roles y la comparacion del export con el modulo 3.\n`;
+  const body = read('docs/releases/semana-8.md') + `\n\n## Evidencia al publicar\n\n- Commit: ${sha}\n- Backend CI: ${backendRef}\n- PR: ${pr.html_url}\n- CI: ${run.html_url}\n- Historial: ${total} commits en ${distinctDays} dias; ${codeCommits} commits y ${codeLines} lineas recientes fuera de docs/lockfiles.\n- Tablas del negocio exportadas: ${exported.tablas.length}.\n- Comprobaciones HTTPS: ${JSON.stringify(checks)}\n- @${process.env.GITHUB_ACTOR} confirmo los cinco recorridos publicos, los tres roles y la comparacion del export con el modulo 3.\n`;
   const release = await api('releases', { tag_name: 'semana-8', target_commitish: sha,
     name: 'Semana 8 · App protegida', body, draft: false, prerelease: false });
   console.log('Release creado: ' + release.html_url);

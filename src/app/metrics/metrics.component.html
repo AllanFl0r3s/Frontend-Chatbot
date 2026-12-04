@@ -1,7 +1,7 @@
-<app-platform-header subtitle="Métricas de tu ruta" />
+<app-platform-header [subtitle]="isAdmin() ? 'Métricas comerciales' : 'Métricas de tu ruta'" />
 <main class="metrics">
   <div class="page-heading">
-    <span class="eyebrow">Asistente comercial</span><h1>Métricas de compras</h1><p>Conoce las pulperías que más compran y los productos más vendidos de tu ruta.</p>
+    <span class="eyebrow">Asistente comercial</span><h1>Métricas de compras</h1><p>Conoce las pulperías que más compran y los productos más vendidos {{ isAdmin() ? 'por ruta o en todas las rutas.' : 'de tu ruta.' }}</p>
   </div>
   <p class="notice">Datos ficticios de demostración, sin validez comercial.</p>
   <nav class="metric-views" aria-label="Tipo de métricas">
@@ -12,11 +12,12 @@
   <p *ngIf="downloadError()" class="error" role="alert">{{ downloadError() }}</p>
   <form (ngSubmit)="load()" class="filters">
     <label>Mes de compra<input type="month" name="month" [(ngModel)]="month" min="2000-01" [max]="maxMonth" required /></label>
+    <label *ngIf="isAdmin()">Ruta del reporte<select name="route" [(ngModel)]="selectedRoute"><option value="ALL">Todas las rutas</option><option *ngFor="let route of routes" [value]="route.code">{{ routeLabel(route.code) }}</option></select></label>
     <label *ngIf="selectedView === 'clients'">Ordenar pulperías por<select name="sort" [(ngModel)]="sort"><option value="amount">Mayor monto vendido</option><option value="quantity">Mayor cantidad registrada</option></select></label>
     <p *ngIf="selectedView === 'products'" class="filter-note">Top 10 · ordenado por cantidad vendida</p>
     <button type="submit" [disabled]="loading()">{{ loading() ? 'Consultando…' : 'Consultar' }}</button>
   </form>
-  <p *ngIf="loading()" role="status">Consultando {{ selectedView === 'products' ? 'los productos' : 'las compras' }} de tu ruta…</p>
+  <p *ngIf="loading()" role="status">Consultando {{ selectedView === 'products' ? 'los productos' : 'las compras' }}…</p>
   <p *ngIf="error()" class="error" role="alert">{{ error() }}</p>
   <ng-container *ngIf="data() as result">
     <div class="period"><strong>{{ routeLabel(result.route) }}</strong><span>{{ result.from | date:'dd/MM/yyyy' }} al {{ result.to | date:'dd/MM/yyyy' }}</span></div>
@@ -36,7 +37,7 @@
     </section>
     <p class="footnote">Hasta {{ result.limit }} pulperías; el resumen incluye todas las coincidencias. Las cantidades no equivalen a cajas o litros y los registros no representan necesariamente facturas independientes.</p>
     <p class="footnote">Última compra: fecha más reciente de cada pulpería dentro del mes seleccionado.</p>
-    <p class="footnote">Consulta: {{ result.updatedAt | date:'dd/MM/yyyy HH:mm':'-0600' }} (Honduras). Compras históricas de los clientes actualmente asignados a tu ruta.</p>
+    <p class="footnote">Consulta: {{ result.updatedAt | date:'dd/MM/yyyy HH:mm':'-0600' }} (Honduras). Compras históricas de los clientes actualmente asignados {{ result.route === 'ALL' ? 'a las rutas del reporte.' : 'a la ruta del reporte.' }}</p>
   </ng-container>
   <ng-container *ngIf="products() as result">
     <div class="period"><strong>{{ routeLabel(result.route) }}</strong><span>{{ result.from | date:'dd/MM/yyyy' }} al {{ result.to | date:'dd/MM/yyyy' }}</span></div>
@@ -60,6 +61,6 @@
       </div>
     </section>
     <p class="footnote">Hasta {{ result.limit }} productos; el resumen incluye todos los productos vendidos. Se ordenan por unidades registradas, luego por monto y código en caso de empate. Las cantidades no equivalen a cajas o litros.</p>
-    <p class="footnote">Consulta: {{ result.updatedAt | date:'dd/MM/yyyy HH:mm':'-0600' }} (Honduras). Ventas del mes a clientes actualmente asignados a tu ruta.</p>
+    <p class="footnote">Consulta: {{ result.updatedAt | date:'dd/MM/yyyy HH:mm':'-0600' }} (Honduras). Ventas del mes a clientes actualmente asignados {{ result.route === 'ALL' ? 'a las rutas del reporte.' : 'a la ruta del reporte.' }}</p>
   </ng-container>
 </main>

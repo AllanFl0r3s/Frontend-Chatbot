@@ -1,20 +1,23 @@
 import { TestBed } from '@angular/core/testing';
-import { provideZonelessChangeDetection } from '@angular/core';
+import { provideZonelessChangeDetection, signal } from '@angular/core';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { MetricsComponent } from './metrics.component';
 import { ActivatedRoute, convertToParamMap } from '@angular/router';
+import { AuthService } from '../core/auth.service';
 
 describe('Filtros y estados de las métricas',()=>{
   let metrics:MetricsComponent, http:HttpTestingController;
+  const auth = { user: signal<{roleId:number}|null>({roleId:2}) };
   let route = {snapshot:{queryParamMap:convertToParamMap({})}};
   const ranking={route:'S08',month:'2026-11',from:'2026-11-01',to:'2026-11-30',sort:'amount',
     rows:[{code:'CLI-038',name:'Pulpería',amount:100.05,quantity:2,records:1,lastPurchase:'2026-11-29'}],
     totals:{amount:100.05,quantity:2,clients:1,records:1}};
   beforeEach(()=>{
+    auth.user.set({roleId:2});
     route = {snapshot:{queryParamMap:convertToParamMap({})}};
     TestBed.configureTestingModule({providers:[provideZonelessChangeDetection(),provideHttpClient(),provideHttpClientTesting(),
-      {provide:ActivatedRoute,useValue:route}]});
+      {provide:ActivatedRoute,useValue:route},{provide:AuthService,useValue:auth}]});
     metrics=TestBed.runInInjectionContext(()=>new MetricsComponent());
     metrics.month='2026-11';
     http=TestBed.inject(HttpTestingController);
@@ -109,5 +112,25 @@ describe('Filtros y estados de las métricas',()=>{
     metrics.selectView('products'); expect(pdf.cancelled).toBeTrue();
     expect(metrics.downloading()).toBeFalse();
     http.expectOne(req=>req.url.endsWith('/metrics/products')).flush({...ranking,totals:{amount:0,quantity:0,products:0,records:0},rows:[]});
+  });
+  it('administrador consulta todas o una ruta y descarga el alcance del resultado visible',()=>{
+    auth.user.set({roleId:1});
+    metrics.load(); const all=request();
+    expect(all.request.params.get('route')).toBe('ALL');
+    all.flush({...ranking,route:'ALL'});
+    metrics.selectedRoute='S02'; metrics.downloadPdf();
+    const pdf=http.expectOne(req=>req.url.endsWith('/metrics/sales.pdf'));
+    expect(pdf.request.params.get('route')).toBe('ALL');
+    pdf.flush(new Blob(['No disponible']), {status:503,statusText:'Unavailable'});
+    metrics.load(); const selected=request();
+    expect(selected.request.params.get('route')).toBe('S02');
+    selected.flush({...ranking,route:'S02'});
+  });
+  it('no envia el selector de rutas desde una cuenta de vendedor o supervisor',()=>{
+    for (const roleId of [2,3]) {
+      auth.user.set({roleId}); metrics.selectedRoute='ALL'; metrics.load();
+      const pending=request(); expect(pending.request.params.has('route')).toBeFalse();
+      pending.flush(ranking);
+    }
   });
 });

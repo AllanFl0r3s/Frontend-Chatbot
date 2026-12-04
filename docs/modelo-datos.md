@@ -1,5 +1,11 @@
 # Modelo fisico comprobado · 4 de diciembre de 2026
 
+Actualizacion de formato: el inventario completo siguiente tiene 29 tablas/31 FK
+y esta en [db-inventory.json](db-inventory.json). El export del curso en
+[db-export.json](db-export.json) excluye acceso/chat e infraestructura:
+**22 tablas del negocio y 29 relaciones**, con cantidades reales de filas/indices.
+Estas son las cifras para Fase 0. Ver [formato comprobado](formato-export-modulo-3.md).
+
 Export de SQL Server: **29 tablas, 22 comerciales y 31 relaciones FK**. Las otras tablas son cinco de acceso/chat y dos registros de migraciones/semillas. Los metadatos proceden de las bases locales aisladas CHATBOT_WEEK7_CI y DW_ISTMA_WEEK7_CI, creadas con las migraciones reales del backend. No se afirma haber inspeccionado directamente Azure. No incluye filas, hashes de contrasenas ni imagenes.
 
 El [export](db-export.json) contiene tipos, longitudes en bytes, precision/escala, nulabilidad, identidad, PK, claves unicas, FK, valores predeterminados y CHECK. SQL Server no permite FK entre estas dos bases; los identificadores de cuenta en el esquema comercial se comprueban en servidor, no se dibujan como FK inexistentes.

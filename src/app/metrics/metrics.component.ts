@@ -1,17 +1,22 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { PlatformHeaderComponent } from '../shared/platform-header.component';
 import { finalize, Observable, Subscription, tap } from 'rxjs';
 import { MetricsService, ProductMetrics, PurchaseMetrics } from './metrics.service';
-import { routeLabel } from '../core/cortes-routes';
+import { CORTES_ROUTES, routeLabel } from '../core/cortes-routes';
+import { AuthService } from '../core/auth.service';
 
 @Component({standalone:true,imports:[CommonModule,FormsModule,PlatformHeaderComponent],
   templateUrl:'./metrics.component.html',styleUrl:'./metrics.component.scss'})
 export class MetricsComponent implements OnInit, OnDestroy {
   private readonly service = inject(MetricsService);
   private readonly route = inject(ActivatedRoute);
+  private readonly auth = inject(AuthService);
+  readonly isAdmin = computed(() => this.auth.user()?.roleId === 1);
+  readonly routes = CORTES_ROUTES;
+  selectedRoute = 'ALL';
   private request?: Subscription;
   private pdfRequest?: Subscription;
   readonly maxMonth = new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Tegucigalpa',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).slice(0,7);
@@ -50,13 +55,14 @@ export class MetricsComponent implements OnInit, OnDestroy {
     this.error.set('');
     if (!this.month) { this.error.set('Selecciona un mes para consultar.'); return; }
     this.loading.set(true);
+    const scope = this.isAdmin() ? this.selectedRoute : undefined;
     const query: Observable<unknown> = this.selectedView === 'products'
-      ? this.service.products(this.month).pipe(tap(data => this.products.set(data)))
-      : this.service.purchases(this.month,this.sort).pipe(tap(data => this.data.set(data)));
+      ? this.service.products(this.month, scope).pipe(tap(data => this.products.set(data)))
+      : this.service.purchases(this.month,this.sort, scope).pipe(tap(data => this.data.set(data)));
     this.request=query.pipe(finalize(()=>this.loading.set(false))).subscribe({
       error:response=>this.error.set(response.status===403
-        ? 'No tienes una ruta asignada para consultar métricas. Solicita la asignación al administrador.'
-        : response.status===400 ? 'Revisa el mes seleccionado. No se permiten meses futuros.'
+        ? (this.isAdmin() ? 'No tienes permiso para consultar este reporte. Revisa tu sesión.' : 'No tienes una ruta asignada para consultar métricas. Solicita la asignación al administrador.')
+        : response.status===400 ? (this.isAdmin() ? 'Revisa el mes y la ruta seleccionados. No se permiten meses futuros.' : 'Revisa el mes seleccionado. No se permiten meses futuros.')
         : 'No se pudieron cargar las métricas. Intenta de nuevo en unos momentos.'),
     });
   }
@@ -66,7 +72,7 @@ export class MetricsComponent implements OnInit, OnDestroy {
     if (!report || this.loading() || this.downloading()) return;
     const view = this.selectedView;
     this.downloadError.set(''); this.downloading.set(true);
-    this.pdfRequest = this.service.salesPdf(report.month, view, report.sort).pipe(finalize(() => this.downloading.set(false))).subscribe({
+    this.pdfRequest = this.service.salesPdf(report.month, view, report.sort, this.isAdmin() ? report.route : undefined).pipe(finalize(() => this.downloading.set(false))).subscribe({
       next: file => {
         if (file.type !== 'application/pdf') { this.downloadError.set('El servidor no devolvió un PDF válido. Intenta de nuevo.'); return; }
         const url = URL.createObjectURL(file);
@@ -76,7 +82,7 @@ export class MetricsComponent implements OnInit, OnDestroy {
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       },
       error: response => this.downloadError.set(response.status === 403
-        ? 'No tienes una ruta disponible para descargar el reporte. Solicita la asignación al administrador.'
+        ? (this.isAdmin() ? 'No tienes permiso para descargar este reporte. Revisa tu sesión.' : 'No tienes una ruta disponible para descargar el reporte. Solicita la asignación al administrador.')
         : 'No fue posible descargar el PDF. Intenta de nuevo.'),
     });
   }

@@ -90,6 +90,23 @@ async function ownedDatabase(name) {
     await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic/015_metricas_compras.sql'),'utf8'));
     for (const file of ['017_crear_clientes.sql','018_metricas_productos.sql','019_registrar_ventas.sql','022_comprobantes_auditoria.sql'])
       await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic',file),'utf8'));
+    // Una base CI nueva solo trae ventas de S08. El reporte global necesita otra ruta.
+    await business.request().batch(`
+      IF NOT EXISTS(SELECT 1 FROM academico.Ventas s
+        JOIN academico.Clientes c ON c.Id=s.ClienteId
+        JOIN dbo.VWchatbot_VENTA_PRODUCTOS p ON p.ProductId=s.ProductoId
+        JOIN academico.Vendedores v ON v.Id=s.VendedorId
+        WHERE c.Codigo='CLI-001' AND p.ProductCode='PT990000001' AND v.Codigo='S01'
+          AND s.Fecha=CONVERT(date,'20261115',112) AND s.Cantidad=1 AND s.PrecioUnitario=1)
+      INSERT academico.Ventas(ProductoId,VendedorId,ClienteId,Fecha,Cantidad,PrecioUnitario,Impuesto,DescuentoNormal,DescuentoEspecial)
+      SELECT p.ProductId,v.Id,c.Id,CONVERT(date,'20261115',112),1,1,0,0,0
+      FROM dbo.VWchatbot_VENTA_PRODUCTOS p CROSS JOIN academico.Vendedores v CROSS JOIN academico.Clientes c
+      WHERE p.ProductCode='PT990000001' AND v.Codigo='S01' AND c.Codigo='CLI-001';
+    `);
+    const coverage = await business.request().query(`SELECT DISTINCT cr.Route
+      FROM dbo.VWchatbot_METRICAS_COMPRAS s JOIN dbo.VWchatbot_CLIENTES_RUTA cr ON cr.ClientCode=s.ClientCode
+      WHERE cr.Route IN ('S01','S08') AND s.PurchaseDate BETWEEN '20261101' AND '20261130'`);
+    if (coverage.recordset.length !== 2) throw Error('El fixture de metricas necesita ventas de S01 y S08.');
     const count = await business.request().query('SELECT COUNT(*) AS count FROM academico.VendedorClientes');
     if (count.recordset[0].count !== 50) throw Error('La fixture debe tener 50 pulperías.');
   } finally { await business.close(); }

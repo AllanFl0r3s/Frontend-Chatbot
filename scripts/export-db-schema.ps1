@@ -29,6 +29,8 @@ foreach ($logicalName in @('CHATBOT', 'DW_ISTMA')) {
         $keys = @(Read-Metadata 'SELECT i.object_id AS tableId,i.name,i.is_primary_key AS primaryKey,i.is_unique AS uniqueKey,ic.key_ordinal AS ordinal,c.name AS columnName FROM sys.indexes i JOIN sys.index_columns ic ON ic.object_id=i.object_id AND ic.index_id=i.index_id JOIN sys.columns c ON c.object_id=ic.object_id AND c.column_id=ic.column_id WHERE i.is_unique=1 AND ic.key_ordinal>0 ORDER BY i.object_id,i.name,ic.key_ordinal')
         $foreignKeys = @(Read-Metadata 'SELECT fk.parent_object_id AS tableId,fk.name,c.name AS columnName,rs.name AS referencedSchema,rt.name AS referencedTable,rc.name AS referencedColumn,fkc.constraint_column_id AS ordinal,fk.delete_referential_action_desc AS onDelete,fk.update_referential_action_desc AS onUpdate FROM sys.foreign_keys fk JOIN sys.foreign_key_columns fkc ON fkc.constraint_object_id=fk.object_id JOIN sys.columns c ON c.object_id=fkc.parent_object_id AND c.column_id=fkc.parent_column_id JOIN sys.tables rt ON rt.object_id=fkc.referenced_object_id JOIN sys.schemas rs ON rs.schema_id=rt.schema_id JOIN sys.columns rc ON rc.object_id=fkc.referenced_object_id AND rc.column_id=fkc.referenced_column_id ORDER BY fk.parent_object_id,fk.name,fkc.constraint_column_id')
         $checks = @(Read-Metadata 'SELECT parent_object_id AS tableId,name,definition FROM sys.check_constraints ORDER BY parent_object_id,name')
+        $indexes = @(Read-Metadata 'SELECT object_id AS tableId,name FROM sys.indexes WHERE index_id>0 AND name IS NOT NULL AND is_hypothetical=0 ORDER BY object_id,name')
+        $rowCounts = @(Read-Metadata 'SELECT object_id AS tableId,SUM(rows) AS [rowCount] FROM sys.partitions WHERE index_id IN (0,1) GROUP BY object_id')
         foreach ($table in $found) {
             $tableKeys = @($keys | Where-Object tableId -eq $table.id)
             $tables += [ordered]@{
@@ -39,6 +41,8 @@ foreach ($logicalName in @('CHATBOT', 'DW_ISTMA')) {
                 uniqueKeys = @($tableKeys | Where-Object { -not $_.primaryKey } | Group-Object name | ForEach-Object { [ordered]@{ name=$_.Name; columns=@($_.Group.columnName) } })
                 foreignKeys = @($foreignKeys | Where-Object tableId -eq $table.id | Select-Object -Property * -ExcludeProperty tableId)
                 checks = @($checks | Where-Object tableId -eq $table.id | Select-Object -Property name,definition)
+                indexes = @($indexes | Where-Object tableId -eq $table.id | Select-Object -ExpandProperty name)
+                approximateRowCount = [long](@($rowCounts | Where-Object tableId -eq $table.id)[0].rowCount)
             }
         }
         $databases += [ordered]@{name=$logicalName; inspectedDatabase=$fixtureName; tableCount=$found.Count}
@@ -56,13 +60,45 @@ foreach ($table in $tables) {
         }
     }
 }
+$courseTables = @()
+foreach ($table in @($tables | Where-Object { $_.database -eq 'DW_ISTMA' -and $_.category -eq 'application' })) {
+    $courseColumns = @()
+    foreach ($column in $table.columns) {
+        $courseColumns += [ordered]@{nombre=$column.name; tipo=$column.type; pk=($table.primaryKey -contains $column.name); nulo=[bool]$column.nullable}
+    }
+    $courseRelations = @()
+    foreach ($foreignKey in $table.foreignKeys) {
+        $courseRelations += [ordered]@{columna=$foreignKey.columnName; referencia=($foreignKey.referencedTable + '.' + $foreignKey.referencedColumn)}
+    }
+    $courseTables += [ordered]@{nombre=$table.name; esquema=$table.schema; filas=$table.approximateRowCount; columnas=$courseColumns; indices=@($table.indexes); relaciones=$courseRelations; politicas_rls=@()}
+}
+$permissionRelativePath = 'backend-verification/route-access.service.ts'
+$permissionSource = Join-Path $BackendDirectory 'src/route-access/route-access.service.ts'
+$permissionTarget = Join-Path $frontRoot $permissionRelativePath
+New-Item -ItemType Directory -Path (Split-Path -Parent $permissionTarget) -Force | Out-Null
+Copy-Item -LiteralPath $permissionSource -Destination $permissionTarget
+git -C $BackendDirectory diff --quiet HEAD -- src/route-access/route-access.service.ts
+$permissionUncommitted = ($LASTEXITCODE -ne 0)
 $export = [ordered]@{
+    generado_at=[DateTime]::UtcNow.ToString('o'); motor='sqlserver'; tablas=$courseTables
+    control_acceso='servidor'; verificacion_path=$permissionRelativePath
+    verificacion_repositorio='https://github.com/AllanFl0r3s/ChatbotBackendLocal'
+    verificacion_origen='src/route-access/route-access.service.ts'
     formatVersion=1; generatedAt=[DateTime]::UtcNow.ToString('o'); engine='SQL Server'
-    source=[ordered]@{environment='isolated-local-fixture'; description='Metadatos reales de las bases CI creadas con las migraciones del repositorio. No es una inspeccion de Azure.'; backendCommit=(git -C $BackendDirectory rev-parse HEAD).Trim(); containsRows=$false; universityFormatVerified=$false}
+    source=[ordered]@{environment='isolated-local-fixture'; description='Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.'; backendCommit=(git -C $BackendDirectory rev-parse HEAD).Trim(); containsRows=$false; universityFormatVerified=$true; formatReference='https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final'}
     databases=$databases; tableCount=$tables.Count; applicationTableCount=@($tables | Where-Object category -eq 'application').Count
     businessTableCount=@($tables | Where-Object { $_.database -eq 'DW_ISTMA' -and $_.category -eq 'application' }).Count
     relationshipCount=$relationships.Count; tables=$tables; relationships=$relationships
 }
-$export | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath ($frontRoot + '\docs\db-export.json') -Encoding utf8
-Write-Output "Exportadas $($tables.Count) tablas; $($export.applicationTableCount) de aplicacion. Sin filas."
+$export.source.serverControlUncommitted=$permissionUncommitted
+$export.source.serverControlSha256=(Get-FileHash -LiteralPath $permissionTarget -Algorithm SHA256).Hash.ToLowerInvariant()
+$export | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath ($frontRoot + '\docs\db-inventory.json') -Encoding utf8
+$courseExport = [ordered]@{
+    generado_at=$export.generado_at; motor=$export.motor; tablas=$courseTables
+    control_acceso=$export.control_acceso; verificacion_path=$export.verificacion_path
+    verificacion_repositorio=$export.verificacion_repositorio; verificacion_origen=$export.verificacion_origen
+    source=$export.source
+}
+$courseExport | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath ($frontRoot + '\docs\db-export.json') -Encoding utf8
+Write-Output "Export del curso: $($courseTables.Count) tablas de negocio. Inventario tecnico: $($tables.Count) tablas. Sin filas individuales."
 

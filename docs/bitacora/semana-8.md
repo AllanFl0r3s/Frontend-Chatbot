@@ -159,3 +159,88 @@ hasta publicar la nueva correccion de moderacion y copiar su SHA.
 Ramas: backend semana-8/control-ia y frontend semana-8/cierre-entrega. Faltan
 PR/Live, SHA backend, PR/CI/Ready frontend, pruebas publicas finales y formato JSON.
 Pasos en [entrega-semana-8.md](../entrega-semana-8.md).
+
+## Comprobacion publica y formato exacto del modulo 3
+
+El autor publico backend PR #8 (main 16c0b97) y frontend PR #34 (main 3dce95a).
+Se comprobo CI main aprobada y estado Vercel success para ese commit. HTTP publico
+repetido: login 200 en 380 ms, health 200 en 247 ms, tres cabeceras y respuestas
+401 de usuarios/auditoria/historial sin sesion.
+
+En Brave se observo auditoria de ventas #620/#621 y comprobante #620 de S01.
+Administrador abierto sin ruta: metricas rechaza correctamente el acceso. No se
+asigno una ruta ni se cambiaron permisos para forzar la prueba; vendedor/supervisor
+siguen pendientes de sesion disponible.
+
+Se encontro el ejemplo exacto en la pestaña del curso. El JSON anterior no tenia
+los campos en español ni los conteos de filas/indices exigidos. Se corrigio el
+generador, sin escribir datos en SQL: docs/db-export.json ahora tiene 22 tablas
+del negocio, 29 relaciones y 19 tablas con datos. Todas tienen PK e indices reales.
+El inventario tecnico de 29 tablas/31 FK se conserva en docs/db-inventory.json.
+No se cuenta autenticacion ni infraestructura para los minimos de negocio.
+
+Se incluye copia verificable del control de rutas del backend; CI comprueba
+igualdad con el backend fijado por SHA. Tres tests de integridad/formato/release
+y la comprobacion de igualdad aprobaron. Rama fix/formato-export-semana-8 preparada,
+sin commit ni publicacion automatica. El reto individual no se inicio.
+
+## Metricas de todas las rutas para administrador
+
+El autor pidio ampliar los reportes del administrador despues de comprobar que
+su cuenta no tenia ruta. Se preparo el alcance de lectura de todas las rutas o
+una seleccionada, sin ampliar altas de clientes/ventas ni acceso a comprobantes.
+Vendedor y supervisor conservan su asignacion. PDF revalida permisos y exporta
+el filtro del resultado visible, incluso si el selector fue editado sin consultar.
+
+Backend feat/metricas-administrador: 305 pruebas Jest, build y cuatro integraciones
+HTTP/JWT/SQL aprobadas. Se comprobo administrador sin ruta, totales globales/per-ruta
+y 403 de vendedor/supervisor al pedir ALL. Frontend feat/metricas-admin-y-export:
+53 unitarias, 55 Chromium y build cloud aprobados. Playwright completo: nueve casos
+aprobados en 39,1 segundos. Se corrigio el fixture del caso nuevo para crear su
+venta en la fecha fija de CI, sin depender de semillas posteriores al 27/11.
+
+Capturas de escritorio/movil y PDF de ambos reportes inspeccionados, con logo,
+identidad del administrador y alcance Todas las rutas. Gitleaks sobre archivos
+actuales: cero hallazgos en 227 frontend y 213 backend al momento del escaneo.
+
+Este nuevo cambio no esta publicado. Falta commit/PR/Live del backend; despues
+actualizar backend-ref y regenerar export desde ese commit confirmado antes del
+commit/PR/Ready del frontend. El release bloquea un control de servidor sin commit
+o una referencia distinta. No requiere SQL nuevo. Las pruebas publicas pendientes
+siguen pendientes y no se creo el release automaticamente.
+
+## Sincronizacion del backend del PR #35
+
+El run push 47436371067 fallo en check-backend-verification antes de ejecutar
+las integraciones: backend-ref aun apuntaba a 16c0b97, anterior a resolveReport.
+No fue un fallo de conexion a Azure. Backend PR #9 ya esta mezclado; su commit
+a4f0b5713ccdd487142fd52ed37bc673e31ebccd esta publicado y contiene la funcion.
+
+Se actualizo backend-ref a ese commit y se regeneraron export/inventario desde
+el mismo codigo confirmado. El marcador serverControlUncommitted ahora es false.
+Comprobacion de igualdad del control y los tres tests de export/release aprobados.
+Falta commit/push del ajuste en el mismo PR #35 para repetir los checks remotos.
+No requiere nuevas migraciones ni cambios adicionales en el backend.
+
+## Fixture limpio del pipeline de metricas
+
+El run 47437020095 ya aprobo la referencia y la igualdad del backend, pero fallo
+en la integracion de metricas: el total global no superaba al de S08. La base nueva
+del runner solo tenia ventas en esa ruta; el entorno local tambien tenia datos S01.
+La prueba dependia de esos datos previos sin declararlos en la preparacion de CI.
+
+Se agrego una venta ficticia minima de S01 al bootstrap exclusivo de CI, idempotente,
+fechada 15/11/2026. El producto se resuelve por la vista y su codigo publico, no
+suponiendo que el SKU interno coincide con el alias PT. La preparacion verifica
+ventas de S01 y S08 antes de continuar. No modifica Azure ni datos publicados.
+
+Para comprobarlo se crearon dos bases locales nuevas y marcadas, con nombres
+temporales; se aplico el bootstrap dos veces y la semilla aparecio una sola vez.
+Las cuatro integraciones del pipeline aprobaron contra esas bases desde cero.
+El adaptador del experimento solo cambia los nombres de las bases CI y conserva
+las marcas/guardas. Las bases temporales se eliminan tras la comprobacion.
+
+Tambien se repitieron los nueve casos Playwright contra otro par de bases nuevas:
+nueve aprobados en 42,1 segundos. Esto evita validar solo con datos acumulados
+del entorno local. El runner de GitHub debe confirmar el cambio despues del push;
+no se afirma que ese nuevo run remoto ya haya aprobado.
