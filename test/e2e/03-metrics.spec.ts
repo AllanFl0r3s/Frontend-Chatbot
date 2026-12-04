@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { logoutMenu, navigateMenu } from './support/navigation';
 
 test('vendedor consulta métricas reales por monto y cantidad de su ruta', async ({ page, request }) => {
   const api='http://127.0.0.1:3023';
@@ -15,7 +16,7 @@ test('vendedor consulta métricas reales por monto y cantidad de su ruta', async
     await page.getByLabel('Usuario o correo',{exact:true}).fill('ci.vendedor');
     await page.locator('input[type="password"]').fill('SoloPruebaCI-2026!');
     await page.getByRole('button',{name:'Entrar',exact:true}).click();
-    await page.getByRole('link',{name:'Métricas',exact:true}).click();
+    await navigateMenu(page, 'Métricas');
     await page.getByLabel('Mes de compra').fill('2026-11');
     // Esperar el primer resultado antes de volver a consultar otro período.
     await expect(page.getByRole('button',{name:'Consultar',exact:true})).toBeEnabled();
@@ -31,8 +32,8 @@ test('vendedor consulta métricas reales por monto y cantidad de su ruta', async
     await page.getByLabel('Ordenar pulperías por').selectOption('quantity');
     await page.getByRole('button',{name:'Consultar',exact:true}).click();
     await expect(page.locator('.table-heading')).toContainText('Orden: cantidad');
-    await page.getByRole('link',{name:'Volver al chat',exact:true}).click();
-    await page.getByRole('button',{name:'Cerrar sesión',exact:true}).click();
+    await navigateMenu(page, 'Volver al chat');
+    await logoutMenu(page);
     await expect(page).toHaveURL(/\/login$/);
     await page.goto('/metrics');
     await expect(page).toHaveURL(/\/login$/);

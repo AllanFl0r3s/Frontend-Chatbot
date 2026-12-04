@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { navigateMenu, openMenu } from './support/navigation';
 
 test('vendedor registra venta, cambia el top y descarga el PDF', async ({page,request})=>{
   const api='http://127.0.0.1:3023';
@@ -17,7 +18,7 @@ test('vendedor registra venta, cambia el top y descarga el PDF', async ({page,re
     await page.getByLabel('Usuario o correo',{exact:true}).fill('ci.vendedor');
     await page.locator('input[type=password]').fill('SoloPruebaCI-2026!');
     await page.getByRole('button',{name:'Entrar',exact:true}).click();
-    await page.getByRole('link',{name:'Registrar venta',exact:true}).click();
+    await navigateMenu(page, 'Registrar venta');
     await page.getByLabel('Pulpería',{exact:true}).selectOption('CLI-001');
     await page.getByLabel('Producto',{exact:true}).selectOption('PT990000006');
     await page.getByLabel('Unidades',{exact:true}).fill('1000');
@@ -35,6 +36,9 @@ test('vendedor registra venta, cambia el top y descarga el PDF', async ({page,re
     await page.getByRole('link',{name:'Ver productos vendidos',exact:true}).click();
     await expect(page).toHaveURL(new RegExp('month='+sale.date.slice(0,7)));
     await expect(page.locator('.product-leader h2')).toContainText('220 Energy');
+    const menu = await openMenu(page);
+    await expect(menu.getByRole('link', { name: 'Métricas', exact: true })).toHaveAttribute('aria-current', 'page');
+    await page.keyboard.press('Escape');
     const downloading=page.waitForEvent('download');
     await page.getByRole('button',{name:'Descargar PDF',exact:true}).click();
     const file=await downloading;

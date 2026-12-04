@@ -1,24 +1,19 @@
-import { Component, input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { NavigationComponent } from './navigation.component';
 
-/** Mantiene la misma marca y navegación en las pantallas de clientes y métricas. */
+/** Mantiene la misma marca y menu lateral en todas las pantallas privadas. */
 @Component({
   selector: 'app-platform-header',
   standalone: true,
-  imports: [RouterLink],
-  template: `
-    <header class="platform-header">
-      <div class="platform-header__inner">
-        <a routerLink="/chat" class="platform-brand" aria-label="Istmania, volver al chat">
-          <span class="platform-logo"><img src="assets/istmania-logo-grande.webp" alt="Istmania" width="164" height="52"></span>
-          <span><strong>Istmania Chatbot</strong><small>{{ subtitle() }}</small></span>
-        </a>
-        <a routerLink="/chat" class="platform-back">Volver al chat</a>
-      </div>
-    </header>
-  `,
+  imports: [CommonModule, RouterLink, NavigationComponent],
+  templateUrl: './platform-header.component.html',
   styleUrl: './platform-header.component.scss',
 })
 export class PlatformHeaderComponent {
   readonly subtitle = input('Asistente comercial');
+  readonly logoUrl = input('assets/istmania-logo-grande.webp');
+  readonly profileButton = input(false);
+  readonly profileOpen = output<void>();
 }

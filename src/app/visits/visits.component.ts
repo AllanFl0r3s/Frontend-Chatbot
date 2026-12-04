@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { PlatformHeaderComponent } from '../shared/platform-header.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { environment } from '../../environments/environment';
@@ -10,7 +10,7 @@ import { VisitsApiService, VisitsFilters, VisitsResponse } from './visits-api.se
 @Component({
   selector: 'app-visits',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, PlatformHeaderComponent],
   templateUrl: './visits.component.html',
   styleUrl: './visits.component.scss',
 })

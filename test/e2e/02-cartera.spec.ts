@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { logoutMenu } from './support/navigation';
 
 test('vendedor entra, consulta su cartera, identifica pulpería y cierra sesión', async ({ page }) => {
   await page.goto('/login');
@@ -19,7 +20,7 @@ test('vendedor entra, consulta su cartera, identifica pulpería y cierra sesión
   await page.getByRole('button', { name: 'Enviar', exact: true }).click();
   await expect(page.locator('.msg:not(.me) .text').last()).toContainText('Saldo: L 800.00');
   await expect(page.locator('.msg:not(.me) .text').last()).toContainText('Vencido');
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click();
+  await logoutMenu(page);
   await expect(page).toHaveURL(/\/login$/);
   await page.goto('/users');
   await expect(page).toHaveURL(/\/login$/);

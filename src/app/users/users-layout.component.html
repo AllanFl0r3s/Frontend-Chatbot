@@ -1,29 +1,5 @@
 <div class="shell">
-  <header class="shell__header">
-    <div class="brand">
-      <img [src]="logoUrl" alt="Logo de la empresa" />
-      <div>
-        <span class="brand__name">Administración</span>
-        <span class="brand__tag">Istmania · Usuarios y rutas</span>
-      </div>
-    </div>
-
-    <div class="shell__actions">
-      <a routerLink="/audit" class="ghost">Auditoría</a>
-      <button type="button" class="ghost" (click)="goChat()">
-        Ir al chat
-      </button>
-
-      <span class="user-pill">
-        Hola, {{ user()?.nombre || 'Usuario' }}
-      </span>
-
-      <button type="button" class="ghost" (click)="logout()" [disabled]="authService.loggingOut()">
-        Salir
-      </button>
-    </div>
-  </header>
-  <p *ngIf="authService.logoutError()" role="alert" class="session-error">{{ authService.logoutError() }}</p>
+  <app-platform-header subtitle="Administración · Usuarios y rutas" />
 
   <main class="shell__content">
     <router-outlet />

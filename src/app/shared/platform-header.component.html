@@ -1,0 +1,11 @@
+<header class="platform-header">
+  <div class="platform-header__inner">
+    <app-navigation />
+    <button *ngIf="profileButton(); else homeLink" type="button" class="platform-brand" aria-label="Ver información de Istmania" (click)="profileOpen.emit()"><ng-container *ngTemplateOutlet="brand" /></button>
+    <ng-template #homeLink><a routerLink="/chat" class="platform-brand" aria-label="Istmania, volver al chat"><ng-container *ngTemplateOutlet="brand" /></a></ng-template>
+    <ng-template #brand>
+      <span class="platform-logo"><img [src]="logoUrl()" [class.original]="logoUrl() === 'assets/istmania-logo-grande.webp'" alt="Istmania" width="144" height="48"></span>
+      <span class="brand-text"><strong>Istmania Chatbot</strong><small>{{ subtitle() }}</small></span>
+    </ng-template>
+  </div>
+</header>

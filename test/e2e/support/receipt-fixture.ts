@@ -2,6 +2,7 @@ import { expect, APIRequestContext, Page } from '@playwright/test';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { logoutMenu, navigateMenu } from './navigation';
 
 const api = 'http://127.0.0.1:3023';
 
@@ -42,12 +43,12 @@ export async function loginScreen(page: Page, identifier: string) {
   await page.locator('input[type=password]').fill('SoloPruebaCI-2026!');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page).toHaveURL(/\/(chat|users)$/);
-  if (page.url().endsWith('/users')) await page.getByRole('button', { name: 'Ir al chat', exact: true }).click();
+  if (page.url().endsWith('/users')) await navigateMenu(page, 'Volver al chat');
   await expect(page).toHaveURL(/\/chat$/);
 }
 
 export async function logoutScreen(page: Page) {
-  await page.getByRole('link', { name: 'Volver al chat', exact: true }).click();
-  await page.getByRole('button', { name: 'Cerrar sesión', exact: true }).click();
+  await navigateMenu(page, 'Volver al chat');
+  await logoutMenu(page);
   await expect(page).toHaveURL(/\/login$/);
 }

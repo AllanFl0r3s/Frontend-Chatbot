@@ -6,7 +6,7 @@ describe('Acceso guiado a la cartera de la ruta asignada', () => {
   let chat: ChatComponent;
   beforeEach(() => {
     api = { sendMessage: jasmine.createSpy('sendMessage') };
-    chat = new ChatComponent({} as any, api as any, {} as any, {});
+    chat = new ChatComponent({} as any, api as any, {});
   });
   it('muestra el saldo del servidor y conserva el borrador del usuario', () => {
     api.sendMessage.and.returnValues(of({ reply: 'Menú' }), of({ reply: 'Cartera y vencimientos' }), of({ reply: 'Saldo pendiente: L 3,200.00' }));

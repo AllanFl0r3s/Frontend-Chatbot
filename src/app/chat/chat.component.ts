@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { PlatformHeaderComponent } from '../shared/platform-header.component';
 import { AuthService } from '../core/auth.service';
 import { ChatApiService, ChatReply } from './chat-api.service';
 import { EMPTY, concatMap, defer, finalize, tap } from 'rxjs';
@@ -19,7 +19,7 @@ type Msg = { from: 'user' | 'bot'; text: string; at: Date };
 @Component({
   standalone: true,
   selector: 'app-chat',
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, PlatformHeaderComponent],
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.css'],
 })
@@ -67,7 +67,6 @@ showCompanyProfile = signal(false);
   constructor(
     readonly auth: AuthService,
     private api: ChatApiService,
-    private router: Router,
     @Inject(PLATFORM_ID) private platformId: object,
   ) {}
 
@@ -246,13 +245,6 @@ showCompanyProfile = signal(false);
   formatMessage(text: string): string {
     if (!text) return '';
     return text.replace(/L\s[\d,]+\.\d{2}/g, '<b>$&</b>');
-  }
-
-  logout(): void {
-    this.auth.logout().subscribe({
-      next: () => { if (!this.auth.token) void this.router.navigate(['/login']); },
-      error: () => { /* El servicio muestra el error y conserva la sesión para reintentar. */ },
-    });
   }
 
   toggleCompanyProfile(): void {
