@@ -1,5 +1,15 @@
 # Arquitectura del chatbot académico
 
+Actualizacion 04/12/2026: el mismo flujo navegador → API → SQL incorpora clientes,
+ventas, reportes/PDF, comprobantes privados y auditoria comercial. Los controladores
+de Sales/Clients/Metrics/Audit delegan en servicios; RouteAccessService consulta la
+asignacion vigente y los procedimientos SQL vuelven a comprobar propiedad/ruta.
+Las imagenes se decodifican/regeneran con Sharp y se guardan en SQL; no se sirven
+como archivos publicos ni se envian al modelo. Auditoria se agrega por triggers en
+la transaccion comercial. Supervisor consulta su ruta sin altas ni administracion.
+El cierre preparado hace que moderacion respete OPENAI_ENABLED tambien en fallback;
+requiere publicar el cambio del backend. Guia vigente: [entrega](entrega-semana-8.md).
+
 Revisión: 21 de noviembre de 2026. Esta guía describe el código de la versión universitaria. Usa datos ficticios y tiene dos repositorios: [Frontend-Chatbot](https://github.com/AllanFl0r3s/Frontend-Chatbot) y [ChatbotBackendLocal](https://github.com/AllanFl0r3s/ChatbotBackendLocal).
 
 ## Contexto

@@ -1,3 +1,682 @@
+# Modelo fisico comprobado · 4 de diciembre de 2026
+
+Export de SQL Server: **29 tablas, 22 comerciales y 31 relaciones FK**. Las otras tablas son cinco de acceso/chat y dos registros de migraciones/semillas. Los metadatos proceden de las bases locales aisladas CHATBOT_WEEK7_CI y DW_ISTMA_WEEK7_CI, creadas con las migraciones reales del backend. No se afirma haber inspeccionado directamente Azure. No incluye filas, hashes de contrasenas ni imagenes.
+
+El [export](db-export.json) contiene tipos, longitudes en bytes, precision/escala, nulabilidad, identidad, PK, claves unicas, FK, valores predeterminados y CHECK. SQL Server no permite FK entre estas dos bases; los identificadores de cuenta en el esquema comercial se comprueban en servidor, no se dibujan como FK inexistentes.
+
+## Diagrama fisico actual
+
+```mermaid
+erDiagram
+    CHATBOT_dbo_TBL_MENSAJES {
+        int ID_MENSAJES PK
+        int Id_Sesion FK
+        int Id_Usuario
+        nvarchar Remitente
+        nvarchar Tipo_Mensaje
+        nvarchar Contenido
+        datetime2 Fecha_Hora
+    }
+    CHATBOT_dbo_TBL_PERFIL {
+        int ID PK
+        nvarchar Nombre
+        nvarchar Telefono
+        nvarchar WhatsApp
+        nvarchar Correo
+        nvarchar Direccion1
+        nvarchar Direccion2
+        nvarchar Horario
+        nvarchar Imagen
+        datetime2 Fecha_Modificacion
+    }
+    CHATBOT_dbo_TBL_ROLES {
+        int ID_ROL PK
+        nvarchar Nombre
+        nvarchar Descripcion
+        bit Estado_Rol
+        datetime2 Fecha_Creacion
+    }
+    CHATBOT_dbo_TBL_SESIONES {
+        int ID_SESION PK
+        int Id_Usuario
+        datetime2 Fecha_Inicio
+        datetime2 Ultima_Actividad
+        nvarchar Contexto
+        nvarchar Canal
+        nvarchar CanalRef
+    }
+    CHATBOT_dbo_TBL_USUARIOS {
+        int ID_USUARIO PK
+        int Id_Rol FK
+        nvarchar Nombre
+        nvarchar Usuario
+        nvarchar Email
+        nvarchar PasswordHash
+        nvarchar Telefono_numero
+        datetime2 Fecha_Registro
+        datetime2 Ultimo_Contacto
+        bit Estado
+        nvarchar RutaCodigo
+        bit RutaGestionada
+    }
+    DW_ISTMA_academico_AuditoriaComercial {
+        bigint Id PK
+        int UsuarioId
+        int RutaId FK
+        nvarchar Accion
+        nvarchar Registro
+        nvarchar Detalle
+        datetime2 FechaUTC
+    }
+    DW_ISTMA_academico_Bodegas {
+        int Id PK
+        nvarchar Codigo
+        nvarchar Nombre
+        bit Activa
+    }
+    DW_ISTMA_academico_CarteraDocumentos {
+        nvarchar Numero PK
+        int ClienteId FK
+        date Emision
+        date Vencimiento
+        decimal Monto
+        decimal Pagado
+    }
+    DW_ISTMA_academico_Categorias {
+        int Id PK
+        nvarchar Nombre
+        bit Activa
+    }
+    DW_ISTMA_academico_ClienteAlta {
+        int ClienteId PK
+        int RutaId FK
+        nvarchar Zona
+        int UsuarioId
+        uniqueidentifier Solicitud
+        datetime2 CreadoEn
+    }
+    DW_ISTMA_academico_ClienteRuta {
+        int ClienteId PK
+        int RutaId PK
+        date Desde PK
+        date Hasta
+    }
+    DW_ISTMA_academico_Clientes {
+        int Id PK
+        nvarchar Codigo
+        nvarchar Nombre
+        bit Activo
+    }
+    DW_ISTMA_academico_ComprobantesVenta {
+        uniqueidentifier Id PK
+        int VentaId FK
+        int RutaId FK
+        int UsuarioId
+        varbinary Contenido
+        binary Huella
+        datetime2 FechaUTC
+    }
+    DW_ISTMA_academico_Existencias {
+        int Id PK
+        int ProductoId FK
+        int BodegaId FK
+        decimal Cantidad
+        decimal Minimo
+        datetime2 ActualizadoEn
+    }
+    DW_ISTMA_academico_NotasCredito {
+        int Id PK
+        nvarchar Numero
+        int ClienteId FK
+        date Fecha
+        nvarchar Descripcion
+        decimal Total
+    }
+    DW_ISTMA_academico_PedidoDetalle {
+        int PedidoId PK
+        int ProductoId PK
+        decimal Cantidad
+    }
+    DW_ISTMA_academico_Pedidos {
+        int Id PK
+        nvarchar Numero
+        int ClienteId FK
+        date Fecha
+    }
+    DW_ISTMA_academico_Productos {
+        int Id PK
+        int CategoriaId FK
+        nvarchar SKU
+        nvarchar Nombre
+        nvarchar Descripcion
+        decimal PrecioBase
+        bit Activo
+    }
+    DW_ISTMA_academico_Promociones {
+        int Id PK
+        int ProductoId FK
+        nvarchar Descripcion
+        date Desde
+        date Hasta
+        bit Activa
+        int BuyQuantity
+        nvarchar BuyUnit
+        int BonusQuantity
+        nvarchar BonusUnit
+    }
+    DW_ISTMA_academico_Proyecciones {
+        int Id PK
+        int ProductoId FK
+        int VendedorId FK
+        nvarchar Zona
+        int Mes
+        int Anio
+        decimal Cajas
+    }
+    DW_ISTMA_academico_Rutas {
+        int Id PK
+        nvarchar Codigo
+        nvarchar Nombre
+        bit Activa
+    }
+    DW_ISTMA_academico_RutaTerritorio {
+        int RutaId PK
+        nvarchar Municipio
+        nvarchar Departamento
+        nvarchar Zona
+    }
+    DW_ISTMA_academico_VendedorClientes {
+        int ClienteId PK
+        int VendedorId FK
+        int RutaId FK
+        date Desde
+    }
+    DW_ISTMA_academico_Vendedores {
+        int Id PK
+        nvarchar Codigo
+        nvarchar Nombre
+    }
+    DW_ISTMA_academico_VentaRegistro {
+        int VentaId PK
+        int RutaId FK
+        int UsuarioId
+        uniqueidentifier Solicitud
+        datetime2 CreadoEn
+    }
+    DW_ISTMA_academico_Ventas {
+        int Id PK
+        int ProductoId FK
+        int VendedorId FK
+        int ClienteId FK
+        date Fecha
+        decimal Cantidad
+        decimal PrecioUnitario
+        decimal Impuesto
+        decimal DescuentoNormal
+        decimal DescuentoEspecial
+    }
+    DW_ISTMA_academico_Visitas {
+        int Id PK
+        int ClienteId FK
+        int RutaId FK
+        datetime2 FechaHora
+        nvarchar CodigoRevision
+        bit EnRuta
+        nvarchar Comentario
+    }
+    DW_ISTMA_dbo___AcademicMigrations {
+        int Version PK
+        nvarchar Nombre
+        datetime2 AplicadaEn
+    }
+    DW_ISTMA_dbo___AcademicSeeds {
+        nvarchar Nombre PK
+        date FechaDatos
+        datetime2 AplicadaEn
+    }
+    CHATBOT_dbo_TBL_SESIONES ||--o{ CHATBOT_dbo_TBL_MENSAJES : "FK_MENSAJES_SESIONES"
+    CHATBOT_dbo_TBL_ROLES ||--o{ CHATBOT_dbo_TBL_USUARIOS : "FK_USUARIOS_ROLES"
+    DW_ISTMA_academico_Rutas ||--o{ DW_ISTMA_academico_AuditoriaComercial : "FK__Auditoria__RutaI__76619304"
+    DW_ISTMA_academico_Clientes ||--o{ DW_ISTMA_academico_CarteraDocumentos : "FK__CarteraDo__Clien__123EB7A3"
+    DW_ISTMA_academico_Clientes ||--o{ DW_ISTMA_academico_ClienteAlta : "FK__ClienteAl__Clien__3D2915A8"
+    DW_ISTMA_academico_Rutas ||--o{ DW_ISTMA_academico_ClienteAlta : "FK__ClienteAl__RutaI__3E1D39E1"
+    DW_ISTMA_academico_Clientes ||--o{ DW_ISTMA_academico_ClienteRuta : "FK_Academico_ClienteRuta_Cliente"
+    DW_ISTMA_academico_Rutas ||--o{ DW_ISTMA_academico_ClienteRuta : "FK_Academico_ClienteRuta_Ruta"
+    DW_ISTMA_academico_Rutas ||--o{ DW_ISTMA_academico_ComprobantesVenta : "FK__Comproban__RutaI__7D0E9093"
+    DW_ISTMA_academico_Ventas ||--o{ DW_ISTMA_academico_ComprobantesVenta : "FK__Comproban__Venta__7C1A6C5A"
+    DW_ISTMA_academico_Bodegas ||--o{ DW_ISTMA_academico_Existencias : "FK_Academico_Existencias_Bodega"
+    DW_ISTMA_academico_Productos ||--o{ DW_ISTMA_academico_Existencias : "FK_Academico_Existencias_Producto"
+    DW_ISTMA_academico_Clientes ||--o{ DW_ISTMA_academico_NotasCredito : "FK__NotasCred__Clien__787EE5A0"
+    DW_ISTMA_academico_Pedidos ||--o{ DW_ISTMA_academico_PedidoDetalle : "FK__PedidoDet__Pedid__60A75C0F"
+    DW_ISTMA_academico_Productos ||--o{ DW_ISTMA_academico_PedidoDetalle : "FK__PedidoDet__Produ__619B8048"
+    DW_ISTMA_academico_Clientes ||--o{ DW_ISTMA_academico_Pedidos : "FK__Pedidos__Cliente__5DCAEF64"
+    DW_ISTMA_academico_Categorias ||--o{ DW_ISTMA_academico_Productos : "FK_Academico_Productos_Categoria"
+    DW_ISTMA_academico_Productos ||--o{ DW_ISTMA_academico_Promociones : "FK__Promocion__Produ__7D439ABD"
+    DW_ISTMA_academico_Productos ||--o{ DW_ISTMA_academico_Proyecciones : "FK__Proyeccio__Produ__70DDC3D8"
+    DW_ISTMA_academico_Vendedores ||--o{ DW_ISTMA_academico_Proyecciones : "FK__Proyeccio__Vende__71D1E811"
+    DW_ISTMA_academico_Rutas ||--o{ DW_ISTMA_academico_RutaTerritorio : "FK__RutaTerri__RutaI__0D7A0286"
+    DW_ISTMA_academico_Clientes ||--o{ DW_ISTMA_academico_VendedorClientes : "FK__VendedorC__Clien__17F790F9"
+    DW_ISTMA_academico_Rutas ||--o{ DW_ISTMA_academico_VendedorClientes : "FK__VendedorC__RutaI__19DFD96B"
+    DW_ISTMA_academico_Vendedores ||--o{ DW_ISTMA_academico_VendedorClientes : "FK__VendedorC__Vende__18EBB532"
+    DW_ISTMA_academico_Rutas ||--o{ DW_ISTMA_academico_VentaRegistro : "FK__VentaRegi__RutaI__6442E2C9"
+    DW_ISTMA_academico_Ventas ||--o{ DW_ISTMA_academico_VentaRegistro : "FK__VentaRegi__Venta__634EBE90"
+    DW_ISTMA_academico_Clientes ||--o{ DW_ISTMA_academico_Ventas : "FK__Ventas__ClienteI__6754599E"
+    DW_ISTMA_academico_Productos ||--o{ DW_ISTMA_academico_Ventas : "FK__Ventas__Producto__656C112C"
+    DW_ISTMA_academico_Vendedores ||--o{ DW_ISTMA_academico_Ventas : "FK__Ventas__Vendedor__66603565"
+    DW_ISTMA_academico_Clientes ||--o{ DW_ISTMA_academico_Visitas : "FK_Academico_Visitas_Cliente"
+    DW_ISTMA_academico_Rutas ||--o{ DW_ISTMA_academico_Visitas : "FK_Academico_Visitas_Ruta"
+```
+
+## Diccionario del esquema actual
+
+### CHATBOT.dbo.TBL_MENSAJES
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| ID_MENSAJES | int | No | PK, IDENTITY |
+| Id_Sesion | int | No | FK |
+| Id_Usuario | int | Si |  |
+| Remitente | nvarchar(30) | No |  |
+| Tipo_Mensaje | nvarchar(30) | No |  |
+| Contenido | nvarchar(max) | Si |  |
+| Fecha_Hora | datetime2 | No |  |
+
+- FK FK_MENSAJES_SESIONES: Id_Sesion → dbo.TBL_SESIONES(ID_SESION); al borrar: CASCADE; al actualizar: NO_ACTION.
+### CHATBOT.dbo.TBL_PERFIL
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| ID | int | No | PK, IDENTITY |
+| Nombre | nvarchar(150) | No |  |
+| Telefono | nvarchar(50) | Si |  |
+| WhatsApp | nvarchar(50) | Si |  |
+| Correo | nvarchar(150) | Si |  |
+| Direccion1 | nvarchar(250) | Si |  |
+| Direccion2 | nvarchar(250) | Si |  |
+| Horario | nvarchar(150) | Si |  |
+| Imagen | nvarchar(500) | Si |  |
+| Fecha_Modificacion | datetime2 | No |  |
+
+### CHATBOT.dbo.TBL_ROLES
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| ID_ROL | int | No | PK, IDENTITY |
+| Nombre | nvarchar(100) | No |  |
+| Descripcion | nvarchar(255) | Si |  |
+| Estado_Rol | bit | No |  |
+| Fecha_Creacion | datetime2 | No |  |
+
+### CHATBOT.dbo.TBL_SESIONES
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| ID_SESION | int | No | PK, IDENTITY |
+| Id_Usuario | int | Si |  |
+| Fecha_Inicio | datetime2 | No |  |
+| Ultima_Actividad | datetime2 | No |  |
+| Contexto | nvarchar(max) | Si |  |
+| Canal | nvarchar(20) | No |  |
+| CanalRef | nvarchar(100) | No |  |
+
+### CHATBOT.dbo.TBL_USUARIOS
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| ID_USUARIO | int | No | PK, IDENTITY |
+| Id_Rol | int | No | FK |
+| Nombre | nvarchar(150) | No |  |
+| Usuario | nvarchar(100) | Si |  |
+| Email | nvarchar(150) | No |  |
+| PasswordHash | nvarchar(255) | No |  |
+| Telefono_numero | nvarchar(20) | Si |  |
+| Fecha_Registro | datetime2 | No |  |
+| Ultimo_Contacto | datetime2 | Si |  |
+| Estado | bit | No |  |
+| RutaCodigo | nvarchar(3) | Si |  |
+| RutaGestionada | bit | No |  |
+
+- Unica UQ__TBL_USUA__A9D10534EE90DF88: Email.
+- Unica UX_USUARIOS_Usuario: Usuario.
+- CHECK CK_TBL_USUARIOS_RutaCodigo: `([RutaCodigo] IS NULL OR (([RutaCodigo]) collate Latin1_General_100_BIN2=N'S10' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S09' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S08' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S07' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S06' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S05' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S04' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S03' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S02' OR ([RutaCodigo]) collate Latin1_General_100_BIN2=N'S01'))`.
+- FK FK_USUARIOS_ROLES: Id_Rol → dbo.TBL_ROLES(ID_ROL); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.AuditoriaComercial
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | bigint | No | PK, IDENTITY |
+| UsuarioId | int | No |  |
+| RutaId | int | No | FK |
+| Accion | nvarchar(30) | No |  |
+| Registro | nvarchar(64) | No |  |
+| Detalle | nvarchar(200) | No |  |
+| FechaUTC | datetime2 | No |  |
+
+- CHECK CK__Auditoria__Accio__7755B73D: `([Accion]=N'COMPROBANTE_ADJUNTADO' OR [Accion]=N'VENTA_REGISTRADA' OR [Accion]=N'CLIENTE_CREADO')`.
+- CHECK CK__Auditoria__Usuar__756D6ECB: `([UsuarioId]>(0))`.
+- FK FK__Auditoria__RutaI__76619304: RutaId → academico.Rutas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Bodegas
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| Codigo | nvarchar(20) | No |  |
+| Nombre | nvarchar(150) | No |  |
+| Activa | bit | No |  |
+
+- Unica UQ_Academico_Bodegas_Codigo: Codigo.
+- CHECK CK_Academico_Bodegas_Codigo: `(len(ltrim(rtrim([Codigo])))>(0))`.
+- CHECK CK_Academico_Bodegas_Nombre: `(len(ltrim(rtrim([Nombre])))>(0))`.
+### DW_ISTMA.academico.CarteraDocumentos
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Numero | nvarchar(40) | No | PK |
+| ClienteId | int | No | FK |
+| Emision | date | No |  |
+| Vencimiento | date | No |  |
+| Monto | decimal(18,2) | No |  |
+| Pagado | decimal(18,2) | No |  |
+
+- CHECK CK__CarteraDocumento__1332DBDC: `([Vencimiento]>=[Emision])`.
+- CHECK CK__CarteraDocumento__14270015: `([Monto]>(0) AND [Pagado]>=(0) AND [Pagado]<=[Monto])`.
+- FK FK__CarteraDo__Clien__123EB7A3: ClienteId → academico.Clientes(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Categorias
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| Nombre | nvarchar(120) | No |  |
+| Activa | bit | No |  |
+
+- Unica UQ_Academico_Categorias_Nombre: Nombre.
+- CHECK CK_Academico_Categorias_Nombre: `(len(ltrim(rtrim([Nombre])))>(0))`.
+### DW_ISTMA.academico.ClienteAlta
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| ClienteId | int | No | PK, FK |
+| RutaId | int | No | FK |
+| Zona | nvarchar(80) | No |  |
+| UsuarioId | int | No |  |
+| Solicitud | uniqueidentifier | No |  |
+| CreadoEn | datetime2 | No |  |
+
+- Unica UQ__ClienteA__76719A89A5FB622E: Solicitud.
+- CHECK CK__ClienteAl__Usuar__40058253: `([UsuarioId]>(0))`.
+- CHECK CK__ClienteAlt__Zona__3F115E1A: `(len(ltrim(rtrim([Zona])))>=(3) AND len(ltrim(rtrim([Zona])))<=(80))`.
+- FK FK__ClienteAl__Clien__3D2915A8: ClienteId → academico.Clientes(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__ClienteAl__RutaI__3E1D39E1: RutaId → academico.Rutas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.ClienteRuta
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| ClienteId | int | No | PK, FK |
+| RutaId | int | No | PK, FK |
+| Desde | date | No | PK |
+| Hasta | date | Si |  |
+
+- CHECK CK_Academico_ClienteRuta_Fechas: `([Hasta] IS NULL OR [Hasta]>=[Desde])`.
+- FK FK_Academico_ClienteRuta_Cliente: ClienteId → academico.Clientes(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK_Academico_ClienteRuta_Ruta: RutaId → academico.Rutas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Clientes
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| Codigo | nvarchar(20) | No |  |
+| Nombre | nvarchar(150) | No |  |
+| Activo | bit | No |  |
+
+- Unica UQ_Academico_Clientes_Codigo: Codigo.
+- CHECK CK_Academico_Clientes_Codigo: `(len(ltrim(rtrim([Codigo])))>(0))`.
+- CHECK CK_Academico_Clientes_Nombre: `(len(ltrim(rtrim([Nombre])))>(0))`.
+### DW_ISTMA.academico.ComprobantesVenta
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | uniqueidentifier | No | PK |
+| VentaId | int | No | FK |
+| RutaId | int | No | FK |
+| UsuarioId | int | No |  |
+| Contenido | varbinary(max) | No |  |
+| Huella | binary | No |  |
+| FechaUTC | datetime2 | No |  |
+
+- Unica UQ__Comproba__5B4150AD6057E90F: VentaId.
+- CHECK CK__Comproban__Conte__7EF6D905: `(datalength([Contenido])>=(1) AND datalength([Contenido])<=(2097152))`.
+- CHECK CK__Comproban__Usuar__7E02B4CC: `([UsuarioId]>(0))`.
+- FK FK__Comproban__RutaI__7D0E9093: RutaId → academico.Rutas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__Comproban__Venta__7C1A6C5A: VentaId → academico.Ventas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Existencias
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| ProductoId | int | No | FK |
+| BodegaId | int | No | FK |
+| Cantidad | decimal(18,3) | No |  |
+| Minimo | decimal(18,3) | No |  |
+| ActualizadoEn | datetime2 | No |  |
+
+- Unica UQ_Academico_Existencias_ProductoBodega: ProductoId, BodegaId.
+- CHECK CK_Academico_Existencias_Cantidad: `([Cantidad]>=(0))`.
+- CHECK CK_Academico_Existencias_Minimo: `([Minimo]>=(0))`.
+- FK FK_Academico_Existencias_Bodega: BodegaId → academico.Bodegas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK_Academico_Existencias_Producto: ProductoId → academico.Productos(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.NotasCredito
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| Numero | nvarchar(30) | No |  |
+| ClienteId | int | No | FK |
+| Fecha | date | No |  |
+| Descripcion | nvarchar(200) | No |  |
+| Total | decimal(18,2) | No |  |
+
+- Unica UQ__NotasCre__7E532BC6CDEC875E: Numero.
+- CHECK CK__NotasCred__Total__797309D9: `([Total]>(0))`.
+- FK FK__NotasCred__Clien__787EE5A0: ClienteId → academico.Clientes(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.PedidoDetalle
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| PedidoId | int | No | PK, FK |
+| ProductoId | int | No | PK, FK |
+| Cantidad | decimal(18,3) | No |  |
+
+- CHECK CK__PedidoDet__Canti__628FA481: `([Cantidad]>(0))`.
+- FK FK__PedidoDet__Pedid__60A75C0F: PedidoId → academico.Pedidos(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__PedidoDet__Produ__619B8048: ProductoId → academico.Productos(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Pedidos
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| Numero | nvarchar(30) | No |  |
+| ClienteId | int | No | FK |
+| Fecha | date | No |  |
+
+- Unica UQ__Pedidos__7E532BC604875DFF: Numero.
+- FK FK__Pedidos__Cliente__5DCAEF64: ClienteId → academico.Clientes(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Productos
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| CategoriaId | int | No | FK |
+| SKU | nvarchar(50) | No |  |
+| Nombre | nvarchar(200) | No |  |
+| Descripcion | nvarchar(255) | Si |  |
+| PrecioBase | decimal(18,2) | No |  |
+| Activo | bit | No |  |
+
+- Unica UQ_Academico_Productos_SKU: SKU.
+- CHECK CK_Academico_Productos_Nombre: `(len(ltrim(rtrim([Nombre])))>(0))`.
+- CHECK CK_Academico_Productos_Precio: `([PrecioBase]>=(0))`.
+- CHECK CK_Academico_Productos_SKU: `(len(ltrim(rtrim([SKU])))>(0))`.
+- FK FK_Academico_Productos_Categoria: CategoriaId → academico.Categorias(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Promociones
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| ProductoId | int | No | FK |
+| Descripcion | nvarchar(250) | No |  |
+| Desde | date | No |  |
+| Hasta | date | No |  |
+| Activa | bit | No |  |
+| BuyQuantity | int | Si |  |
+| BuyUnit | nvarchar(20) | Si |  |
+| BonusQuantity | int | Si |  |
+| BonusUnit | nvarchar(20) | Si |  |
+
+- Unica UQ__Promocio__A430AEA2DD42A7C4: ProductoId.
+- CHECK CK__Promociones__7E37BEF6: `([Hasta]>=[Desde])`.
+- CHECK CK_Promociones_Bonificacion: `(case when [BuyQuantity] IS NULL AND [BuyUnit] IS NULL AND [BonusQuantity] IS NULL AND [BonusUnit] IS NULL then (1) when [BuyQuantity]>(0) AND [BonusQuantity]>(0) AND nullif(ltrim(rtrim([BuyUnit])),N'') IS NOT NULL AND nullif(ltrim(rtrim([BonusUnit])),N'') IS NOT NULL then (1) else (0) end=(1))`.
+- FK FK__Promocion__Produ__7D439ABD: ProductoId → academico.Productos(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Proyecciones
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| ProductoId | int | No | FK |
+| VendedorId | int | No | FK |
+| Zona | nvarchar(30) | No |  |
+| Mes | int | No |  |
+| Anio | int | No |  |
+| Cajas | decimal(18,3) | No |  |
+
+- Unica UQ__Proyecci__FBC472E22919E332: ProductoId, VendedorId, Zona, Mes, Anio.
+- CHECK CK__Proyeccio__Cajas__74AE54BC: `([Cajas]>=(0))`.
+- CHECK CK__Proyeccion__Anio__73BA3083: `([Anio]>=(2000) AND [Anio]<=(2100))`.
+- CHECK CK__Proyeccione__Mes__72C60C4A: `([Mes]>=(1) AND [Mes]<=(12))`.
+- CHECK CK_Proyecciones_SoloNorte: `([Zona]=N'NORTE')`.
+- FK FK__Proyeccio__Produ__70DDC3D8: ProductoId → academico.Productos(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__Proyeccio__Vende__71D1E811: VendedorId → academico.Vendedores(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Rutas
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| Codigo | nvarchar(20) | No |  |
+| Nombre | nvarchar(100) | No |  |
+| Activa | bit | No |  |
+
+- Unica UQ_Academico_Rutas_Codigo: Codigo.
+- CHECK CK_Academico_Rutas_Codigo: `(len(ltrim(rtrim([Codigo])))>(0) AND datalength([Codigo])=datalength(ltrim(rtrim([Codigo]))))`.
+- CHECK CK_Academico_Rutas_Nombre: `(len(ltrim(rtrim([Nombre])))>(0))`.
+### DW_ISTMA.academico.RutaTerritorio
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| RutaId | int | No | PK, FK |
+| Municipio | nvarchar(80) | No |  |
+| Departamento | nvarchar(20) | No |  |
+| Zona | nvarchar(20) | No |  |
+
+- CHECK CK__RutaTerri__Depar__0E6E26BF: `([Departamento]=N'Cortés')`.
+- CHECK CK__RutaTerrit__Zona__0F624AF8: `([Zona]=N'NORTE')`.
+- FK FK__RutaTerri__RutaI__0D7A0286: RutaId → academico.Rutas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.VendedorClientes
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| ClienteId | int | No | PK, FK |
+| VendedorId | int | No | FK |
+| RutaId | int | No | FK |
+| Desde | date | No |  |
+
+- FK FK__VendedorC__Clien__17F790F9: ClienteId → academico.Clientes(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__VendedorC__RutaI__19DFD96B: RutaId → academico.Rutas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__VendedorC__Vende__18EBB532: VendedorId → academico.Vendedores(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Vendedores
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| Codigo | nvarchar(20) | No |  |
+| Nombre | nvarchar(100) | No |  |
+
+- Unica UQ__Vendedor__06370DAC30C6772A: Codigo.
+### DW_ISTMA.academico.VentaRegistro
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| VentaId | int | No | PK, FK |
+| RutaId | int | No | FK |
+| UsuarioId | int | No |  |
+| Solicitud | uniqueidentifier | No |  |
+| CreadoEn | datetime2 | No |  |
+
+- Unica UQ__VentaReg__76719A898E35D122: Solicitud.
+- CHECK CK__VentaRegi__Usuar__65370702: `([UsuarioId]>(0))`.
+- FK FK__VentaRegi__RutaI__6442E2C9: RutaId → academico.Rutas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__VentaRegi__Venta__634EBE90: VentaId → academico.Ventas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Ventas
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| ProductoId | int | No | FK |
+| VendedorId | int | No | FK |
+| ClienteId | int | No | FK |
+| Fecha | date | No |  |
+| Cantidad | decimal(18,3) | No |  |
+| PrecioUnitario | decimal(18,2) | No |  |
+| Impuesto | decimal(18,2) | No |  |
+| DescuentoNormal | decimal(18,2) | No |  |
+| DescuentoEspecial | decimal(18,2) | No |  |
+
+- CHECK CK__Ventas__6D0D32F4: `(([DescuentoNormal]+[DescuentoEspecial])<=([Cantidad]*[PrecioUnitario]+[Impuesto]))`.
+- CHECK CK__Ventas__Cantidad__68487DD7: `([Cantidad]>(0))`.
+- CHECK CK__Ventas__Descuent__6B24EA82: `([DescuentoNormal]>=(0))`.
+- CHECK CK__Ventas__Descuent__6C190EBB: `([DescuentoEspecial]>=(0))`.
+- CHECK CK__Ventas__Impuesto__6A30C649: `([Impuesto]>=(0))`.
+- CHECK CK__Ventas__PrecioUn__693CA210: `([PrecioUnitario]>=(0))`.
+- FK FK__Ventas__ClienteI__6754599E: ClienteId → academico.Clientes(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__Ventas__Producto__656C112C: ProductoId → academico.Productos(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK__Ventas__Vendedor__66603565: VendedorId → academico.Vendedores(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.academico.Visitas
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Id | int | No | PK, IDENTITY |
+| ClienteId | int | No | FK |
+| RutaId | int | No | FK |
+| FechaHora | datetime2 | No |  |
+| CodigoRevision | nvarchar(20) | Si |  |
+| EnRuta | bit | Si |  |
+| Comentario | nvarchar(500) | Si |  |
+
+- FK FK_Academico_Visitas_Cliente: ClienteId → academico.Clientes(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+- FK FK_Academico_Visitas_Ruta: RutaId → academico.Rutas(Id); al borrar: NO_ACTION; al actualizar: NO_ACTION.
+### DW_ISTMA.dbo.__AcademicMigrations
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Version | int | No | PK |
+| Nombre | nvarchar(150) | No |  |
+| AplicadaEn | datetime2 | No |  |
+
+### DW_ISTMA.dbo.__AcademicSeeds
+
+| Columna | Tipo | NULL | Clave |
+|---|---|---|---|
+| Nombre | nvarchar(80) | No | PK |
+| FechaDatos | date | No |  |
+| AplicadaEn | datetime2 | No |  |
+
+
+## Conservacion y limites
+
+Las FK NO_ACTION rechazan el borrado de padres referenciados; las FK CASCADE reales estan indicadas en el diccionario. La auditoria comercial se agrega en la transaccion de la operacion y la cuenta de aplicacion no puede modificarla directamente. No se ofrecen anulacion de ventas, descuentos de inventario ni generacion automatica de cartera al registrar una venta.
+
+## Diseno e historial de semanas anteriores
+
+El apartado siguiente conserva el diseno inicial y sus pendientes de aquella fecha. Las tablas propuestas no cuentan como implementadas; el inventario comprobado actual es el anterior.
+
 # Modelo de datos — Chatbot académico
 
 ## 1. Alcance y estado

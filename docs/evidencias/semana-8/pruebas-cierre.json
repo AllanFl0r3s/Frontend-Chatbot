@@ -1,0 +1,23 @@
+{
+  "checkedAt": "2026-12-04T21:44:04.4637590Z",
+  "environment": "local-isolated-SQL-fixtures",
+  "backend": {
+    "jestPassed": 301,
+    "jestSuitesPassed": 28,
+    "build": "passed",
+    "sqlIntegrationsPassed": 4,
+    "skipped": 0
+  },
+  "frontend": {
+    "unitPassed": 51,
+    "chromiumPassed": 53,
+    "playwrightPassed": 8,
+    "playwrightSeconds": 40.3,
+    "securityConfigPassed": 2,
+    "exportAndReleaseGuardPassed": 2,
+    "cloudBuild": "passed",
+    "warnings": "Presupuestos de estilos de chat, registro y roles superados; build aprobado."
+  },
+  "productionAuthenticatedFlows": "pending-owner-verification",
+  "remoteCIForTheseChanges": "pending-commit-and-PR"
+}

@@ -1,24 +1,21 @@
-﻿LEARN-CAP-72EA885A
+LEARN-CAP-72EA885A
 # Chatbot académico — Istmania
 
-## Semana 8 en desarrollo
+## Semana 8 · cierre preparado
 
-04/12: [menu lateral por perfil](docs/menu-lateral.md), preparado en
-`mejora/menu-lateral` y pendiente de publicacion por PR del frontend.
+[Guia de entrega y cinco recorridos](docs/entrega-semana-8.md),
+[seguridad](docs/seguridad.md), [bitacora](docs/bitacora/semana-8.md) y
+[modelo/export real](docs/db-export.json): 29 tablas, 22 comerciales y 31 FK.
+Supervisor, comprobantes, auditoria y menu lateral estan en main. Este cierre
+agrega evidencia, escape de HTML y control de moderacion externa; requiere PR.
 
-Revision de seguridad y pendientes en [docs/seguridad.md](docs/seguridad.md);
-avance en [docs/bitacora/semana-8.md](docs/bitacora/semana-8.md).
-Incluye cabeceras HTTP, politica de privacidad, token publico y permisos de
-Supervisor. Son cambios preparados para validar y publicar, no una certificacion
-de la entrega completa. El siguiente avance incorpora
-[comprobantes privados y auditoria comercial](docs/comprobantes-auditoria.md),
-con SQL 022 para DW_ISTMA y dos nuevos recorridos de pantalla en Playwright.
-Faltan publicar y verificar estos cambios en HTTPS, completar el export del curso
-y cerrar la entrega.
+HTTPS, cabeceras, token, privacidad y rechazo sin sesion comprobados el 04/12.
+Faltan publicar las correcciones, completar los cinco recorridos HTTPS autenticados
+y comparar el formato JSON exacto del modulo 3 antes de ejecutar Publicar semana-8.
+No se ha creado el release ni se certifica una comprobacion pendiente.
 
-Los apartados de semanas anteriores conservan su estado historico; para el estado
-actual consultar la bitacora de semana 8. Publicar primero el backend y actualizar
-`scripts/ci/backend-ref` con su commit antes de publicar este frontend.
+Los apartados antiguos conservan su estado historico; el estado vigente esta en
+la guia de entrega. Publicar backend primero y actualizar scripts/ci/backend-ref.
 
 ## Semana 7
 

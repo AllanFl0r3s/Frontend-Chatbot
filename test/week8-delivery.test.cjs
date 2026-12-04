@@ -1,0 +1,36 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const {spawnSync}=require('node:child_process');
+
+test('el export contiene tablas fisicas y relaciones consistentes, sin filas',()=>{
+  const schema=JSON.parse(fs.readFileSync('docs/db-export.json','utf8').replace(/^\uFEFF/,''));
+  assert.equal(schema.source.containsRows,false);
+  assert.ok(schema.tables.length>=20);
+  assert.ok(schema.businessTableCount>=20);
+  assert.ok(schema.relationships.length>=7);
+  assert.equal(schema.tableCount,schema.tables.length);
+  assert.equal(schema.relationshipCount,schema.relationships.length);
+  const tables=new Map(schema.tables.map(table=>[table.database+'.'+table.schema+'.'+table.name,table]));
+  assert.equal(tables.size,schema.tables.length);
+  for(const table of schema.tables){
+    assert.ok(table.columns.length>0);
+    assert.equal(table.rows,undefined);
+    for(const column of table.primaryKey) assert.ok(table.columns.some(item=>item.name===column));
+  }
+  for(const fk of schema.relationships){
+    const from=tables.get(fk.database+'.'+fk.fromTable),to=tables.get(fk.database+'.'+fk.toTable);
+    assert.ok(from && to, fk.name);
+    assert.equal(fk.fromColumns.length,fk.toColumns.length);
+    fk.fromColumns.forEach(name=>assert.ok(from.columns.some(item=>item.name===name)));
+    fk.toColumns.forEach(name=>assert.ok(to.columns.some(item=>item.name===name)));
+  }
+});
+
+test('el release no se publica desde una terminal local',()=>{
+  const result=spawnSync(process.execPath,['scripts/ci/release-week8.cjs'],{
+    env:{...process.env,GITHUB_ACTIONS:'false'},encoding:'utf8',timeout:5000,
+  });
+  assert.equal(result.status,1);
+  assert.match(result.stderr,/Ejecutar desde Actions/);
+});

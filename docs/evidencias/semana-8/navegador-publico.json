@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-04T21:34:19.608Z",
+  "authenticated": false,
+  "checks": [
+    {
+      "page": "/privacidad",
+      "privacyHeadingVisible": true
+    },
+    {
+      "page": "/audit",
+      "anonymousRedirectToLogin": true
+    },
+    {
+      "page": "/metrics",
+      "anonymousRedirectToLogin": true
+    },
+    {
+      "page": "/sales/receipts",
+      "anonymousRedirectToLogin": true
+    },
+    {
+      "page": "/users",
+      "anonymousRedirectToLogin": true
+    }
+  ]
+}

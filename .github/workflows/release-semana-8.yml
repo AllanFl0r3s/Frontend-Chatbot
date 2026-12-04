@@ -1,0 +1,39 @@
+name: Publicar semana-8
+on:
+  workflow_dispatch:
+    inputs:
+      production_verified:
+        description: 'Probe los cinco recorridos HTTPS de entrega-semana-8.md y los tres roles'
+        type: boolean
+        required: true
+        default: false
+      export_format_verified:
+        description: 'Compare docs/db-export.json con el formato del modulo 3'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+concurrency:
+  group: release-semana-8
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: node scripts/ci/release-week8.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRODUCTION_VERIFIED: ${{ inputs.production_verified }}
+          EXPORT_FORMAT_VERIFIED: ${{ inputs.export_format_verified }}
+          TZ: America/Tegucigalpa

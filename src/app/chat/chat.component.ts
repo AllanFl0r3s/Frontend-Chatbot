@@ -244,7 +244,9 @@ showCompanyProfile = signal(false);
 
   formatMessage(text: string): string {
     if (!text) return '';
-    return text.replace(/L\s[\d,]+\.\d{2}/g, '<b>$&</b>');
+    const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    return escaped.replace(/L\s[\d,]+\.\d{2}/g, '<b>$&</b>');
   }
 
   toggleCompanyProfile(): void {
