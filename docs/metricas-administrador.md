@@ -14,9 +14,9 @@ Preparado en feat/metricas-admin-y-export. Todavia no esta publicado.
 ## Publicacion, backend primero
 
 1. Backend feat/metricas-administrador: commit, PR, checks y merge. Esperar Live.
-2. En este frontend, reemplazar scripts/ci/backend-ref por el SHA completo del
-   commit recien publicado. El 16c0b97 que todavia figura es el cierre anterior,
-   no incluye las metricas globales nuevas.
+2. Backend PR #9 ya integrado. La correccion del PR #35 fija backend-ref al commit
+   publicado a4f0b5713ccdd487142fd52ed37bc673e31ebccd y regenera el export desde el
+   mismo codigo confirmado. El valor anterior 16c0b97 causo el primer fallo de CI.
 3. Regenerar con PowerShell:
 
    ./scripts/export-db-schema.ps1 -BackendDirectory <carpeta-del-backend>

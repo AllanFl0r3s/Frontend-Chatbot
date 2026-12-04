@@ -109,7 +109,8 @@ por si solas el guardado y la recuperacion del comprobante.
 2. Publicar backend `feat/metricas-administrador`, esperar Live y copiar el SHA
    completo de ese commit publicado a backend-ref. En frontend
    `feat/metricas-admin-y-export`, regenerar el export desde ese mismo commit
-   del backend. La referencia 16c0b97 todavia presente es anterior a esta funcion.
+   del backend. Ya corregido a a4f0b5713ccdd487142fd52ed37bc673e31ebccd, publicado
+   en backend PR #9; el primer run del PR #35 uso la referencia anterior 16c0b97.
    El release rechaza controles con cambios sin commit. No requiere SQL nuevo.
 3. Commit, Publish branch, PR contra main. Esperar frontend, SQL y secretos en
    verde; merge y Ready en Vercel.

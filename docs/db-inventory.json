@@ -1,11 +1,11 @@
 {
-  "generado_at": "2026-12-04T22:09:41.4559733Z",
+  "generado_at": "2026-12-04T22:18:03.8010878Z",
   "motor": "sqlserver",
   "tablas": [
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
-      "filas": 14,
+      "filas": 15,
       "columnas": [
         {
           "nombre": "Id",
@@ -1150,16 +1150,16 @@
   "verificacion_repositorio": "https://github.com/AllanFl0r3s/ChatbotBackendLocal",
   "verificacion_origen": "src/route-access/route-access.service.ts",
   "formatVersion": 1,
-  "generatedAt": "2026-12-04T22:09:41.4581441Z",
+  "generatedAt": "2026-12-04T22:18:03.8032144Z",
   "engine": "SQL Server",
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "16c0b972b41d4bafb3c47b80201c69ee29ab9ec7",
+    "backendCommit": "a4f0b5713ccdd487142fd52ed37bc673e31ebccd",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
-    "serverControlUncommitted": true,
+    "serverControlUncommitted": false,
     "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f"
   },
   "databases": [
@@ -1291,7 +1291,7 @@
         "IX_MENSAJES_Sesion",
         "PK__TBL_MENS__0071968E2F6601FE"
       ],
-      "approximateRowCount": 1056
+      "approximateRowCount": 1156
     },
     {
       "database": "CHATBOT",
@@ -1610,7 +1610,7 @@
         "IX_SESIONES_UsuarioCanal",
         "PK__TBL_SESI__4D1F3E2A3DD60006"
       ],
-      "approximateRowCount": 236
+      "approximateRowCount": 266
     },
     {
       "database": "CHATBOT",
@@ -1926,7 +1926,7 @@
         "IX_AuditoriaComercial_Fecha",
         "PK__Auditori__3214EC07FFDB82F8"
       ],
-      "approximateRowCount": 14
+      "approximateRowCount": 15
     },
     {
       "database": "DW_ISTMA",

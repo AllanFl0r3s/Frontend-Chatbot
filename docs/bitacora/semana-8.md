@@ -208,3 +208,16 @@ actualizar backend-ref y regenerar export desde ese commit confirmado antes del
 commit/PR/Ready del frontend. El release bloquea un control de servidor sin commit
 o una referencia distinta. No requiere SQL nuevo. Las pruebas publicas pendientes
 siguen pendientes y no se creo el release automaticamente.
+
+## Sincronizacion del backend del PR #35
+
+El run push 47436371067 fallo en check-backend-verification antes de ejecutar
+las integraciones: backend-ref aun apuntaba a 16c0b97, anterior a resolveReport.
+No fue un fallo de conexion a Azure. Backend PR #9 ya esta mezclado; su commit
+a4f0b5713ccdd487142fd52ed37bc673e31ebccd esta publicado y contiene la funcion.
+
+Se actualizo backend-ref a ese commit y se regeneraron export/inventario desde
+el mismo codigo confirmado. El marcador serverControlUncommitted ahora es false.
+Comprobacion de igualdad del control y los tres tests de export/release aprobados.
+Falta commit/push del ajuste en el mismo PR #35 para repetir los checks remotos.
+No requiere nuevas migraciones ni cambios adicionales en el backend.
