@@ -1,7 +1,8 @@
 # Entrega de semana 8 · Istmania
 
-Estado al 04/12/2026: implementacion y evidencia local preparadas; cierre publico
-y release pendientes de las comprobaciones indicadas abajo.
+Estado al 04/12/2026: PR #34 integrado y CI/Vercel aprobados. Se encontro despues
+el ejemplo exacto del modulo 3 y se preparo una correccion del export. Pruebas
+publicas autenticadas completas y release pendientes.
 
 Aplicacion: https://frontend-chatbot-alpha-six.vercel.app
 API: https://chatbotbackendlocal-1.onrender.com
@@ -12,8 +13,9 @@ Token publico: LEARN-CAP-72EA885A. No es una clave de acceso.
 ## Cinco recorridos que se declaran
 
 Todos comienzan con login y terminan con logout. Las pruebas usan Angular, Nest,
-JWT y SQL Server reales en bases CI separadas de Azure. Ocho casos Playwright:
-cinco recorridos comerciales, dos integraciones HTTP y uno de navegacion por rol.
+JWT y SQL Server reales en bases CI separadas de Azure. Nueve casos Playwright:
+cinco recorridos comerciales, dos integraciones HTTP, navegacion por rol y reporte
+de administrador con todas/una ruta y PDF.
 
 | Recorrido y texto visible | Pantalla y codigo frontend | Servidor y persistencia | Prueba |
 |---|---|---|---|
@@ -30,8 +32,10 @@ de pantalla en estos cinco casos.
 
 ## Datos y roles
 
-- [Export real de metadatos](db-export.json): 29 tablas, 22 comerciales,
-  cinco de acceso/chat y dos de infraestructura; 31 FK fisicas.
+- [Export del curso](db-export.json): **22 tablas del negocio y 29 relaciones FK**;
+  19 tablas con datos. Estas son las cifras para declarar en Fase 0.
+- [Inventario tecnico](db-inventory.json): 29 tablas y 31 FK, incluidos acceso/chat
+  e infraestructura. No usar esas cifras como conteo de negocio del curso.
 - [Modelo y diccionario](modelo-datos.md): diagrama actual, columnas, claves,
   restricciones y acciones reales al borrar. El diseno antiguo queda identificado.
 - Origen: SQL Server local, bases CI reconstruidas con migraciones reales del
@@ -39,10 +43,13 @@ de pantalla en estos cinco casos.
 - Generador de solo lectura: `scripts/export-db-schema.ps1 -BackendDirectory
   <carpeta-del-backend>`, en PowerShell con autenticacion integrada contra el
   fixture local de puerto 14330. Se detiene si falta la marca de CI. No crea tablas.
-- El fragmento del curso recibido exige tablas y relaciones, pero remite a un
-  «formato de arriba» no incluido. El JSON se valida internamente; la compatibilidad
-  exacta con el importador del curso aun requiere comparar ese ejemplo.
+- El ejemplo exacto se leyo en la pestaña del modulo 3. Se adapto el export a
+  generado_at/motor/tablas, filas, indices, columnas con PK, relaciones y control
+  en servidor. Ver [comparacion de formato](formato-export-modulo-3.md). No se
+  inicio el reto ni se afirma haber aprobado su importador.
 - Administrador (1): cuentas y auditoria; operaciones comerciales de su ruta.
+  El cambio preparado permite al administrador reportes de todas/una ruta sin
+  asignacion personal; escrituras y comprobantes conservan su ruta requerida.
   Vendedor/USUARIO (2): clientes, ventas, comprobantes y reportes de su ruta.
   Supervisor (3): consultas y PDF de su ruta, sin altas, archivos ni administracion.
 - Los permisos se comprueban en JWT/guardas, servicios y SQL. Ocultar enlaces no
@@ -95,17 +102,20 @@ contrasenas ni tokens. La evidencia autenticada nueva todavia no se ha completad
 La captura previa de una venta en auditoria y el selector de imagen no prueban
 por si solas el guardado y la recuperacion del comprobante.
 
-## Publicar este cierre
+## Publicar la correccion del formato
 
-1. Backend, rama `semana-8/control-ia`: revisar y hacer commit del control que
-   impide enviar moderacion a OpenAI con OPENAI_ENABLED desactivado. Publicar PR,
-   esperar pruebas verdes, merge y estado Live en Render. No requiere SQL nuevo.
-2. Copiar el SHA completo de ese commit publicado a `scripts/ci/backend-ref` del
-   frontend. Es una referencia fija: no inventar el valor ni reemplazarlo por main.
-3. Frontend, rama `semana-8/cierre-entrega`: commit, Publish branch, PR contra main.
-   Esperar los checks de frontend, SQL y secretos; merge y Ready en Vercel.
-4. Completar los recorridos publicos anteriores y comparar el formato JSON con el
-   ejemplo del modulo 3. Corregir el export si el importador exige otra estructura.
+1. El backend ya llego a main mediante PR #8 (16c0b97) y el frontend por PR #34
+   (3dce95a). CI y Vercel del PR #34 comprobados; API health 200.
+2. Publicar backend `feat/metricas-administrador`, esperar Live y copiar el SHA
+   completo de ese commit publicado a backend-ref. En frontend
+   `feat/metricas-admin-y-export`, regenerar el export desde ese mismo commit
+   del backend. La referencia 16c0b97 todavia presente es anterior a esta funcion.
+   El release rechaza controles con cambios sin commit. No requiere SQL nuevo.
+3. Commit, Publish branch, PR contra main. Esperar frontend, SQL y secretos en
+   verde; merge y Ready en Vercel.
+4. Completar los recorridos publicos anteriores con vendedor/supervisor con ruta.
+   El administrador abierto no tiene ruta y sus metricas rechazan la consulta;
+   la auditoria si mostro ventas y comprobante #620 de S01 correctamente.
 5. GitHub → Actions → **Publicar semana-8** → Run workflow en main. Marcar las
    dos casillas solo despues de comprobarlas. El workflow verifica el commit exacto,
    CI, secretos, PR mezclado, main protegida, tablas, historial y HTTPS antes de
@@ -113,8 +123,8 @@ por si solas el guardado y la recuperacion del comprobante.
 
 Commits sugeridos:
 
-- Backend: `fix: respetar la configuración de OpenAI en la moderación`.
-- Frontend: `feat: preparar la entrega de seguridad y validar el esquema de datos`.
+- Backend: `feat: permitir al administrador consultar métricas de todas las rutas`.
+- Frontend: `feat: agregar filtro de rutas para admin y ajustar el export del curso`.
 
 ## Autoria y alcance
 

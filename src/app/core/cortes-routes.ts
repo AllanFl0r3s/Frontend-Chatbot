@@ -14,6 +14,7 @@ export const CORTES_ROUTES = [
 ] as const;
 
 export function routeLabel(code: string): string {
+  if (code === 'ALL') return 'Todas las rutas';
   const route = CORTES_ROUTES.find(route => route.code === code);
   return route ? `${route.code} · ${route.municipality}, Cortés` : code;
 }

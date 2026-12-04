@@ -3,15 +3,22 @@ LEARN-CAP-72EA885A
 
 ## Semana 8 · cierre preparado
 
+Formato del modulo 3 ya consultado: [export del curso](docs/db-export.json) con
+**22 tablas del negocio y 29 relaciones**; 19 tablas tienen datos. El inventario
+tecnico completo de 29 tablas/31 FK queda en docs/db-inventory.json. Usar las
+cifras del export del curso en Fase 0. [Detalle](docs/formato-export-modulo-3.md).
+
 [Guia de entrega y cinco recorridos](docs/entrega-semana-8.md),
 [seguridad](docs/seguridad.md), [bitacora](docs/bitacora/semana-8.md) y
-[modelo/export real](docs/db-export.json): 29 tablas, 22 comerciales y 31 FK.
+[modelo/export real](docs/db-export.json): 22 tablas comerciales y 29 FK.
 Supervisor, comprobantes, auditoria y menu lateral estan en main. Este cierre
 agrega evidencia, escape de HTML y control de moderacion externa; requiere PR.
 
 HTTPS, cabeceras, token, privacidad y rechazo sin sesion comprobados el 04/12.
-Faltan publicar las correcciones, completar los cinco recorridos HTTPS autenticados
-y comparar el formato JSON exacto del modulo 3 antes de ejecutar Publicar semana-8.
+PR #34 publicado y CI/Vercel aprobados. El nuevo [selector de rutas para admin](docs/metricas-administrador.md)
+y la correccion del formato estan preparados en feat/metricas-admin-y-export.
+Falta publicar backend primero, fijar su SHA y completar los cinco recorridos HTTPS autenticados
+antes de ejecutar Publicar semana-8.
 No se ha creado el release ni se certifica una comprobacion pendiente.
 
 Los apartados antiguos conservan su estado historico; el estado vigente esta en

@@ -159,3 +159,52 @@ hasta publicar la nueva correccion de moderacion y copiar su SHA.
 Ramas: backend semana-8/control-ia y frontend semana-8/cierre-entrega. Faltan
 PR/Live, SHA backend, PR/CI/Ready frontend, pruebas publicas finales y formato JSON.
 Pasos en [entrega-semana-8.md](../entrega-semana-8.md).
+
+## Comprobacion publica y formato exacto del modulo 3
+
+El autor publico backend PR #8 (main 16c0b97) y frontend PR #34 (main 3dce95a).
+Se comprobo CI main aprobada y estado Vercel success para ese commit. HTTP publico
+repetido: login 200 en 380 ms, health 200 en 247 ms, tres cabeceras y respuestas
+401 de usuarios/auditoria/historial sin sesion.
+
+En Brave se observo auditoria de ventas #620/#621 y comprobante #620 de S01.
+Administrador abierto sin ruta: metricas rechaza correctamente el acceso. No se
+asigno una ruta ni se cambiaron permisos para forzar la prueba; vendedor/supervisor
+siguen pendientes de sesion disponible.
+
+Se encontro el ejemplo exacto en la pestaña del curso. El JSON anterior no tenia
+los campos en español ni los conteos de filas/indices exigidos. Se corrigio el
+generador, sin escribir datos en SQL: docs/db-export.json ahora tiene 22 tablas
+del negocio, 29 relaciones y 19 tablas con datos. Todas tienen PK e indices reales.
+El inventario tecnico de 29 tablas/31 FK se conserva en docs/db-inventory.json.
+No se cuenta autenticacion ni infraestructura para los minimos de negocio.
+
+Se incluye copia verificable del control de rutas del backend; CI comprueba
+igualdad con el backend fijado por SHA. Tres tests de integridad/formato/release
+y la comprobacion de igualdad aprobaron. Rama fix/formato-export-semana-8 preparada,
+sin commit ni publicacion automatica. El reto individual no se inicio.
+
+## Metricas de todas las rutas para administrador
+
+El autor pidio ampliar los reportes del administrador despues de comprobar que
+su cuenta no tenia ruta. Se preparo el alcance de lectura de todas las rutas o
+una seleccionada, sin ampliar altas de clientes/ventas ni acceso a comprobantes.
+Vendedor y supervisor conservan su asignacion. PDF revalida permisos y exporta
+el filtro del resultado visible, incluso si el selector fue editado sin consultar.
+
+Backend feat/metricas-administrador: 305 pruebas Jest, build y cuatro integraciones
+HTTP/JWT/SQL aprobadas. Se comprobo administrador sin ruta, totales globales/per-ruta
+y 403 de vendedor/supervisor al pedir ALL. Frontend feat/metricas-admin-y-export:
+53 unitarias, 55 Chromium y build cloud aprobados. Playwright completo: nueve casos
+aprobados en 39,1 segundos. Se corrigio el fixture del caso nuevo para crear su
+venta en la fecha fija de CI, sin depender de semillas posteriores al 27/11.
+
+Capturas de escritorio/movil y PDF de ambos reportes inspeccionados, con logo,
+identidad del administrador y alcance Todas las rutas. Gitleaks sobre archivos
+actuales: cero hallazgos en 227 frontend y 213 backend al momento del escaneo.
+
+Este nuevo cambio no esta publicado. Falta commit/PR/Live del backend; despues
+actualizar backend-ref y regenerar export desde ese commit confirmado antes del
+commit/PR/Ready del frontend. El release bloquea un control de servidor sin commit
+o una referencia distinta. No requiere SQL nuevo. Las pruebas publicas pendientes
+siguen pendientes y no se creo el release automaticamente.

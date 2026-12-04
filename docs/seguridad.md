@@ -19,7 +19,7 @@ Se distingue implementacion, prueba local y comprobacion publica. Release pendie
 | Accion | Administrador (1) | Usuario/vendedor (2) | Supervisor (3) |
 |---|---|---|---|
 | Administrar cuentas/rutas | Si | No | No |
-| Reportes/PDF | Su ruta | Su ruta | Su ruta |
+| Reportes/PDF | Todas o ruta seleccionada (cambio preparado) | Su ruta | Su ruta |
 | Crear clientes/ventas | Su ruta | Su ruta | No |
 | Comprobantes | Ventas de su ruta | Sus ventas de su ruta | No |
 | Auditoria comercial | Si | No | No |
@@ -29,6 +29,9 @@ Fuentes: src/auth/jwt.strategy.ts, src/auth/guards/admin.guard.ts,
 src/auth/guards/operational-writer.guard.ts, src/route-access/route-access.service.ts,
 src/sales/sales-receipts.service.ts y src/audit/audit.service.ts del backend.
 El administrador tampoco recibe acceso comercial global sin ruta asignada.
+El cambio nuevo de reportes permite todas las rutas solo en metricas/PDF;
+las escrituras y los comprobantes conservan la ruta y propiedad requeridas.
+Ver [metricas de administracion](metricas-administrador.md). Pendiente publicar.
 Registro publico fija USUARIO. El autor confirmo SQL 021 en Azure con tres roles.
 SQL 022 guarda eventos dentro de la transaccion comercial. No audita login ni
 edicion de cuentas y no ofrece modificar/borrar eventos desde la aplicacion.
@@ -64,7 +67,9 @@ define el alcance, revisa y debe explicar los controles. Ver bitacora de semana 
 [HTTP e historial](evidencias/semana-8/verificacion-publica.json),
 [navegador publico](evidencias/semana-8/navegador-publico.json) y
 [export real](db-export.json): HTTPS/cabeceras, propiedad, privacidad, rutas privadas,
-29 tablas fisicas, 22 comerciales y 31 FK. Export de SQL local CI, no inspeccion Azure.
-Falta comparar el ejemplo JSON exacto del modulo 3 y completar cinco recorridos
-HTTPS autenticados. Captura de venta #620 acredita una venta auditada, no todos
+El inventario tecnico tiene 29 tablas y 31 FK; el export del curso excluye acceso
+e infraestructura y contiene 22 tablas comerciales, 29 FK, indices y conteos de
+filas reales. Formato exacto del modulo 3 consultado y adaptado; correccion pendiente
+de PR. Origen SQL local CI, no inspeccion Azure. Faltan cinco recorridos HTTPS
+autenticados. Auditoria publica mostro ventas #620/#621 y comprobante #620, no todos
 los recorridos. No se creo release automaticamente; consultar guia de entrega.

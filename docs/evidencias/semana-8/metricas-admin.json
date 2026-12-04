@@ -1,0 +1,30 @@
+{
+  "checkedAt": "2026-12-04T22:13:27.6348950Z",
+  "environment": "isolated-local-SQL",
+  "backendBranch": "feat/metricas-administrador",
+  "frontendBranch": "feat/metricas-admin-y-export",
+  "tests": {
+    "backendJest": 305,
+    "backendSqlIntegrations": 4,
+    "frontendUnit": 53,
+    "frontendChromium": 55,
+    "playwright": 9,
+    "playwrightSeconds": 39.1,
+    "securityConfig": 2,
+    "exportIntegrityAndReleaseGuard": 3,
+    "builds": "passed"
+  },
+  "visualReview": [
+    "Desktop and mobile admin metrics",
+    "Admin clients PDF",
+    "Admin products PDF"
+  ],
+  "secretScan": {
+    "frontendFiles": 227,
+    "backendFiles": 213,
+    "findings": 0
+  },
+  "publication": "pending-backend-commit-and-deploy-then-frontend-pin-export-and-deploy",
+  "productionAuthenticatedFinalFlows": "pending",
+  "release": "not-created"
+}
