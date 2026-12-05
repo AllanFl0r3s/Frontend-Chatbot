@@ -244,3 +244,20 @@ Tambien se repitieron los nueve casos Playwright contra otro par de bases nuevas
 nueve aprobados en 42,1 segundos. Esto evita validar solo con datos acumulados
 del entorno local. El runner de GitHub debe confirmar el cambio despues del push;
 no se afirma que ese nuevo run remoto ya haya aprobado.
+
+## Recibo de venta del 05/12/2026
+
+El autor confirmo una venta de Plata reflejada en metricas y que el selector de
+comprobante funcionaba al bajar al final de la pagina. Pidio generar un recibo
+para descargar y adjuntar. Se preparo solo en frontend, rama feat/recibo-venta.
+
+La confirmacion genera PNG con logo y datos confirmados de la venta. No recalcula
+el total ni transmite datos a proveedores externos. Adjuntar comprobante abre
+la venta correspondiente y desplaza/enfoca la carga para evitar que quede oculta
+debajo de la lista. Se mantiene la validacion y autorizacion existentes del servidor.
+
+Build cloud, 53 unitarias, 55 Chromium y nueve Playwright aprobados. El caso de venta
+descarga el recibo, adjunta ese archivo real, recarga y recupera el comprobante de SQL.
+PNG inspeccionado visualmente: 1000 px de ancho, 118300 bytes en el caso de prueba.
+No requiere SQL ni cambios de backend; falta commit/PR/checks/Ready y prueba publica.
+El release sigue pendiente de completar los recorridos publicos restantes.

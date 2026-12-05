@@ -7,6 +7,8 @@ import { finalize } from 'rxjs';
 import { PlatformHeaderComponent } from '../shared/platform-header.component';
 import { routeLabel } from '../core/cortes-routes';
 import { SaleInput, SaleOptions, SalesService, SavedSale } from './sales.service';
+import { saleReceipt } from './sale-receipt';
+import { downloadBlob } from '../shared/download-blob';
 
 @Component({standalone: true, imports: [CommonModule, ReactiveFormsModule, RouterLink, PlatformHeaderComponent],
   templateUrl: './sale-form.component.html', styleUrl: './sale-form.component.scss'})
@@ -19,6 +21,8 @@ export class SaleFormComponent implements OnInit {
   readonly loading = signal(false);
   readonly saving = signal(false);
   readonly error = signal('');
+  readonly generatingReceipt = signal(false);
+  readonly receiptError = signal('');
   readonly routeLabel = routeLabel;
   readonly form = inject(FormBuilder).nonNullable.group({
     clientCode: ['', Validators.required], productCode: ['', Validators.required],
@@ -78,5 +82,14 @@ export class SaleFormComponent implements OnInit {
   }
 
   /** Solo limpia el formulario después de mostrar la confirmación de SQL. */
-  anotherSale() { this.saved.set(null); this.form.reset(); this.loadOptions(); }
+  anotherSale() { if (this.generatingReceipt()) return; this.saved.set(null); this.receiptError.set(''); this.form.reset(); this.loadOptions(); }
+
+  async downloadReceipt() {
+    const sale = this.saved();
+    if (!sale || this.generatingReceipt()) return;
+    this.generatingReceipt.set(true); this.receiptError.set('');
+    try { downloadBlob(await saleReceipt(sale), `recibo-venta-${sale.id}.png`); }
+    catch { this.receiptError.set('La venta está guardada. No se pudo generar el recibo; pulsa Descargar recibo para reintentar.'); }
+    finally { this.generatingReceipt.set(false); }
+  }
 }

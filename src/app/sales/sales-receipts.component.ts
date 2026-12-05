@@ -1,5 +1,5 @@
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { Component, DestroyRef, ElementRef, OnInit, PLATFORM_ID, ViewChild, inject, signal } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, Injector, OnInit, PLATFORM_ID, ViewChild, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -19,6 +19,8 @@ export class SalesReceiptsComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly injector = inject(Injector);
+  private requestedSaleOpened = false;
   @ViewChild('receiptFile') private fileInput?: ElementRef<HTMLInputElement>;
   readonly maxMonth = new Date(Date.now() - 6 * 3600000).toISOString().slice(0, 7);
   month = this.maxMonth;
@@ -46,7 +48,12 @@ export class SalesReceiptsComponent implements OnInit {
     if (this.loading() || this.uploading()) return;
     this.data.set(null); this.selected.set(null); this.file.set(null); this.message.set(''); this.error.set(''); this.loading.set(true);
     this.api.history(this.month).pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.loading.set(false))).subscribe({
-      next: data => this.data.set(data),
+      next: data => {
+        this.data.set(data);
+        const requested = this.route.snapshot.queryParamMap.get('sale');
+        const sale = data.rows.find(row => String(row.id) === requested && !row.receiptId);
+        if (sale && !this.requestedSaleOpened) { this.requestedSaleOpened = true; this.choose(sale); }
+      },
       error: response => this.error.set(response.status === 403 ? 'Tu cuenta no tiene acceso a estas ventas.' : 'No fue posible cargar las ventas. Revisa el mes e intenta nuevamente.'),
     });
   }
@@ -55,6 +62,10 @@ export class SalesReceiptsComponent implements OnInit {
     if (this.uploading()) return;
     this.selected.set(sale); this.file.set(null); this.uploadError.set(''); this.message.set('');
     if (this.fileInput) this.fileInput.nativeElement.value = '';
+    afterNextRender(() => {
+      this.fileInput?.nativeElement.scrollIntoView({ block: 'center', behavior: 'instant' });
+      this.fileInput?.nativeElement.focus({ preventScroll: true });
+    }, { injector: this.injector });
   }
 
   /** Estas comprobaciones ayudan al usuario; el servidor valida tambien los bytes reales. */

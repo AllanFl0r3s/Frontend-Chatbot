@@ -33,6 +33,15 @@ test('vendedor registra venta, cambia el top y descarga el PDF', async ({page,re
     const sale=await saved.json();
     expect(sale.total).toBe('27990.00');expect(sale.route).toBe('S01');
     await expect(page.getByRole('heading',{name:'Venta registrada correctamente'})).toBeVisible();
+    const receiptDownload=page.waitForEvent('download');
+    await page.getByRole('button',{name:'Descargar recibo',exact:true}).click();
+    const receipt=await receiptDownload;
+    expect(receipt.suggestedFilename()).toBe(`recibo-venta-${sale.id}.png`);
+    const receiptPath=path.resolve('test-results/recibo-venta.png'); await receipt.saveAs(receiptPath);
+    const receiptBytes=readFileSync(receiptPath);
+    expect(receiptBytes.subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a');
+    expect(receiptBytes.length).toBeLessThanOrEqual(2097152);
+    const attachmentHref=await page.getByRole('link',{name:'Adjuntar comprobante',exact:true}).getAttribute('href');
     await page.getByRole('link',{name:'Ver productos vendidos',exact:true}).click();
     await expect(page).toHaveURL(new RegExp('month='+sale.date.slice(0,7)));
     await expect(page.locator('.product-leader h2')).toContainText('220 Energy');
@@ -45,6 +54,22 @@ test('vendedor registra venta, cambia el top y descarga el PDF', async ({page,re
     expect(file.suggestedFilename()).toContain(`ventas-S01-${sale.date.slice(0,7)}-productos.pdf`);
     expect(await file.failure()).toBeNull();
     expect(readFileSync((await file.path())!).subarray(0,5).toString()).toBe('%PDF-');
+    // Reabre el enlace que ofrece la confirmacion: debe seleccionar esta venta y mostrar la carga.
+    await page.goto(attachmentHref!);
+    await expect(page.getByRole('heading',{name:`Comprobante de la venta #${sale.id}`,exact:true})).toBeVisible();
+    const imageInput=page.getByLabel('Imagen del comprobante',{exact:true});
+    await expect(imageInput).toBeInViewport();
+    await imageInput.setInputFiles(receiptPath);
+    await page.getByRole('button',{name:'Guardar comprobante',exact:true}).click();
+    await expect(page.getByRole('status')).toContainText('Comprobante guardado correctamente');
+    await page.reload();
+    await page.getByLabel('Mes de venta',{exact:true}).fill(sale.date.slice(0,7));
+    await page.getByRole('button',{name:'Consultar',exact:true}).click();
+    const restoredDownload=page.waitForEvent('download');
+    await page.getByRole('button',{name:`Descargar comprobante de venta ${sale.id}`,exact:true}).click();
+    const restored=await restoredDownload;
+    const sharp=createRequire(path.join(require('../../scripts/ci/environment.cjs').backend,'package.json'))('sharp');
+    expect((await sharp(readFileSync((await restored.path())!)).metadata()).width).toBe(1000);
   }finally{
     await request.patch(api+'/users/'+id,{headers,data:{rutaCodigo:'S01'}});
     await request.post(api+'/auth/logout',{headers});
@@ -57,6 +82,8 @@ test('vendedor registra venta, cambia el top y descarga el PDF', async ({page,re
         expect(marker.recordset[0]?.Owner).toBe('Frontend-Chatbot semana-7');
         await db.request().input('request',sql.UniqueIdentifier,requestId).query(`SET XACT_ABORT ON; BEGIN TRANSACTION;
           DECLARE @id int=(SELECT VentaId FROM academico.VentaRegistro WHERE Solicitud=@request);
+          DELETE academico.ComprobantesVenta WHERE VentaId=@id;
+          DELETE academico.AuditoriaComercial WHERE Registro=CONVERT(nvarchar(64),@id) AND Accion IN(N'VENTA_REGISTRADA',N'COMPROBANTE_ADJUNTADO');
           DELETE FROM academico.VentaRegistro WHERE VentaId=@id; DELETE FROM academico.Ventas WHERE Id=@id; COMMIT;`);
       }finally{await db.close();}
     }
