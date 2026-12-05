@@ -13,7 +13,9 @@
       <dt>Precio unitario</dt><dd>{{ +sale.unitPrice | currency:'HNL':'L ':'1.2-2' }}</dd>
       <dt>Ruta</dt><dd>{{ routeLabel(sale.route) }}</dd><dt>Fecha</dt><dd>{{ sale.date | date:'dd/MM/yyyy' }}</dd></dl>
     <p>La venta ya cuenta en el historial, las métricas y los PDF. Consulta el mes de {{ sale.date | date:'MM/yyyy' }} para verla.</p>
-    <div class="actions"><a routerLink="/sales/receipts" [queryParams]="{month:sale.date.slice(0,7)}">Adjuntar comprobante</a><a routerLink="/metrics" [queryParams]="{view:'products',month:sale.date.slice(0,7)}">Ver productos vendidos</a><button type="button" (click)="anotherSale()">Registrar otra venta</button></div>
+    <p>Descarga el recibo en PNG y adjúntalo como comprobante de esta venta.</p>
+    <p *ngIf="receiptError()" class="error" role="alert">{{ receiptError() }}</p>
+    <div class="actions"><button type="button" (click)="downloadReceipt()" [disabled]="generatingReceipt()">{{ generatingReceipt() ? 'Preparando recibo…' : 'Descargar recibo' }}</button><a routerLink="/sales/receipts" [queryParams]="{month:sale.date.slice(0,7),sale:sale.id}">Adjuntar comprobante</a><a routerLink="/metrics" [queryParams]="{view:'products',month:sale.date.slice(0,7)}">Ver productos vendidos</a><button type="button" (click)="anotherSale()" [disabled]="generatingReceipt()">Registrar otra venta</button></div>
   </section>
   <ng-template #saleForm>
     <form *ngIf="options() as data" [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="saving()">
