@@ -1,7 +1,8 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, inject } from '@angular/core';
+import { afterNextRender, ChangeDetectorRef, Component, inject } from '@angular/core';
 import { ReactiveFormsModule, Validators, FormBuilder } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { privateLoginDestination } from '../core/login-destination';
 import { AuthService } from '../core/auth.service';
 import { environment } from '../../environments/environment';
 
@@ -15,6 +16,7 @@ import { environment } from '../../environments/environment';
 export class LoginComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
   private readonly fb = inject(FormBuilder);
   private readonly cdr = inject(ChangeDetectorRef);
 
@@ -32,6 +34,21 @@ export class LoginComponent {
 
   constructor() {
     if (this.isVisualPreview) this.form.disable();
+    // Vercel entrega primero el login a todo enlace privado. El JWT sigue
+    // viajando solo a la API; nunca se copia a cookies ni a la URL.
+    afterNextRender(() => {
+      if (!this.isVisualPreview && this.authService.token && this.requestedDestination()) {
+        void this.router.navigateByUrl(this.requestedDestination()!, { replaceUrl: true });
+      }
+    });
+  }
+
+  private requestedDestination() {
+    const params = this.route.snapshot.queryParams;
+    const path = privateLoginDestination(params['returnTo'] ?? null);
+    if (!path) return null;
+    const { returnTo, ...queryParams } = params;
+    return this.router.createUrlTree([path], { queryParams });
   }
 
   submit() {
@@ -66,7 +83,7 @@ export class LoginComponent {
 
         this.cdr.detectChanges();
 
-        void this.router.navigateByUrl(isAdmin ? '/users' : '/chat');
+        void this.router.navigateByUrl(this.requestedDestination() ?? (isAdmin ? '/users' : '/chat'), { replaceUrl: true });
       },
 
       error: (error) => {
