@@ -8,17 +8,89 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Strict-Transport-Security", "value": "max-age=31536000" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000"
+        }
       ]
     }
   ],
   "rewrites": [
     {
+      "source": "/",
+      "destination": "/login/index.html"
+    },
+    {
+      "source": "/login",
+      "destination": "/login/index.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/chat",
+      "destination": "/login?returnTo=/chat",
+      "permanent": false
+    },
+    {
+      "source": "/metrics",
+      "destination": "/login?returnTo=/metrics",
+      "permanent": false
+    },
+    {
+      "source": "/visits",
+      "destination": "/login?returnTo=/visits",
+      "permanent": false
+    },
+    {
+      "source": "/audit",
+      "destination": "/login?returnTo=/audit",
+      "permanent": false
+    },
+    {
+      "source": "/clients/new",
+      "destination": "/login?returnTo=/clients/new",
+      "permanent": false
+    },
+    {
+      "source": "/sales/new",
+      "destination": "/login?returnTo=/sales/new",
+      "permanent": false
+    },
+    {
+      "source": "/sales/receipts",
+      "destination": "/login?returnTo=/sales/receipts",
+      "permanent": false
+    },
+    {
+      "source": "/users",
+      "destination": "/login?returnTo=/users",
+      "permanent": false
+    },
+    {
+      "source": "/users/new",
+      "destination": "/login?returnTo=/users/new",
+      "permanent": false
+    },
+    {
+      "source": "/users/:id/edit",
+      "destination": "/login?returnTo=/users/:id/edit",
+      "permanent": false
     }
   ]
 }

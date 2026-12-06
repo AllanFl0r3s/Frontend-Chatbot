@@ -11,7 +11,13 @@ test('Vercel protege todas las rutas y conserva la navegacion Angular', () => {
   assert.equal(headers['X-Content-Type-Options'], 'nosniff');
   assert.equal(headers['X-Frame-Options'], 'DENY');
   assert.match(headers['Strict-Transport-Security'], /^max-age=\d+$/);
-  assert.equal(config.rewrites[0].destination, '/index.html');
+  assert.equal(config.rewrites.find(row => row.source === '/login').destination, '/login/index.html');
+  assert.equal(config.rewrites.at(-1).destination, '/index.html');
+  for (const source of ['/chat', '/users', '/users/:id/edit', '/metrics', '/sales/new', '/sales/receipts', '/clients/new', '/audit', '/visits']) {
+    const redirect = config.redirects.find(row => row.source === source);
+    assert.equal(redirect?.destination, `/login?returnTo=${source}`);
+    assert.equal(redirect?.permanent, false);
+  }
 });
 test('el identificador publico coincide con README, meta y archivo estatico', () => {
   const token = read('README.md').trimStart().match(/^LEARN-CAP-[A-Z0-9]+/)[0];
