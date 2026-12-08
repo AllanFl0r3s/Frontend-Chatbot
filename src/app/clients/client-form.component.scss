@@ -16,6 +16,14 @@ label { display: block; font-weight: 600; margin: 1rem 0 .5rem; }
 input { width: 100%; min-height: 48px; border: 1px solid #bfceda; border-radius: 8px; padding: .75rem; font: inherit; color: inherit; box-sizing: border-box; }
 small { display: block; font-size: .8rem; margin-top: .4rem; }
 .invalid, .error { color: #a32f24; } .error { padding: 1rem; border-radius: 8px; background: #fff0ef; }
+.location-panel { margin-top: 1.5rem; padding: 1.25rem; background: #f0f6fa; border: 1px solid #d6e2eb; border-radius: 12px; }
+.location-panel h2 { margin: 0; } .location-panel h2 small { display: inline; font-weight: 400; }
+.location-panel p { font-size: .9rem; } .location-panel a { display: inline-block; }
+.location-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.secondary { background: white; color: #08496c; }
+.coordinates { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 1rem; margin: 1.2rem 0; }
+.coordinates legend { margin-bottom: 0; font-size: .9rem; } .coordinates label { font-size: .9rem; }
+.location-error { color: #a32f24; } .location-detail span { display: block; color: #805a12; }
 .code-help { font-size: .85rem; margin: 1.5rem 0; }
 .actions { justify-content: flex-end; border-top: 1px solid #d6e2eb; padding-top: 1.2rem; }
 .client-code { display: inline-block; color: #08496c; background: #e8f2f8; font-size: 1.7rem; padding: .7rem 1rem; border-radius: 8px; }

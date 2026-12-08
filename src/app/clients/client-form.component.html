@@ -14,6 +14,8 @@
     <strong class="client-code">{{ client.code }}</strong>
     <dl><dt>Nombre</dt><dd>{{ client.name }}</dd><dt>Zona o colonia</dt><dd>{{ client.zone }}</dd>
       <dt>Ruta</dt><dd>{{ client.route }} · {{ client.municipality }}, {{ client.department }}</dd></dl>
+    <p *ngIf="mapUrl(client.location) as url; else noSavedLocation"><a [href]="url" target="_blank" rel="noopener noreferrer">Ver ubicación del cliente ↗</a></p>
+    <ng-template #noSavedLocation><p>Cliente guardado sin ubicación.</p></ng-template>
     <p>Conserva el código para consultar este cliente. Las compras y los saldos se registran por separado.</p>
     <div class="actions"><a routerLink="/chat">Volver al chat</a><button type="button" (click)="createAnother()">Crear otro cliente</button></div>
   </section>
@@ -33,8 +35,24 @@
           [attr.aria-invalid]="form.controls.zona.touched && form.controls.zona.invalid" aria-describedby="zone-help">
         <small id="zone-help" [class.invalid]="form.controls.zona.touched && form.controls.zona.invalid">Zona o colonia dentro del municipio de tu ruta. Entre 3 y 80 caracteres.</small>
       </fieldset>
+      <section class="location-panel" aria-labelledby="location-title">
+        <h2 id="location-title">Ubicación de la pulpería <small>Opcional</small></h2>
+        <p>Pulsa el botón cuando estés en la pulpería. Revisa el punto antes de guardar; solo se toma la ubicación en este momento.</p>
+        <div class="location-actions"><button type="button" (click)="captureLocation()" [disabled]="submitting() || locating()">{{ locating() ? 'Buscando ubicación…' : 'Tomar ubicación actual' }}</button>
+          <button type="button" class="secondary" (click)="clearLocation()" [disabled]="submitting()">Quitar ubicación</button></div>
+        <p *ngIf="locationError()" class="location-error" role="alert">{{ locationError() }}</p>
+        <fieldset [formGroup]="locationForm" [disabled]="submitting() || locating()" class="coordinates">
+          <legend>Revisar o ajustar coordenadas</legend>
+          <div><label for="client-latitude">Latitud</label><input id="client-latitude" formControlName="latitude" type="text" inputmode="decimal" placeholder="Ej.: 15.500000" (input)="adjustLocation()" /></div>
+          <div><label for="client-longitude">Longitud</label><input id="client-longitude" formControlName="longitude" type="text" inputmode="decimal" placeholder="Ej.: -88.030000" (input)="adjustLocation()" /></div>
+        </fieldset>
+        <p *ngIf="accuracy() !== undefined" class="location-detail">Precisión aproximada: {{ accuracy() | number:'1.0-0' }} m.
+          <span *ngIf="accuracy()! > 100">La precisión es baja; revisa el punto o vuelve a tomar la ubicación.</span></p>
+        <a *ngIf="mapUrl(location()) as url" [href]="url" target="_blank" rel="noopener noreferrer">Revisar punto en OpenStreetMap ↗</a>
+        <small>El mapa se abre en otro sitio al pulsar el enlace. También puedes guardar sin ubicación.</small>
+      </section>
       <p class="code-help">El código del cliente se generará automáticamente al guardar.</p>
-      <div class="actions"><a routerLink="/chat">Cancelar</a><button type="submit" [disabled]="submitting()">{{ submitting() ? 'Guardando…' : 'Guardar cliente' }}</button></div>
+      <div class="actions"><a routerLink="/chat">Cancelar</a><button type="submit" [disabled]="submitting() || locating()">{{ submitting() ? 'Guardando…' : 'Guardar cliente' }}</button></div>
     </form>
   </ng-template>
 </main>

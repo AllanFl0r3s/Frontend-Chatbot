@@ -1,5 +1,5 @@
 {
-  "generado_at": "2026-12-04T22:18:03.8010878Z",
+  "generado_at": "2026-12-08T21:09:28.3447306Z",
   "motor": "sqlserver",
   "tablas": [
     {
@@ -223,6 +223,30 @@
           "tipo": "datetime2",
           "pk": false,
           "nulo": false
+        },
+        {
+          "nombre": "Latitud",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Longitud",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "PrecisionMetros",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "UbicacionGuardadaEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
         }
       ],
       "indices": [
@@ -998,7 +1022,7 @@
     {
       "nombre": "Ventas",
       "esquema": "academico",
-      "filas": 18,
+      "filas": 19,
       "columnas": [
         {
           "nombre": "Id",
@@ -1150,12 +1174,12 @@
   "verificacion_repositorio": "https://github.com/AllanFl0r3s/ChatbotBackendLocal",
   "verificacion_origen": "src/route-access/route-access.service.ts",
   "formatVersion": 1,
-  "generatedAt": "2026-12-04T22:18:03.8032144Z",
+  "generatedAt": "2026-12-08T21:09:28.3470955Z",
   "engine": "SQL Server",
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "a4f0b5713ccdd487142fd52ed37bc673e31ebccd",
+    "backendCommit": "46539b83417ba837f6df8fb62a6751d39945bb4c",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
@@ -1291,7 +1315,7 @@
         "IX_MENSAJES_Sesion",
         "PK__TBL_MENS__0071968E2F6601FE"
       ],
-      "approximateRowCount": 1156
+      "approximateRowCount": 1450
     },
     {
       "database": "CHATBOT",
@@ -1610,7 +1634,7 @@
         "IX_SESIONES_UsuarioCanal",
         "PK__TBL_SESI__4D1F3E2A3DD60006"
       ],
-      "approximateRowCount": 266
+      "approximateRowCount": 363
     },
     {
       "database": "CHATBOT",
@@ -2265,6 +2289,54 @@
           "identityColumn": false,
           "computed": false,
           "defaultExpression": "(sysutcdatetime())"
+        },
+        {
+          "ordinal": 7,
+          "name": "Latitud",
+          "type": "decimal",
+          "maxLengthBytes": 5,
+          "precision": 9,
+          "scale": 6,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 8,
+          "name": "Longitud",
+          "type": "decimal",
+          "maxLengthBytes": 5,
+          "precision": 9,
+          "scale": 6,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 9,
+          "name": "PrecisionMetros",
+          "type": "decimal",
+          "maxLengthBytes": 9,
+          "precision": 12,
+          "scale": 2,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 10,
+          "name": "UbicacionGuardadaEn",
+          "type": "datetime2",
+          "maxLengthBytes": 8,
+          "precision": 27,
+          "scale": 7,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
         }
       ],
       "primaryKey": [
@@ -2308,6 +2380,10 @@
         {
           "name": "CK__ClienteAlt__Zona__3F115E1A",
           "definition": "(len(ltrim(rtrim([Zona])))>=(3) AND len(ltrim(rtrim([Zona])))<=(80))"
+        },
+        {
+          "name": "CK_ClienteAlta_Ubicacion",
+          "definition": "([Latitud] IS NULL AND [Longitud] IS NULL AND [PrecisionMetros] IS NULL AND [UbicacionGuardadaEn] IS NULL OR [Latitud] IS NOT NULL AND [Longitud] IS NOT NULL AND [UbicacionGuardadaEn] IS NOT NULL AND ([Latitud]>=(-90) AND [Latitud]<=(90)) AND ([Longitud]>=(-180) AND [Longitud]<=(180)) AND ([PrecisionMetros] IS NULL OR [PrecisionMetros]>=(0) AND [PrecisionMetros]<=(10000000)))"
         }
       ],
       "indexes": [
@@ -4129,7 +4205,7 @@
       "indexes": [
         "PK__Ventas__3214EC077E12B483"
       ],
-      "approximateRowCount": 18
+      "approximateRowCount": 19
     },
     {
       "database": "DW_ISTMA",
@@ -4307,7 +4383,7 @@
       "indexes": [
         "PK_AcademicMigrations"
       ],
-      "approximateRowCount": 15
+      "approximateRowCount": 16
     },
     {
       "database": "DW_ISTMA",

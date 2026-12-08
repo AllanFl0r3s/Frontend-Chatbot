@@ -29,9 +29,10 @@
     <section class="ranking">
       <div class="table-heading"><h2>Pulperías que más compran</h2><span>Orden: {{ result.sort === 'amount' ? 'monto' : 'cantidad' }}</span></div>
       <div class="table-scroll" tabindex="0" role="region" aria-label="Ranking de compras; desplaza para ver todas las columnas">
-        <table><thead><tr><th scope="col">#</th><th scope="col">Código</th><th scope="col">Pulpería</th><th scope="col">Monto vendido</th><th scope="col">Cantidad registrada</th><th scope="col">Registros de venta</th><th scope="col">Última compra</th></tr></thead>
-          <tbody><tr *ngFor="let client of result.rows; let i=index"><td>{{ i+1 }}</td><td>{{ client.code }}</td><td>{{ client.name }}</td><td class="numeric">{{ client.amount | currency:'HNL':'L ':'1.2-2' }}</td><td class="numeric">{{ client.quantity | number:'1.0-3' }}</td><td class="numeric">{{ client.records }}</td><td class="purchase-date">{{ client.lastPurchase ? (client.lastPurchase | date:'dd/MM/yyyy') : '—' }}</td></tr>
-          <tr *ngIf="!result.rows.length"><td colspan="7" class="empty">No hay compras registradas para tu ruta en este período.</td></tr></tbody>
+        <table><thead><tr><th scope="col">#</th><th scope="col">Código</th><th scope="col">Pulpería</th><th scope="col">Monto vendido</th><th scope="col">Cantidad registrada</th><th scope="col">Registros de venta</th><th scope="col">Última compra</th><th scope="col">Ubicación</th></tr></thead>
+          <tbody><tr *ngFor="let client of result.rows; let i=index"><td>{{ i+1 }}</td><td>{{ client.code }}</td><td>{{ client.name }}<small *ngIf="client.zone" class="client-zone">{{ client.zone }}</small></td><td class="numeric">{{ client.amount | currency:'HNL':'L ':'1.2-2' }}</td><td class="numeric">{{ client.quantity | number:'1.0-3' }}</td><td class="numeric">{{ client.records }}</td><td class="purchase-date">{{ client.lastPurchase ? (client.lastPurchase | date:'dd/MM/yyyy') : '—' }}</td>
+            <td><a *ngIf="mapUrl(client.location) as url; else noLocation" [href]="url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Ver ubicación de ' + client.name">Ver ubicación ↗</a><ng-template #noLocation><span>Sin ubicación</span></ng-template></td></tr>
+          <tr *ngIf="!result.rows.length"><td colspan="8" class="empty">No hay compras registradas para tu ruta en este período.</td></tr></tbody>
         </table>
       </div>
     </section>
