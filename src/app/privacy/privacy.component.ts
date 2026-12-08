@@ -30,7 +30,7 @@ import { RouterLink } from '@angular/router';
          coordenadas y, cuando está disponible, su precisión. Puedes ajustarlas o quitarlas
          antes de guardar. No hay seguimiento continuo. Los usuarios autorizados de la ruta
          y el administrador pueden verla desde las métricas. Al abrir Ver ubicación,
-         compartes ese punto con OpenStreetMap. Para esta demostración utiliza ubicaciones
+         compartes ese punto con Google Maps. Para esta demostración utiliza ubicaciones
          de ejemplo; puedes registrar el cliente sin proporcionar ubicación.</p>
       <p>El navegador conserva el token de acceso y los datos básicos de la sesión en su
          almacenamiento local. Usa Salir al terminar, especialmente en equipos compartidos.

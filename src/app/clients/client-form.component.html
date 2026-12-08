@@ -48,7 +48,7 @@
         </fieldset>
         <p *ngIf="accuracy() !== undefined" class="location-detail">Precisión aproximada: {{ accuracy() | number:'1.0-0' }} m.
           <span *ngIf="accuracy()! > 100">La precisión es baja; revisa el punto o vuelve a tomar la ubicación.</span></p>
-        <a *ngIf="mapUrl(location()) as url" [href]="url" target="_blank" rel="noopener noreferrer">Revisar punto en OpenStreetMap ↗</a>
+        <a *ngIf="mapUrl(location()) as url" [href]="url" target="_blank" rel="noopener noreferrer">Revisar punto en Google Maps ↗</a>
         <small>El mapa se abre en otro sitio al pulsar el enlace. También puedes guardar sin ubicación.</small>
       </section>
       <p class="code-help">El código del cliente se generará automáticamente al guardar.</p>
