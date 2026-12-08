@@ -12,7 +12,7 @@ Se conserva el identificador de solicitud al reintentar los mismos datos;
 cambiar coordenadas genera una solicitud distinta.
 
 En el ranking de pulperías aparece la colonia y Ver ubicación; sin coordenadas
-se muestra Sin ubicación. El enlace abre OpenStreetMap en una pestaña nueva,
+se muestra Sin ubicación. El enlace abre Google Maps en una pestaña nueva,
 sin cargar mapas ni enviar el punto a ese proveedor antes del clic. El top de
 productos y los PDF conservan sus datos comerciales actuales.
 

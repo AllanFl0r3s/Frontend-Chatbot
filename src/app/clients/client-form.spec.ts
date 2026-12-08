@@ -50,7 +50,7 @@ describe('Crear cliente desde el formulario', () => {
     form.locationForm.controls.latitude.setValue('15.510000'); form.submit();
     const changed = pending(); expect(changed.request.body.requestId).not.toBe(input.requestId);
     changed.flush({...territory, code: 'CLI-051', name: input.nombre, zone: input.zona, location: changed.request.body.location});
-    expect(form.mapUrl(form.saved()?.location)).toContain('mlat=15.510000');
+    expect(form.mapUrl(form.saved()?.location)).toBe('https://www.google.com/maps/search/?api=1&query=15.510000%2C-88.030000');
   });
   it('impide guardar un punto incompleto o fuera de rango y permite quitarlo', () => {
     form.route.set(territory); form.form.setValue({nombre: 'Pulpería Prueba', zona: 'Colonia Prueba'});

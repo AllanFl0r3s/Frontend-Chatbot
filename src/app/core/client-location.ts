@@ -8,5 +8,5 @@ export function validClientPoint(latitude: number, longitude: number): boolean {
 export function clientMapUrl(point: ClientLocation | null | undefined): string | null {
   if (!point || !validClientPoint(point.latitude, point.longitude)) return null;
   const lat = point.latitude.toFixed(6), lon = point.longitude.toFixed(6);
-  return `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=18/${lat}/${lon}`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${lat},${lon}`)}`;
 }

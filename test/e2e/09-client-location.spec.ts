@@ -38,7 +38,7 @@ test('ubicación opcional del cliente: permiso, SQL, venta y mapa privado en mé
     await page.getByRole('button', { name: 'Tomar ubicación actual' }).click();
     await expect(page.getByLabel('Latitud', { exact: true })).toHaveValue('15.500123');
     await expect(page.getByLabel('Longitud', { exact: true })).toHaveValue('-88.030123');
-    await expect(page.getByRole('link', { name: 'Revisar punto en OpenStreetMap' })).toHaveAttribute('href', /mlat=15\.500123/);
+    await expect(page.getByRole('link', { name: 'Revisar punto en Google Maps' })).toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=15.500123%2C-88.030123');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBeTruthy();
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.screenshot({path: 'test-results/cliente-ubicacion-mobile.png', fullPage: true});
@@ -69,7 +69,7 @@ test('ubicación opcional del cliente: permiso, SQL, venta y mapa privado en mé
     await page.getByRole('button', {name: 'Consultar', exact: true}).click();
     const row = page.getByRole('row').filter({has: page.getByRole('cell', {name: saved.code, exact: true})});
     await expect(row).toContainText('Colonia de prueba GPS');
-    await expect(row.getByRole('link')).toHaveAttribute('href', /mlat=15\.500123&mlon=-88\.030123/);
+    await expect(row.getByRole('link')).toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=15.500123%2C-88.030123');
     expect((await request.get(api + '/metrics/purchases?route=S02', {headers})).status()).toBe(403);
     const other = await login('ci.otro');
     const accounts = await (await request.get(api + '/users', {headers: adminHeaders})).json();
