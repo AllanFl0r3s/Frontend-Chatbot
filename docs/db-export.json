@@ -1,5 +1,5 @@
 {
-  "generado_at": "2026-12-04T22:18:03.8010878Z",
+  "generado_at": "2026-12-08T21:09:28.3447306Z",
   "motor": "sqlserver",
   "tablas": [
     {
@@ -223,6 +223,30 @@
           "tipo": "datetime2",
           "pk": false,
           "nulo": false
+        },
+        {
+          "nombre": "Latitud",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Longitud",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "PrecisionMetros",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "UbicacionGuardadaEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
         }
       ],
       "indices": [
@@ -998,7 +1022,7 @@
     {
       "nombre": "Ventas",
       "esquema": "academico",
-      "filas": 18,
+      "filas": 19,
       "columnas": [
         {
           "nombre": "Id",
@@ -1152,7 +1176,7 @@
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "a4f0b5713ccdd487142fd52ed37bc673e31ebccd",
+    "backendCommit": "46539b83417ba837f6df8fb62a6751d39945bb4c",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
