@@ -45,3 +45,6 @@ td:nth-child(3) { min-width: 200px; max-width: 360px; overflow-wrap: anywhere; }
 .product-leader p { margin: 0; color: #526a7b; font-size: .9rem; }
 .product-leader > strong { margin-left: auto; color: #08496c; font-size: 1.5rem; }
 @media(max-width:700px) { .metrics { padding: 1.25rem; } .summary { grid-template-columns: 1fr; } .filters, label, input, select { width: 100%; min-width: 0; } h1 { font-size: 1.6rem; } }
+
+.client-zone { display: block; color: #526a7b; margin-top: .35rem; font-size: .8rem; }
+td a { color: #08496c; text-underline-offset: 3px; white-space: nowrap; }

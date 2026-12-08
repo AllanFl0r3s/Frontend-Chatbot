@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
       <a routerLink="/login">← Volver al inicio de sesión</a>
       <p class="eyebrow">ISTMANIA · DEMOSTRACIÓN ACADÉMICA</p>
       <h1>Política de privacidad</h1>
-      <p>Actualizada el 3 de diciembre de 2026.</p>
+      <p>Actualizada el 8 de diciembre de 2026.</p>
       <h2>Finalidad y datos que se guardan</h2>
       <p>Esta réplica se utiliza para una demostración académica. Las pulperías, ventas,
          pedidos y saldos son ficticios y no tienen validez comercial. Registramos los datos
@@ -25,6 +25,13 @@ import { RouterLink } from '@angular/router';
          esa consulta pueden enviarse al proveedor. Los comprobantes se guardan en la réplica
          y no se envían a OpenAI. La auditoría comercial la consulta el administrador.</p>
       <h2>Sesión y reportes</h2>
+      <p>Al crear un cliente puedes guardar su ubicación de forma opcional. El navegador
+         solicita permiso únicamente al pulsar Tomar ubicación actual; se guardan las
+         coordenadas y, cuando está disponible, su precisión. Puedes ajustarlas o quitarlas
+         antes de guardar. No hay seguimiento continuo. Los usuarios autorizados de la ruta
+         y el administrador pueden verla desde las métricas. Al abrir Ver ubicación,
+         compartes ese punto con OpenStreetMap. Para esta demostración utiliza ubicaciones
+         de ejemplo; puedes registrar el cliente sin proporcionar ubicación.</p>
       <p>El navegador conserva el token de acceso y los datos básicos de la sesión en su
          almacenamiento local. Usa Salir al terminar, especialmente en equipos compartidos.
          Los PDF descargados quedan bajo el control de quien los descarga.</p>

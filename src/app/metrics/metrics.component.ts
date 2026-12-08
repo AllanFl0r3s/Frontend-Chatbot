@@ -7,6 +7,7 @@ import { finalize, Observable, Subscription, tap } from 'rxjs';
 import { MetricsService, ProductMetrics, PurchaseMetrics } from './metrics.service';
 import { CORTES_ROUTES, routeLabel } from '../core/cortes-routes';
 import { AuthService } from '../core/auth.service';
+import { clientMapUrl } from '../core/client-location';
 
 @Component({standalone:true,imports:[CommonModule,FormsModule,PlatformHeaderComponent],
   templateUrl:'./metrics.component.html',styleUrl:'./metrics.component.scss'})
@@ -30,6 +31,7 @@ export class MetricsComponent implements OnInit, OnDestroy {
   readonly downloading = signal(false);
   readonly downloadError = signal('');
   readonly routeLabel = routeLabel;
+  readonly mapUrl = clientMapUrl;
 
   /** Al volver de una venta abre sus productos y el mes en que se guardó. */
   ngOnInit() {

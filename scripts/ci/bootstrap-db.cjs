@@ -88,7 +88,7 @@ async function ownedDatabase(name) {
       await business.request().batch(migration(file));
     // La 015 admite expresamente este fixture con su marca de propiedad.
     await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic/015_metricas_compras.sql'),'utf8'));
-    for (const file of ['017_crear_clientes.sql','018_metricas_productos.sql','019_registrar_ventas.sql','022_comprobantes_auditoria.sql'])
+    for (const file of ['017_crear_clientes.sql','018_metricas_productos.sql','019_registrar_ventas.sql','022_comprobantes_auditoria.sql','023_ubicacion_clientes.sql'])
       await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic',file),'utf8'));
     // Una base CI nueva solo trae ventas de S08. El reporte global necesita otra ruta.
     await business.request().batch(`

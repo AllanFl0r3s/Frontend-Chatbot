@@ -1,12 +1,13 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { ClientLocation } from '../core/client-location';
 
 export interface PurchaseMetrics {
   sort: 'amount'|'quantity';
   route: string; month: string; from: string; to: string; updatedAt: string; source: string; limit: number;
   totals: { amount: number; quantity: number; clients: number; records: number };
-  rows: { code: string; name: string; amount: number; quantity: number; records: number; lastPurchase?: string | null }[];
+  rows: { code: string; name: string; amount: number; quantity: number; records: number; lastPurchase?: string | null; zone?: string | null; location?: ClientLocation | null }[];
 }
 
 export interface ProductMetrics extends Omit<PurchaseMetrics, 'totals' | 'rows'> {

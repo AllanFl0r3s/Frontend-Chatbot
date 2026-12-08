@@ -39,4 +39,26 @@ describe('Crear cliente desde el formulario', () => {
     expect(form.saved()?.code).toBe('CLI-051'); expect(form.submitting()).toBeFalse();
     form.submit(); http.expectNone(req => req.method === 'POST');
   });
+  it('guarda el punto revisado, reintenta sin duplicar y cambia la solicitud al corregirlo', () => {
+    form.route.set(territory); form.form.setValue({nombre: 'Pulpería Prueba', zona: 'Colonia Prueba'});
+    form.locationForm.setValue({latitude: '15.500000', longitude: '-88.030000'});
+    form.submit(); const first = pending(), input = first.request.body;
+    expect(input.location).toEqual({latitude: 15.5, longitude: -88.03});
+    first.flush({}, {status: 503, statusText: 'Unavailable'});
+    form.submit(); const retry = pending(); expect(retry.request.body.requestId).toBe(input.requestId);
+    retry.flush({}, {status: 503, statusText: 'Unavailable'});
+    form.locationForm.controls.latitude.setValue('15.510000'); form.submit();
+    const changed = pending(); expect(changed.request.body.requestId).not.toBe(input.requestId);
+    changed.flush({...territory, code: 'CLI-051', name: input.nombre, zone: input.zona, location: changed.request.body.location});
+    expect(form.mapUrl(form.saved()?.location)).toContain('mlat=15.510000');
+  });
+  it('impide guardar un punto incompleto o fuera de rango y permite quitarlo', () => {
+    form.route.set(territory); form.form.setValue({nombre: 'Pulpería Prueba', zona: 'Colonia Prueba'});
+    for (const point of [{latitude: '15', longitude: ''}, {latitude: '91', longitude: '-88'}, {latitude: 'texto', longitude: '-88'}]) {
+      form.locationForm.setValue(point); form.submit(); http.expectNone(req => req.method === 'POST');
+      expect(form.locationError()).toContain('latitud');
+    }
+    form.clearLocation(); form.submit(); const saved = pending(); expect(saved.request.body.location).toBeUndefined();
+    saved.flush({...territory, code: 'CLI-051', name: 'Prueba', zone: 'Prueba'});
+  });
 });
