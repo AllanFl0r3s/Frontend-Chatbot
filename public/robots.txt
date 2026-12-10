@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /login
+Allow: /privacidad
+Disallow: /chat
+Disallow: /users
+Disallow: /sales
+Disallow: /clients
+Disallow: /metrics
+Disallow: /audit
+Disallow: /dashboard
+Disallow: /api

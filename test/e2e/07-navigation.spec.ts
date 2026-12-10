@@ -3,7 +3,7 @@ import { loginScreen } from './support/receipt-fixture';
 import { logoutMenu, navigateMenu, openMenu } from './support/navigation';
 
 test('menu lateral accesible, adaptable y con opciones por rol', async ({ page }) => {
-  for (const [user, role, count] of [['ci.admin', 'Administrador', 7], ['ci.vendedor', 'Vendedor', 5], ['ci.supervisor', 'Supervisor', 2]] as const) {
+  for (const [user, role, count] of [['ci.admin', 'Administrador', 8], ['ci.vendedor', 'Vendedor', 5], ['ci.supervisor', 'Supervisor', 2]] as const) {
     await page.setViewportSize({ width: user === 'ci.supervisor' ? 390 : 1440, height: 960 });
     await loginScreen(page, user);
     const trigger = page.getByRole('button', { name: 'Abrir menú', exact: true });

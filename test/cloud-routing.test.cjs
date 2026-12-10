@@ -30,7 +30,9 @@ test('build público: login visible, enlaces privados y sesión conservada', asy
     const rewrite = config.rewrites.find(row => row.source === url.pathname);
     let name = path.join(root, rewrite?.destination ?? url.pathname);
     if (!name.startsWith(root + path.sep)) { res.writeHead(404); res.end(); return; }
-    if (!fs.existsSync(name) || !fs.statSync(name).isFile()) name = path.join(root, 'index.html');
+    if (!fs.existsSync(name) || !fs.statSync(name).isFile()) {
+      res.writeHead(404, {'Content-Type':'text/html'});res.end(fs.readFileSync(path.join(root,'404.html')));return;
+    }
     const type = { '.js': 'text/javascript', '.css': 'text/css', '.html': 'text/html', '.png': 'image/png', '.webp': 'image/webp' }[path.extname(name)];
     res.writeHead(200, { 'Content-Type': type ?? 'application/octet-stream' });
     res.end(fs.readFileSync(name));
@@ -38,6 +40,7 @@ test('build público: login visible, enlaces privados y sesión conservada', asy
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
   t.after(() => new Promise(resolve => server.close(resolve)));
   const base = `http://127.0.0.1:${server.address().port}`;
+  const missing=await fetch(base+'/esta-pagina-no-existe');assert.equal(missing.status,404);assert.match(await missing.text(),/No encontramos esta página/);
   for (const route of ['/chat', '/metrics', '/sales/receipts', '/users', '/audit']) {
     const response = await fetch(base + route, { redirect: 'manual' });
     assert.equal(response.status, 307);
@@ -45,7 +48,7 @@ test('build público: login visible, enlaces privados y sesión conservada', asy
   }
   const browser = await chromium.launch({ headless: true });
   t.after(() => browser.close());
-  const context = await browser.newContext();
+  const context = await browser.newContext({ serviceWorkers: 'block' });
   // Bloquea toda conexión fuera del servidor local, salvo la API simulada.
   await context.route('**/*', async route => {
     const url = new URL(route.request().url());

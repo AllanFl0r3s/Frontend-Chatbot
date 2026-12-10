@@ -1,5 +1,5 @@
 <app-platform-header subtitle="Ventas y comprobantes" />
-<main class="metrics">
+<main id="main-content" class="metrics">
   <div class="page-heading"><span class="eyebrow">Asistente comercial</span><h1>Mis ventas y comprobantes</h1><p>Consulta las ventas registradas desde la plataforma y adjunta su comprobante.</p></div>
   <p class="notice">Demostración académica: utiliza únicamente imágenes con datos ficticios.</p>
   <form class="filters" (ngSubmit)="load()"><label>Mes de venta<input name="month" type="month" [(ngModel)]="month" [max]="maxMonth" [disabled]="loading() || uploading()" required></label>

@@ -1,9 +1,9 @@
-# Modelo fisico comprobado · 4 de diciembre de 2026
+# Modelo físico comprobado · 10 de diciembre de 2026
 
-Actualizacion de formato: el inventario completo siguiente tiene 29 tablas/31 FK
+Actualización de formato: el inventario completo tiene 33 tablas/35 FK
 y esta en [db-inventory.json](db-inventory.json). El export del curso en
 [db-export.json](db-export.json) excluye acceso/chat e infraestructura:
-**22 tablas del negocio y 29 relaciones**, con cantidades reales de filas/indices.
+**26 tablas del negocio y 33 relaciones**, con cantidades reales de filas/índices.
 Estas son las cifras para Fase 0. Ver [formato comprobado](formato-export-modulo-3.md).
 
 Export de SQL Server: **29 tablas, 22 comerciales y 31 relaciones FK**. Las otras tablas son cinco de acceso/chat y dos registros de migraciones/semillas. Los metadatos proceden de las bases locales aisladas CHATBOT_WEEK7_CI y DW_ISTMA_WEEK7_CI, creadas con las migraciones reales del backend. No se afirma haber inspeccionado directamente Azure. No incluye filas, hashes de contrasenas ni imagenes.
@@ -897,3 +897,33 @@ La exigencia es **15 commits en total**, con al menos 3 en los últimos 10 días
 ## Sesiones de acceso · avance 20
 
 La tabla existente TBL_SESIONES de CHATBOT almacena accesos con Canal=AUTH, uno por login; CanalRef es un UUID y Contexto contiene version=1, expiresAt Unix y revokedAt. Se separan de los registros de conversación WEB/WHATSAPP. No almacena tokens JWT en claro. No se agregaron tablas ni restricciones: la relación Id_Usuario sigue sin FK en el esquema heredado, y su pertenencia se comprueba en servidor. No confundir estas filas de acceso con nuevas tablas del negocio ni con historial de mensajes. Ver [sesiones y logout](sesiones-y-logout.md).
+# Extensión de operación · Semana 9
+
+La migración `025_operacion_panel_avisos.sql` agrega dos tablas a DW_ISTMA académica:
+
+```mermaid
+erDiagram
+    Ventas ||--o| NotificacionesVenta : genera
+    NotificacionesVenta {
+      uniqueidentifier Id PK
+      int VentaId FK,UK
+      int UsuarioId
+      char Mes
+      varchar Estado
+      int Intentos
+      datetime2 SiguienteIntentoEn
+      uniqueidentifier LeaseToken
+      datetime2 LeaseHasta
+    }
+    ErroresOperacion {
+      bigint Id PK
+      date DiaUTC
+      varchar Origen
+      varchar Ruta
+      bigint Cantidad
+      datetime2 PrimeroUTC
+      datetime2 UltimoUTC
+    }
+```
+
+`NotificacionesVenta.VentaId` es único y tiene FK sin cascada: no se puede borrar una venta con su trabajo pendiente. El trigger inserta un trabajo por nueva `VentaRegistro`; usuario identifica la cuenta del vendedor en CHATBOT y no tiene FK entre bases. CHECK restringe estados e intentos de 0 a 5. El worker reserva filas y solo finaliza con su token de reserva. `ErroresOperacion` tiene UNIQUE sobre día UTC, origen y ruta, con CHECK de origen/ruta y cantidad positiva; no almacena mensajes libres. No tiene FK porque cuenta fallos de infraestructura, incluso sin usuario. El inventario real de tablas y restricciones se regenera en `db-export.json`/`db-inventory.json`; su origen CI y el estado del código sin commit quedan explícitos.

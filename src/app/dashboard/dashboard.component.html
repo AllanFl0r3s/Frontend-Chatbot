@@ -1,0 +1,105 @@
+<app-platform-header subtitle="Panel de administración" />
+<main id="main-content" class="dashboard">
+  <span class="eyebrow">Administración</span>
+  <h1>Así va el negocio</h1>
+  <p>Ventas, avance de tus clientes y estado de los avisos.</p>
+  <p class="notice">Demostración académica: datos ficticios, sin validez comercial.</p>
+  <form (ngSubmit)="load()" class="filters">
+    <label
+      >Mes del reporte<input
+        type="month"
+        name="month"
+        [(ngModel)]="month"
+        [max]="maxMonth"
+        min="2000-01"
+        required
+    /></label>
+    <label
+      >Ruta del reporte<select name="route" [(ngModel)]="route">
+        <option value="ALL">Todas las rutas</option>
+        <option *ngFor="let item of routes" [value]="item.code">{{ routeLabel(item.code) }}</option>
+      </select></label
+    >
+    <button type="submit" [disabled]="loading()">
+      {{ loading() ? 'Consultando…' : 'Consultar' }}
+    </button>
+  </form>
+  <p *ngIf="loading()" role="status">Consultando el panel…</p>
+  <p *ngIf="error()" role="alert" class="error">{{ error() }}</p>
+  <ng-container *ngIf="report() as data">
+    <p>
+      {{ routeLabel(data.route) }} · {{ data.from | date: 'dd/MM/yyyy' }} al
+      {{ data.to | date: 'dd/MM/yyyy' }}
+    </p>
+    <section class="cards" aria-label="Indicadores del negocio">
+      <article>
+        <span>Monto vendido</span
+        ><strong>{{ data.keyMetric.amount | currency: 'HNL' : 'L ' : '1.2-2' }}</strong
+        ><small>Historial comercial del mes</small>
+      </article>
+      <article>
+        <span>Ventas desde la plataforma</span><strong>{{ data.sales | number }}</strong
+        ><small>Operaciones confirmadas</small>
+      </article>
+      <article>
+        <span>Unidades registradas</span><strong>{{ data.quantity | number: '1.0-3' }}</strong
+        ><small>Historial comercial del mes</small>
+      </article>
+    </section>
+    <section class="panel">
+      <h2>Del cliente al comprobante</h2>
+      <p>
+        Clientes actualmente asignados a las rutas del reporte. Las etapas de venta y comprobante
+        consideran ventas web del mes.
+      </p>
+      <ol class="funnel">
+        <li *ngFor="let step of data.funnel">
+          <div>
+            <strong>{{ step.label }}</strong
+            ><span>{{ step.count | number }} · {{ percentage(step.count) }} %</span>
+          </div>
+          <progress
+            [value]="step.count"
+            [max]="data.funnel[0].count || 1"
+            [attr.aria-label]="step.label"
+          ></progress>
+        </li>
+      </ol>
+      <div class="actions">
+        <button type="button" (click)="download()" [disabled]="downloading()">
+          {{ downloading() ? 'Preparando…' : 'Descargar CSV' }}</button
+        ><a routerLink="/metrics">Ver métricas y PDF</a>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Avisos por correo</h2>
+      <p>
+        {{
+          data.notifications.enabled
+            ? 'Los avisos se procesan en el servidor. Los fallos se reintentan sin perder la venta.'
+            : 'El envío de correos está pausado. Los avisos quedan pendientes y las ventas se guardan normalmente.'
+        }}
+      </p>
+      <ul>
+        <li *ngFor="let item of data.notifications.states">
+          {{ item.state }}: {{ item.count | number }}
+        </li>
+      </ul>
+      <p *ngIf="!data.notifications.states.length">No hay avisos registrados en este período.</p>
+    </section>
+    <section class="panel">
+      <h2>Estado de operación</h2>
+      <p *ngIf="!data.errors.length">No se registraron errores en los últimos 15 minutos.</p>
+      <ul>
+        <li *ngFor="let item of data.errors">
+          {{ item.source === 'web' ? 'Navegador' : 'Servicio' }} · {{ item.route }}:
+          {{ item.count | number }} errores agrupados
+        </li>
+      </ul>
+    </section>
+    <p class="footnote">
+      Actualizado: {{ data.updatedAt | date: 'dd/MM/yyyy HH:mm' : '-0600' }} (Honduras). Los conteos
+      no representan visitas al sitio ni instalaciones.
+    </p>
+  </ng-container>
+</main>

@@ -91,6 +91,7 @@ $export = [ordered]@{
     relationshipCount=$relationships.Count; tables=$tables; relationships=$relationships
 }
 $export.source.serverControlUncommitted=$permissionUncommitted
+$export.source.backendWorktreeUncommitted=([bool](git -C $BackendDirectory status --porcelain -- src database))
 $export.source.serverControlSha256=(Get-FileHash -LiteralPath $permissionTarget -Algorithm SHA256).Hash.ToLowerInvariant()
 $export | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath ($frontRoot + '\docs\db-inventory.json') -Encoding utf8
 $courseExport = [ordered]@{

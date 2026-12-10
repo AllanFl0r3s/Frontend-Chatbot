@@ -1,0 +1,63 @@
+name: Publicar semana-9
+on:
+  workflow_dispatch:
+    inputs:
+      production_verified:
+        description: 'Probé los seis flujos en producción y los tres roles'
+        type: boolean
+        default: false
+        required: true
+      export_format_verified:
+        description: 'Export real actualizado y comparado con el módulo 3'
+        type: boolean
+        default: false
+        required: true
+      phones_verified:
+        description: 'Instalé, abrí y probé sin conexión en Android Y iPhone reales'
+        type: boolean
+        default: false
+        required: true
+      email_verified:
+        description: 'Registré una venta y recibí el aviso en mi correo de prueba'
+        type: boolean
+        default: false
+        required: true
+      azure_restore_verified:
+        description: 'Restauré una copia separada de Azure y documenté fecha y resultado'
+        type: boolean
+        default: false
+        required: true
+      monitor_verified:
+        description: 'Configuré MONITOR_KEY, ejecuté el monitor y comprobé las alertas'
+        type: boolean
+        default: false
+        required: true
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+concurrency:
+  group: release-semana-9
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: node scripts/ci/release-week9.cjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PRODUCTION_VERIFIED: ${{ inputs.production_verified }}
+          EXPORT_FORMAT_VERIFIED: ${{ inputs.export_format_verified }}
+          PHONES_VERIFIED: ${{ inputs.phones_verified }}
+          EMAIL_VERIFIED: ${{ inputs.email_verified }}
+          AZURE_RESTORE_VERIFIED: ${{ inputs.azure_restore_verified }}
+          MONITOR_VERIFIED: ${{ inputs.monitor_verified }}
+          TZ: America/Tegucigalpa

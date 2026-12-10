@@ -25,9 +25,31 @@
           "value": "max-age=31536000"
         }
       ]
+    },
+    {
+      "source": "/ngsw-worker.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/ngsw.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ],
   "rewrites": [
+    {
+      "source": "/health",
+      "destination": "https://chatbotbackendlocal-1.onrender.com/health"
+    },
     {
       "source": "/",
       "destination": "/login/index.html"
@@ -37,8 +59,20 @@
       "destination": "/login/index.html"
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/register",
+      "destination": "/index.csr.html"
+    },
+    {
+      "source": "/forgot-password",
+      "destination": "/index.csr.html"
+    },
+    {
+      "source": "/reset-password",
+      "destination": "/index.csr.html"
+    },
+    {
+      "source": "/privacidad",
+      "destination": "/index.csr.html"
     }
   ],
   "redirects": [
@@ -90,6 +124,11 @@
     {
       "source": "/users/:id/edit",
       "destination": "/login?returnTo=/users/:id/edit",
+      "permanent": false
+    },
+    {
+      "source": "/dashboard",
+      "destination": "/login?returnTo=/dashboard",
       "permanent": false
     }
   ]

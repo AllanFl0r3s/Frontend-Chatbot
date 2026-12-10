@@ -16,5 +16,5 @@ const env = { ...process.env, NODE_ENV: 'test', PORT: '3023', DB_HOST: sqlHost, 
   PASSWORD_RESET_SECRET: 'ci-only-reset-secret-never-use-in-production-2026',
   OPENAI_ENABLED: 'false', OPENAI_API_KEY: 'not-used-in-ci', VISITS_DATA_SOURCE: 'academic', VISITS_ROUTE_ACCESS: '{}',
   CORS_ORIGINS: 'http://127.0.0.1:4300', FRONTEND_URL: 'http://127.0.0.1:4300', SWAGGER_ENABLED: 'false',
-  BREVO_API_KEY: '', RECOVERY_FROM_EMAIL: '' };
+  BREVO_API_KEY: '', RECOVERY_FROM_EMAIL: '', NOTIFICATIONS_ENABLED: 'false', MONITOR_KEY: '' };
 module.exports = { front, backend, sql, databases, env };

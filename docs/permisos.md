@@ -1,5 +1,16 @@
 # Permisos y propiedad de los datos
 
+## Avance vigente · 10/12/2026
+
+| Operación de semana 9 | Administrador (1) | Vendedor (2) | Supervisor (3) | Sin sesión |
+| --- | --- | --- | --- | --- |
+| Panel y CSV `/dashboard/*` | Sí, todas las rutas o una elegida | No | No | 401 |
+| Métricas y PDF | Todas las rutas o una elegida | Su ruta vigente | Su ruta vigente | 401 |
+| Venta, cliente y comprobante | Con ruta personal válida | Su ruta vigente | No | 401 |
+| Usuarios y auditoría | Sí | No | No | 401 |
+
+El panel verifica JWT y `AdminGuard` en el servidor; `resolveReport` vuelve a comprobar cuenta/rol y alcance. La clave `MONITOR_KEY` permite únicamente consultar contadores agrupados en `/operations/monitor`; no concede acceso al panel ni a datos comerciales. `/health` es público y no devuelve registros. La telemetría anónima recibe solo una sección validada y está limitada. Lo siguiente conserva la revisión histórica de noviembre; la matriz actual completa también está en `seguridad.md`.
+
 > Avance 03/12/2026: se preparo el rol Supervisor (3), de consulta por ruta sin
 > altas de clientes ni ventas. Ver la matriz vigente del avance en
 > [seguridad.md](seguridad.md). Requiere aplicar 021 en CHATBOT y publicar el

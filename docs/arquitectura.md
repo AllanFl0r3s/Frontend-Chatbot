@@ -1,5 +1,9 @@
 # Arquitectura del chatbot académico
 
+## Extensión de semana 9 · 10/12/2026
+
+El navegador incorpora un service worker de Angular que conserva solo código e imágenes públicas; las respuestas comerciales siguen consultándose en la API con JWT. El panel administrativo reutiliza métricas y añade un embudo calculado en SQL. Un trigger de `VentaRegistro` escribe una notificación en la misma transacción; el worker de Nest envía después el aviso a Brevo. Una caída de Brevo no revierte la venta. Los errores se agrupan sin mensajes libres y un workflow de GitHub consulta disponibilidad y el monitor privado. Los secretos se mantienen en Render/GitHub. Las pruebas físicas y la restauración de Azure se documentan por separado en `operacion.md`.
+
 Actualizacion 04/12/2026: el mismo flujo navegador → API → SQL incorpora clientes,
 ventas, reportes/PDF, comprobantes privados y auditoria comercial. Los controladores
 de Sales/Clients/Metrics/Audit delegan en servicios; RouteAccessService consulta la
