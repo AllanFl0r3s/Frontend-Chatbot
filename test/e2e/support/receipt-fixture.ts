@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { logoutMenu, navigateMenu } from './navigation';
+import { restoreSaleInventorySql } from './restore-sale-inventory';
 
 const api = 'http://127.0.0.1:3023';
 
@@ -29,6 +30,7 @@ export async function receiptFixture(request: APIRequestContext) {
       expect((await db.request().query("SELECT CONVERT(nvarchar(80),value) AS Owner FROM sys.extended_properties WHERE class=0 AND name=N'Week7CIOwner'")).recordset[0]?.Owner).toBe('Frontend-Chatbot semana-7');
       await db.request().input('request', sql.UniqueIdentifier, requestId).query(`SET XACT_ABORT ON; BEGIN TRANSACTION;
         DECLARE @id int=(SELECT VentaId FROM academico.VentaRegistro WHERE Solicitud=@request);
+        ${restoreSaleInventorySql}
         DELETE academico.ComprobantesVenta WHERE VentaId=@id;
         DELETE academico.AuditoriaComercial WHERE Registro=CONVERT(nvarchar(64),@id) AND Accion IN(N'VENTA_REGISTRADA',N'COMPROBANTE_ADJUNTADO');
         DELETE academico.VentaRegistro WHERE VentaId=@id; DELETE academico.Ventas WHERE Id=@id; COMMIT;`);

@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { navigateMenu, openMenu } from './support/navigation';
+import { restoreSaleInventorySql } from './support/restore-sale-inventory';
 
 test('vendedor registra venta, cambia el top y descarga el PDF', async ({page,request})=>{
   const api='http://127.0.0.1:3023';
@@ -82,6 +83,7 @@ test('vendedor registra venta, cambia el top y descarga el PDF', async ({page,re
         expect(marker.recordset[0]?.Owner).toBe('Frontend-Chatbot semana-7');
         await db.request().input('request',sql.UniqueIdentifier,requestId).query(`SET XACT_ABORT ON; BEGIN TRANSACTION;
           DECLARE @id int=(SELECT VentaId FROM academico.VentaRegistro WHERE Solicitud=@request);
+          ${restoreSaleInventorySql}
           DELETE academico.ComprobantesVenta WHERE VentaId=@id;
           DELETE academico.AuditoriaComercial WHERE Registro=CONVERT(nvarchar(64),@id) AND Accion IN(N'VENTA_REGISTRADA',N'COMPROBANTE_ADJUNTADO');
           DELETE FROM academico.VentaRegistro WHERE VentaId=@id; DELETE FROM academico.Ventas WHERE Id=@id; COMMIT;`);

@@ -2,9 +2,9 @@ import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 
-export interface SaleOptions { route: string; date: string; clients: {code: string; name: string}[]; products: {code: string; name: string; unitPrice: string}[]; }
+export interface SaleOptions { route: string; date: string; warehouse?: {code: string; name: string}; clients: {code: string; name: string}[]; products: {code: string; name: string; unitPrice: string; available: number | null; minimum: number | null}[]; }
 export interface SaleInput { clientCode: string; productCode: string; quantity: number; unitPrice: string; requestId: string; }
-export interface SavedSale { id: number; route: string; date: string; clientCode: string; clientName: string; productCode: string; productName: string; quantity: number; unitPrice: string; total: string; }
+export interface SavedSale { id: number; route: string; date: string; clientCode: string; clientName: string; productCode: string; productName: string; quantity: number; unitPrice: string; total: string; stockBefore?: number | null; stockRemaining?: number | null; stockMinimum?: number | null; stockWarehouse?: string | null; }
 
 @Injectable({providedIn: 'root'})
 export class SalesService {

@@ -16,6 +16,7 @@ export class SaleFormComponent implements OnInit {
   private readonly api = inject(SalesService);
   private readonly destroyRef = inject(DestroyRef);
   private pending?: SaleInput;
+  readonly pendingUncertain = signal(false);
   readonly options = signal<SaleOptions|null>(null);
   readonly saved = signal<SavedSale|null>(null);
   readonly loading = signal(false);
@@ -39,15 +40,36 @@ export class SaleFormComponent implements OnInit {
   }
 
   /** Recarga el catálogo y la asignación sin inventar opciones cuando falla el servidor. */
-  loadOptions() {
+  loadOptions(preserveError = false) {
     if (this.loading()) return;
-    this.options.set(null); this.error.set(''); this.loading.set(true);
+    this.options.set(null); if (!preserveError) this.error.set(''); this.loading.set(true);
     this.api.options().pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.loading.set(false))).subscribe({
       next: options => this.options.set(options),
       error: response => this.error.set(response.status === 403
         ? 'Tu cuenta no tiene una ruta disponible. Solicita la asignación al administrador.'
         : 'No fue posible cargar las pulperías y productos. Intenta de nuevo.'),
     });
+  }
+
+  product() { return this.options()?.products.find(item => item.code === this.form.controls.productCode.value); }
+  stockProblem(): string {
+    const product = this.product();
+    if (!product) return '';
+    if (product.available == null || !Number.isFinite(product.available)) return 'Este producto no tiene inventario configurado en la bodega central.';
+    if (product.available <= 0) return 'Sin existencias en la bodega central. Selecciona otro producto.';
+    const quantity = this.form.controls.quantity.value;
+    return quantity > product.available ? `Inventario insuficiente: solo hay ${product.available} unidades disponibles.` : '';
+  }
+  remainingPreview(): number | null {
+    const available = this.product()?.available, quantity = this.form.controls.quantity.value;
+    return available != null && Number.isInteger(quantity) && quantity > 0 && quantity <= available ? available - quantity : null;
+  }
+  /** Un reintento de resultado incierto debe llegar a SQL aunque el saldo ya haya cambiado. */
+  canRetryPending(): boolean {
+    if (!this.pendingUncertain() || !this.pending || this.form.invalid || this.total() === null) return false;
+    const raw = this.form.getRawValue();
+    return this.pending.clientCode === raw.clientCode && this.pending.productCode === raw.productCode &&
+      this.pending.quantity === raw.quantity && this.pending.unitPrice === Number(raw.unitPrice.replace(',', '.')).toFixed(2);
   }
 
   /** Calcula la vista previa en centavos para evitar sumar errores decimales. */
@@ -66,13 +88,20 @@ export class SaleFormComponent implements OnInit {
     if (this.form.invalid || this.total() === null) return;
     const raw = this.form.getRawValue();
     const data = { ...raw, unitPrice: Number(raw.unitPrice.replace(',', '.')).toFixed(2) };
-    if (!this.pending || Object.entries(data).some(([key,value]) => this.pending![key as keyof SaleInput] !== value))
+    if (this.stockProblem() && !this.canRetryPending()) { this.error.set(this.stockProblem()); return; }
+    if (!this.pending || Object.entries(data).some(([key,value]) => this.pending![key as keyof SaleInput] !== value)) {
       this.pending = { ...data, requestId: crypto.randomUUID() };
+      this.pendingUncertain.set(false);
+    }
     this.error.set(''); this.saving.set(true);
     this.api.create(this.pending).pipe(takeUntilDestroyed(this.destroyRef), finalize(() => this.saving.set(false))).subscribe({
-      next: sale => { this.saved.set(sale); this.pending = undefined; },
+      next: sale => { this.saved.set(sale); this.pending = undefined; this.pendingUncertain.set(false); },
       error: response => {
+        this.pendingUncertain.set(![400, 403, 409].includes(response.status));
         if (response.status === 403) this.options.set(null);
+        if (response.status === 409 && ['INSUFFICIENT_STOCK', 'INVENTORY_UNAVAILABLE'].includes(response.error?.code)) {
+          this.error.set(response.error.message); this.loadOptions(true); return;
+        }
         this.error.set(response.status === 403 ? 'La ruta o la pulpería ya no está disponible. Recarga los datos.'
           : response.status === 409 ? 'Cambió el catálogo o esta solicitud ya se usó con otros datos. Recarga la página.'
           : response.status === 400 ? 'Revisa el producto, las unidades y el precio.'
@@ -82,7 +111,7 @@ export class SaleFormComponent implements OnInit {
   }
 
   /** Solo limpia el formulario después de mostrar la confirmación de SQL. */
-  anotherSale() { if (this.generatingReceipt()) return; this.saved.set(null); this.receiptError.set(''); this.form.reset(); this.loadOptions(); }
+  anotherSale() { if (this.generatingReceipt()) return; this.saved.set(null); this.pendingUncertain.set(false); this.receiptError.set(''); this.form.reset(); this.loadOptions(); }
 
   async downloadReceipt() {
     const sale = this.saved();
