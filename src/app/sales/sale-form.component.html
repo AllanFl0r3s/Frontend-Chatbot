@@ -13,6 +13,8 @@
       <dt>Precio unitario</dt><dd>{{ +sale.unitPrice | currency:'HNL':'L ':'1.2-2' }}</dd>
       <dt>Ruta</dt><dd>{{ routeLabel(sale.route) }}</dd><dt>Fecha</dt><dd>{{ sale.date | date:'dd/MM/yyyy' }}</dd></dl>
     <p>La venta ya cuenta en el historial, las métricas y los PDF. Consulta el mes de {{ sale.date | date:'MM/yyyy' }} para verla.</p>
+    <p *ngIf="sale.stockRemaining != null" class="stock-confirmation">Existencias después de esta venta en {{ sale.stockWarehouse }}: <strong>{{ sale.stockRemaining | number:'1.0-3' }} unidades</strong>.</p>
+    <p *ngIf="sale.stockRemaining != null && sale.stockMinimum != null && sale.stockRemaining <= sale.stockMinimum" class="stock-warning" role="alert">{{ sale.stockRemaining === 0 ? 'El producto quedó sin existencias.' : 'Inventario bajo: el saldo está en el mínimo configurado o por debajo.' }}</p>
     <p>Descarga el recibo en PNG y adjúntalo como comprobante de esta venta.</p>
     <p *ngIf="receiptError()" class="error" role="alert">{{ receiptError() }}</p>
     <div class="actions"><button type="button" (click)="downloadReceipt()" [disabled]="generatingReceipt()">{{ generatingReceipt() ? 'Preparando recibo…' : 'Descargar recibo' }}</button><a routerLink="/sales/receipts" [queryParams]="{month:sale.date.slice(0,7),sale:sale.id}">Adjuntar comprobante</a><a routerLink="/metrics" [queryParams]="{view:'products',month:sale.date.slice(0,7)}">Ver productos vendidos</a><button type="button" (click)="anotherSale()" [disabled]="generatingReceipt()">Registrar otra venta</button></div>
@@ -28,12 +30,21 @@
         <small *ngIf="form.controls.clientCode.touched && form.controls.clientCode.invalid" class="invalid">Selecciona una pulpería.</small>
         <label for="sale-product">Producto</label><select id="sale-product" formControlName="productCode"><option value="">Selecciona un producto</option><option *ngFor="let product of data.products" [value]="product.code">{{ product.code }} · {{ product.name }}</option></select>
         <small *ngIf="form.controls.productCode.touched && form.controls.productCode.invalid" class="invalid">Selecciona un producto.</small>
+        <section *ngIf="product() as item" class="stock-panel" aria-label="Inventario disponible" aria-live="polite">
+          <span class="eyebrow">Inventario · {{ data.warehouse?.name || 'Bodega central' }}</span>
+          <strong>{{ item.available == null ? 'Sin inventario configurado' : (item.available | number:'1.0-3') + ' unidades disponibles' }}</strong>
+          <small *ngIf="item.minimum != null">Mínimo configurado: {{ item.minimum | number:'1.0-3' }} unidades.</small>
+          <p *ngIf="stockProblem()" class="invalid" role="alert">{{ stockProblem() }}</p>
+          <p *ngIf="!stockProblem() && item.minimum != null && remainingPreview() !== null && remainingPreview()! <= item.minimum" class="stock-warning">{{ remainingPreview() === 0 ? 'Esta venta agotará las existencias.' : 'Después de esta venta quedará inventario bajo.' }}</p>
+          <small>El servidor comprueba las existencias de nuevo al guardar.</small>
+        </section>
         <div class="sale-grid"><div><label for="sale-quantity">Unidades</label><input id="sale-quantity" formControlName="quantity" type="number" min="1" max="100000" step="1" inputmode="numeric" aria-describedby="quantity-help"><small id="quantity-help" [class.invalid]="form.controls.quantity.touched && form.controls.quantity.invalid">Entre 1 y 100000 unidades enteras.</small></div>
           <div><label for="sale-price">Precio unitario (L)</label><input id="sale-price" formControlName="unitPrice" type="text" inputmode="decimal" placeholder="Ej.: 25.50" aria-describedby="price-help"><small id="price-help" [class.invalid]="form.controls.unitPrice.touched && (form.controls.unitPrice.invalid || total() === null)">Precio final por unidad, mayor que cero y con hasta dos decimales. Puedes ajustar el sugerido.</small></div></div>
       </fieldset>
       <div class="total-preview" aria-live="polite"><span>Total de la venta</span><strong>{{ total() === null ? 'Revisa unidades y precio' : (total() | currency:'HNL':'L ':'1.2-2') }}</strong></div>
-      <p class="sale-help">El total no agrega impuestos ni descuentos. El registro actualiza ventas y métricas; no modifica existencias ni genera deuda en cartera.</p>
-      <div class="actions"><a routerLink="/chat">Cancelar</a><button type="submit" [disabled]="saving() || !data.clients.length || !data.products.length">{{ saving() ? 'Guardando…' : 'Guardar venta' }}</button></div>
+      <p class="sale-help">El total no agrega impuestos ni descuentos. Al guardar se actualizan ventas, métricas y existencias de la bodega central. No genera deuda en cartera.</p>
+      <p *ngIf="pendingUncertain()" class="stock-warning">No se confirmó el resultado. Reintenta con los mismos datos para recuperar la venta sin descontar dos veces.</p>
+      <div class="actions"><a routerLink="/chat">Cancelar</a><button type="button" (click)="loadOptions()" [disabled]="saving()">Actualizar existencias</button><button type="submit" [disabled]="saving() || !data.clients.length || !data.products.length || (!!stockProblem() && !canRetryPending())">{{ saving() ? 'Guardando…' : canRetryPending() ? 'Confirmar guardado' : 'Guardar venta' }}</button></div>
     </form>
   </ng-template>
 </main>

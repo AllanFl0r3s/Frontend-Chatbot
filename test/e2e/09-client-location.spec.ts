@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { navigateMenu } from './support/navigation';
+import { restoreSaleInventorySql } from './support/restore-sale-inventory';
 
 test('ubicación opcional del cliente: permiso, SQL, venta y mapa privado en métricas', async ({ page, context, request }) => {
   const api = 'http://127.0.0.1:3023';
@@ -96,6 +97,7 @@ test('ubicación opcional del cliente: permiso, SQL, venta y mapa privado en mé
     // Solo registros de solicitudes creadas por esta prueba, en la base CI marcada.
     await db.request().input('request', sql.UniqueIdentifier, saleRequest).query(`SET XACT_ABORT ON; BEGIN TRANSACTION;
       DECLARE @id int=(SELECT VentaId FROM academico.VentaRegistro WHERE Solicitud=@request);
+      ${restoreSaleInventorySql}
       DELETE academico.AuditoriaComercial WHERE Registro=CONVERT(nvarchar(64),@id) AND Accion=N'VENTA_REGISTRADA';
       DELETE academico.VentaRegistro WHERE VentaId=@id; DELETE academico.Ventas WHERE Id=@id; COMMIT;`);
     for (const id of clients) await db.request().input('request', sql.UniqueIdentifier, id).query(`SET XACT_ABORT ON; BEGIN TRANSACTION;

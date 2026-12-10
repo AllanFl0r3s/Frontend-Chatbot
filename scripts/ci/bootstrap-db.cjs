@@ -88,8 +88,17 @@ async function ownedDatabase(name) {
       await business.request().batch(migration(file));
     // La 015 admite expresamente este fixture con su marca de propiedad.
     await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic/015_metricas_compras.sql'),'utf8'));
-    for (const file of ['017_crear_clientes.sql','018_metricas_productos.sql','019_registrar_ventas.sql','022_comprobantes_auditoria.sql','023_ubicacion_clientes.sql'])
+    for (const file of ['017_crear_clientes.sql','018_metricas_productos.sql','019_registrar_ventas.sql','022_comprobantes_auditoria.sql','023_ubicacion_clientes.sql','024_ventas_inventario.sql'])
       await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic',file),'utf8'));
+    // Capacidad exclusiva de CI para recorridos de top de productos con miles de unidades.
+    // Una sola vez; nunca se aplica esta cantidad a Azure ni se reinician saldos al repetir bootstrap.
+    await business.request().batch(`SET XACT_ABORT ON; BEGIN TRANSACTION;
+      IF NOT EXISTS(SELECT 1 FROM dbo.__AcademicSeeds WHERE Nombre=N'ci_inventario_024')
+      BEGIN
+        UPDATE e SET Cantidad=100000 FROM academico.Existencias e
+        JOIN academico.Bodegas b ON b.Id=e.BodegaId WHERE b.Codigo=N'DEMO-CENTRAL';
+        INSERT dbo.__AcademicSeeds(Nombre,FechaDatos) VALUES(N'ci_inventario_024','20261127');
+      END; COMMIT;`);
     // Una base CI nueva solo trae ventas de S08. El reporte global necesita otra ruta.
     await business.request().batch(`
       IF NOT EXISTS(SELECT 1 FROM academico.Ventas s

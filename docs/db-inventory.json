@@ -1,11 +1,11 @@
 {
-  "generado_at": "2026-12-08T21:09:28.3447306Z",
+  "generado_at": "2026-12-10T21:27:17.7818877Z",
   "motor": "sqlserver",
   "tablas": [
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
-      "filas": 15,
+      "filas": 17,
       "columnas": [
         {
           "nombre": "Id",
@@ -408,6 +408,35 @@
         {
           "columna": "VentaId",
           "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ConfiguracionInventarioVenta",
+      "esquema": "academico",
+      "filas": 1,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "tinyint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "BodegaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Configur__3214EC07EB35FBD5"
+      ],
+      "relaciones": [
+        {
+          "columna": "BodegaId",
+          "referencia": "Bodegas.Id"
         }
       ],
       "politicas_rls": []
@@ -968,6 +997,70 @@
       "politicas_rls": []
     },
     {
+      "nombre": "VentaInventario",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ExistenciaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Antes",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Despues",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Minimo",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_VentaInventario_Existencia",
+        "PK__VentaInv__5B4150AC7D126FEE"
+      ],
+      "relaciones": [
+        {
+          "columna": "ExistenciaId",
+          "referencia": "Existencias.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
       "nombre": "VentaRegistro",
       "esquema": "academico",
       "filas": 0,
@@ -1174,12 +1267,12 @@
   "verificacion_repositorio": "https://github.com/AllanFl0r3s/ChatbotBackendLocal",
   "verificacion_origen": "src/route-access/route-access.service.ts",
   "formatVersion": 1,
-  "generatedAt": "2026-12-08T21:09:28.3470955Z",
+  "generatedAt": "2026-12-10T21:27:17.7848670Z",
   "engine": "SQL Server",
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "46539b83417ba837f6df8fb62a6751d39945bb4c",
+    "backendCommit": "4c32ee010c08d5335fb8fc655013988423966c4b",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
@@ -1195,13 +1288,13 @@
     {
       "name": "DW_ISTMA",
       "inspectedDatabase": "DW_ISTMA_WEEK7_CI",
-      "tableCount": 24
+      "tableCount": 26
     }
   ],
-  "tableCount": 29,
-  "applicationTableCount": 27,
-  "businessTableCount": 22,
-  "relationshipCount": 31,
+  "tableCount": 31,
+  "applicationTableCount": 29,
+  "businessTableCount": 24,
+  "relationshipCount": 34,
   "tables": [
     {
       "database": "CHATBOT",
@@ -1315,7 +1408,7 @@
         "IX_MENSAJES_Sesion",
         "PK__TBL_MENS__0071968E2F6601FE"
       ],
-      "approximateRowCount": 1450
+      "approximateRowCount": 1552
     },
     {
       "database": "CHATBOT",
@@ -1634,7 +1727,7 @@
         "IX_SESIONES_UsuarioCanal",
         "PK__TBL_SESI__4D1F3E2A3DD60006"
       ],
-      "approximateRowCount": 363
+      "approximateRowCount": 416
     },
     {
       "database": "CHATBOT",
@@ -1950,7 +2043,7 @@
         "IX_AuditoriaComercial_Fecha",
         "PK__Auditori__3214EC07FFDB82F8"
       ],
-      "approximateRowCount": 15
+      "approximateRowCount": 17
     },
     {
       "database": "DW_ISTMA",
@@ -2709,6 +2802,64 @@
         "UQ__Comproba__5B4150AD6057E90F"
       ],
       "approximateRowCount": 0
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
+      "name": "ConfiguracionInventarioVenta",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "Id",
+          "type": "tinyint",
+          "maxLengthBytes": 1,
+          "precision": 3,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "BodegaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "uniqueKeys": [],
+      "foreignKeys": [
+        {
+          "name": "FK__Configura__Bodeg__7BE56230",
+          "columnName": "BodegaId",
+          "referencedSchema": "academico",
+          "referencedTable": "Bodegas",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [
+        {
+          "name": "CK__Configuracio__Id__7AF13DF7",
+          "definition": "([Id]=(1))"
+        }
+      ],
+      "indexes": [
+        "PK__Configur__3214EC07EB35FBD5"
+      ],
+      "approximateRowCount": 1
     },
     {
       "database": "DW_ISTMA",
@@ -3904,6 +4055,143 @@
     {
       "database": "DW_ISTMA",
       "schema": "academico",
+      "name": "VentaInventario",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "VentaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "ExistenciaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 3,
+          "name": "Cantidad",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 4,
+          "name": "Antes",
+          "type": "decimal",
+          "maxLengthBytes": 9,
+          "precision": 18,
+          "scale": 3,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 5,
+          "name": "Despues",
+          "type": "decimal",
+          "maxLengthBytes": 9,
+          "precision": 18,
+          "scale": 3,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 6,
+          "name": "Minimo",
+          "type": "decimal",
+          "maxLengthBytes": 9,
+          "precision": 18,
+          "scale": 3,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 7,
+          "name": "CreadoEn",
+          "type": "datetime2",
+          "maxLengthBytes": 8,
+          "precision": 27,
+          "scale": 7,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": "(sysutcdatetime())"
+        }
+      ],
+      "primaryKey": [
+        "VentaId"
+      ],
+      "uniqueKeys": [],
+      "foreignKeys": [
+        {
+          "name": "FK__VentaInve__Exist__7FB5F314",
+          "columnName": "ExistenciaId",
+          "referencedSchema": "academico",
+          "referencedTable": "Existencias",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__VentaInve__Venta__7EC1CEDB",
+          "columnName": "VentaId",
+          "referencedSchema": "academico",
+          "referencedTable": "Ventas",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [
+        {
+          "name": "CK__VentaInve__Canti__00AA174D",
+          "definition": "([Cantidad]>(0))"
+        },
+        {
+          "name": "CK__VentaInve__Minim__019E3B86",
+          "definition": "([Minimo]>=(0))"
+        },
+        {
+          "name": "CK_VentaInventario_Saldo",
+          "definition": "([Antes]>=(0) AND [Despues]>=(0) AND ([Antes]-[Despues])=[Cantidad])"
+        }
+      ],
+      "indexes": [
+        "IX_VentaInventario_Existencia",
+        "PK__VentaInv__5B4150AC7D126FEE"
+      ],
+      "approximateRowCount": 0
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
       "name": "VentaRegistro",
       "category": "application",
       "columns": [
@@ -4383,7 +4671,7 @@
       "indexes": [
         "PK_AcademicMigrations"
       ],
-      "approximateRowCount": 16
+      "approximateRowCount": 17
     },
     {
       "database": "DW_ISTMA",
@@ -4437,7 +4725,7 @@
       "indexes": [
         "PK_AcademicSeeds"
       ],
-      "approximateRowCount": 1
+      "approximateRowCount": 2
     }
   ],
   "relationships": [
@@ -4575,6 +4863,20 @@
         "VentaId"
       ],
       "toTable": "academico.Ventas",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Configura__Bodeg__7BE56230",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.ConfiguracionInventarioVenta",
+      "fromColumns": [
+        "BodegaId"
+      ],
+      "toTable": "academico.Bodegas",
       "toColumns": [
         "Id"
       ],
@@ -4771,6 +5073,34 @@
         "VendedorId"
       ],
       "toTable": "academico.Vendedores",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__VentaInve__Exist__7FB5F314",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.VentaInventario",
+      "fromColumns": [
+        "ExistenciaId"
+      ],
+      "toTable": "academico.Existencias",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__VentaInve__Venta__7EC1CEDB",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.VentaInventario",
+      "fromColumns": [
+        "VentaId"
+      ],
+      "toTable": "academico.Ventas",
       "toColumns": [
         "Id"
       ],
