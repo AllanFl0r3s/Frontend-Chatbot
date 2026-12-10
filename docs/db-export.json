@@ -1,11 +1,11 @@
 {
-  "generado_at": "2026-12-08T21:09:28.3447306Z",
+  "generado_at": "2026-12-10T21:27:17.7818877Z",
   "motor": "sqlserver",
   "tablas": [
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
-      "filas": 15,
+      "filas": 17,
       "columnas": [
         {
           "nombre": "Id",
@@ -408,6 +408,35 @@
         {
           "columna": "VentaId",
           "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ConfiguracionInventarioVenta",
+      "esquema": "academico",
+      "filas": 1,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "tinyint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "BodegaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Configur__3214EC07EB35FBD5"
+      ],
+      "relaciones": [
+        {
+          "columna": "BodegaId",
+          "referencia": "Bodegas.Id"
         }
       ],
       "politicas_rls": []
@@ -968,6 +997,70 @@
       "politicas_rls": []
     },
     {
+      "nombre": "VentaInventario",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ExistenciaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Antes",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Despues",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Minimo",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_VentaInventario_Existencia",
+        "PK__VentaInv__5B4150AC7D126FEE"
+      ],
+      "relaciones": [
+        {
+          "columna": "ExistenciaId",
+          "referencia": "Existencias.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
       "nombre": "VentaRegistro",
       "esquema": "academico",
       "filas": 0,
@@ -1176,7 +1269,7 @@
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "46539b83417ba837f6df8fb62a6751d39945bb4c",
+    "backendCommit": "4c32ee010c08d5335fb8fc655013988423966c4b",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
