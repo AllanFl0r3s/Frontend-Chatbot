@@ -1,0 +1,44 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "appData": {
+    "name": "Istmania",
+    "release": "semana-9"
+  },
+  "assetGroups": [
+    {
+      "name": "app-shell",
+      "installMode": "prefetch",
+      "resources": {
+        "files": [
+          "/index.html",
+          "/index.csr.html",
+          "/login/index.html",
+          "/offline.html",
+          "/manifest.webmanifest",
+          "/favicon.ico",
+          "/*.js",
+          "/*.css",
+          "/icons/*.png"
+        ]
+      }
+    },
+    {
+      "name": "marca",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/assets/*.webp"
+        ]
+      }
+    }
+  ],
+  "dataGroups": [],
+  "navigationUrls": [
+    "/**",
+    "!/**/*.*",
+    "!/health",
+    "!/api/**"
+  ]
+}

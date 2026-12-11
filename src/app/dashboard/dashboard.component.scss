@@ -1,0 +1,140 @@
+:host {
+  display: block;
+  background: #edf3f8;
+  color: #172f42;
+  min-height: 100vh;
+  font-family: 'Segoe UI', sans-serif;
+}
+.dashboard {
+  max-width: 1200px;
+  margin: auto;
+  padding: 2rem;
+}
+.eyebrow {
+  color: #08496c;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+}
+p,
+small {
+  color: #526a7b;
+  line-height: 1.6;
+}
+.notice {
+  background: #fff6da;
+  border-radius: 10px;
+  padding: 1rem;
+}
+.filters,
+.panel,
+.cards article {
+  background: white;
+  border: 1px solid #d6e2eb;
+  border-radius: 14px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+}
+.filters,
+.actions {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+input,
+select {
+  font: inherit;
+  padding: 0.7rem;
+  border: 1px solid #bfceda;
+  border-radius: 8px;
+  min-height: 48px;
+  color: inherit;
+  background: white;
+}
+button,
+.actions a {
+  font: inherit;
+  min-height: 44px;
+  padding: 0.8rem 1rem;
+  border: 1px solid #08496c;
+  background: #08496c;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  text-align: center;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.cards article {
+  display: grid;
+  gap: 0.65rem;
+  margin: 0;
+  border-top: 3px solid #08496c;
+}
+.cards strong {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  overflow-wrap: anywhere;
+}
+.funnel {
+  padding: 0;
+  list-style: none;
+}
+.funnel li {
+  margin: 1.5rem 0;
+}
+.funnel li div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+progress {
+  width: 100%;
+  height: 22px;
+  accent-color: #08496c;
+}
+.error {
+  background: #fff0ef;
+  color: #a32f24;
+  padding: 1rem;
+  border-radius: 8px;
+}
+.footnote {
+  font-size: 0.85rem;
+}
+:focus-visible {
+  outline: 3px solid #d72143;
+  outline-offset: 3px;
+}
+@media (max-width: 650px) {
+  .dashboard {
+    padding: 1.25rem;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .filters > * {
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .actions > * {
+    flex: 1;
+  }
+}

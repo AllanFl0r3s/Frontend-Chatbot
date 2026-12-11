@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Istmania · Asistente comercial",
+  "short_name": "Istmania",
+  "description": "Clientes, ventas, existencias y reportes de tu ruta comercial.",
+  "lang": "es",
+  "start_url": "/login",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#08496c",
+  "background_color": "#edf3f8",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

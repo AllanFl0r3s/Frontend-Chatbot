@@ -6,11 +6,11 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <main>
+    <main id="main-content">
       <a routerLink="/login">← Volver al inicio de sesión</a>
       <p class="eyebrow">ISTMANIA · DEMOSTRACIÓN ACADÉMICA</p>
       <h1>Política de privacidad</h1>
-      <p>Actualizada el 8 de diciembre de 2026.</p>
+      <p>Actualizada el 10 de diciembre de 2026.</p>
       <h2>Finalidad y datos que se guardan</h2>
       <p>Esta réplica se utiliza para una demostración académica. Las pulperías, ventas,
          pedidos y saldos son ficticios y no tienen validez comercial. Registramos los datos
@@ -21,7 +21,9 @@ import { RouterLink } from '@angular/router';
       <p>El administrador gestiona las cuentas. Los reportes por ruta requieren una sesión
          y una asignación vigente. La aplicación utiliza Vercel, Render y Azure SQL para
          publicar el servicio y guardar los datos de la réplica; Brevo para recuperar
-         contraseñas. Si se activa la integración con OpenAI, los mensajes necesarios para
+         contraseñas y, cuando se habilita, avisar al vendedor que su venta quedó guardada.
+         Ese aviso incluye el número de venta y un enlace privado, sin datos del cliente,
+         ubicación, productos ni importe. Si se activa la integración con OpenAI, los mensajes necesarios para
          esa consulta pueden enviarse al proveedor. Los comprobantes se guardan en la réplica
          y no se envían a OpenAI. La auditoría comercial la consulta el administrador.</p>
       <h2>Sesión y reportes</h2>
@@ -36,6 +38,10 @@ import { RouterLink } from '@angular/router';
          almacenamiento local. Usa Salir al terminar, especialmente en equipos compartidos.
          Los PDF descargados quedan bajo el control de quien los descarga.</p>
       <h2>Conservación y solicitudes</h2>
+      <p>La instalación guarda el código y las imágenes públicas de la aplicación para abrirla
+         sin conexión. No guarda respuestas privadas de la API en la caché de la PWA.
+         Se cuentan errores por sección, sin enviar mensajes, contraseñas ni trazas del navegador.
+         Las ventas y consultas actualizadas necesitan conexión.</p>
       <p>Los datos se conservan durante la evaluación del proyecto. No hay eliminación
          automática por plazo implementada. Para solicitar revisión, corrección o eliminación
          de tu cuenta, contacta al responsable que te proporcionó el acceso. La eliminación

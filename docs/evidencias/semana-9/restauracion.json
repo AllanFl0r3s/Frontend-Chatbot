@@ -1,0 +1,27 @@
+{
+  "dateUTC": "2026-12-10T22:12:05.1484411Z",
+  "scope": "Restauración real de bases CI académicas locales, no de Azure ni de datos empresariales",
+  "status": "passed",
+  "results": [
+    {
+      "source": "CHATBOT_WEEK7_CI",
+      "tables": 5,
+      "restoredTables": 5,
+      "checkDb": "passed",
+      "receiptHashMatches": null,
+      "backupSetId": "143fad70-0bb0-4f19-ad49-4f5e0c6012d0",
+      "milliseconds": 1234
+    },
+    {
+      "source": "DW_ISTMA_WEEK7_CI",
+      "tables": 28,
+      "restoredTables": 28,
+      "checkDb": "passed",
+      "receiptHashMatches": true,
+      "backupSetId": "678ef218-0204-408a-8d00-e7eb9c102932",
+      "milliseconds": 1273
+    }
+  ],
+  "privateBackups": "Carpeta protegida del servicio SQL local; no se publica en Git",
+  "azureRestore": "pending-owner-verification"
+}

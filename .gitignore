@@ -56,3 +56,5 @@ Thumbs.db
 # Metadatos locales del despliegue
 /.vercel
 /src/environments/environment.cloud.generated.ts
+
+.private-backups/

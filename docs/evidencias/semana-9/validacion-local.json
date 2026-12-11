@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-10",
+  "scope": "Código de trabajo de semana-9/app-mercado, pruebas locales con bases CI aisladas y cuentas sintéticas; no certifica producción",
+  "backendUnit": {"passed":329,"failed":0},
+  "frontendUnitNode": {"passed":58,"failed":0},
+  "frontendUnitBrowser": {"passed":60,"failed":0},
+  "httpSqlIntegration": {"passed":6,"failed":0},
+  "endToEndChromium": {"passed":12,"failed":0},
+  "cloudRoutingPwaSecurity": {"passed":4,"failed":0},
+  "restore": "Restauración real de las dos bases CI; ver restauracion.json",
+  "provider": "Brevo simulado en pruebas; ningún correo real enviado durante estas comprobaciones",
+  "pending": ["Instalación y prueba física Android", "Instalación y prueba física iPhone", "Medición antes/después en teléfonos", "Correo recibido en producción", "Monitor y alerta publicados", "Restauración separada de Azure", "Commit, actualización de backend-ref, publicación y release semana-9"]
+}

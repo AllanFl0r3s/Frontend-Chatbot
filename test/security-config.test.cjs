@@ -12,7 +12,8 @@ test('Vercel protege todas las rutas y conserva la navegacion Angular', () => {
   assert.equal(headers['X-Frame-Options'], 'DENY');
   assert.match(headers['Strict-Transport-Security'], /^max-age=\d+$/);
   assert.equal(config.rewrites.find(row => row.source === '/login').destination, '/login/index.html');
-  assert.equal(config.rewrites.at(-1).destination, '/index.html');
+  assert.equal(config.rewrites.at(-1).destination, '/index.csr.html');
+  assert.ok(!config.rewrites.some(row=>row.source==='/(.*)'));
   for (const source of ['/chat', '/users', '/users/:id/edit', '/metrics', '/sales/new', '/sales/receipts', '/clients/new', '/audit', '/visits']) {
     const redirect = config.redirects.find(row => row.source === source);
     assert.equal(redirect?.destination, `/login?returnTo=${source}`);

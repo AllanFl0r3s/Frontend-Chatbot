@@ -1,0 +1,30 @@
+name: Operación de Istmania
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: monitor-istmania
+  cancel-in-progress: false
+jobs:
+  disponibilidad:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '22'
+      - run: node scripts/week9/monitor.cjs
+        env:
+          MONITOR_KEY: ${{ secrets.MONITOR_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: monitor-istmania
+          path: test-results/monitor.json
+          retention-days: 14

@@ -1,11 +1,11 @@
 {
-  "generado_at": "2026-12-10T21:27:17.7818877Z",
+  "generado_at": "2026-12-11T01:55:18.5496640Z",
   "motor": "sqlserver",
   "tablas": [
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
-      "filas": 17,
+      "filas": 19,
       "columnas": [
         {
           "nombre": "Id",
@@ -442,6 +442,61 @@
       "politicas_rls": []
     },
     {
+      "nombre": "ErroresOperacion",
+      "esquema": "academico",
+      "filas": 2,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "DiaUTC",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Origen",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Ruta",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PrimeroUTC",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UltimoUTC",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__ErroresO__3214EC0726D7D0CD",
+        "UQ_ErroresOperacion"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
       "nombre": "Existencias",
       "esquema": "academico",
       "filas": 12,
@@ -550,6 +605,97 @@
         {
           "columna": "ClienteId",
           "referencia": "Clientes.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "NotificacionesVenta",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "uniqueidentifier",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Mes",
+          "tipo": "char",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Intentos",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "SiguienteIntentoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "LeaseToken",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "LeaseHasta",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "UltimoCodigo",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "EnviadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "IX_NotificacionesVenta_Cola",
+        "PK__Notifica__3214EC07153ED8C5",
+        "UQ__Notifica__5B4150ADA58BFE69"
+      ],
+      "relaciones": [
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
         }
       ],
       "politicas_rls": []
@@ -1269,11 +1415,12 @@
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "4c32ee010c08d5335fb8fc655013988423966c4b",
+    "backendCommit": "268e77ca9c4060a28458008a735efd6b811f9cc4",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
     "serverControlUncommitted": false,
+    "backendWorktreeUncommitted": false,
     "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f"
   }
 }

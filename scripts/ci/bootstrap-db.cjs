@@ -88,7 +88,7 @@ async function ownedDatabase(name) {
       await business.request().batch(migration(file));
     // La 015 admite expresamente este fixture con su marca de propiedad.
     await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic/015_metricas_compras.sql'),'utf8'));
-    for (const file of ['017_crear_clientes.sql','018_metricas_productos.sql','019_registrar_ventas.sql','022_comprobantes_auditoria.sql','023_ubicacion_clientes.sql','024_ventas_inventario.sql'])
+    for (const file of ['017_crear_clientes.sql','018_metricas_productos.sql','019_registrar_ventas.sql','022_comprobantes_auditoria.sql','023_ubicacion_clientes.sql','024_ventas_inventario.sql','025_operacion_panel_avisos.sql'])
       await business.request().batch(fs.readFileSync(path.join(config.backend,'database/academic',file),'utf8'));
     // Capacidad exclusiva de CI para recorridos de top de productos con miles de unidades.
     // Una sola vez; nunca se aplica esta cantidad a Azure ni se reinician saldos al repetir bootstrap.
