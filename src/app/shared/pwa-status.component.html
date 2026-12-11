@@ -1,0 +1,66 @@
+<aside *ngIf="!online()" class="connection" role="status">
+  Sin conexión. Necesitas internet para guardar ventas y consultar datos actuales.
+  <a href="/offline.html">Qué puedo hacer</a>
+</aside>
+<section *ngIf="showInstall() && !installed()" class="install" aria-label="Instalar la aplicación">
+  <div class="install__bar">
+    <button
+      #installButton
+      class="install__button"
+      type="button"
+      (click)="install()"
+      [disabled]="prompting()"
+      [attr.aria-expanded]="helpOpen()"
+      aria-controls="install-instructions"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+      </svg>
+      {{ prompting() ? 'Abriendo instalación…' : 'Instalar Istmania' }}
+    </button>
+    <p>Tu asistente, a un toque de distancia.</p>
+    <button
+      *ngIf="installEvent()"
+      class="install__help"
+      type="button"
+      (click)="helpOpen.set(!helpOpen())"
+      [attr.aria-expanded]="helpOpen()"
+      aria-controls="install-instructions"
+    >
+      Cómo instalar
+    </button>
+  </div>
+  <div id="install-instructions" class="install__instructions" [hidden]="!helpOpen()">
+    <div class="instructions-heading">
+      <strong>Agregá Istmania a tu pantalla de inicio</strong>
+      <button
+        type="button"
+        class="install__close"
+        (click)="helpOpen.set(false); installButton.focus()"
+        aria-label="Cerrar instrucciones"
+      >
+        ×
+      </button>
+    </div>
+    <p *ngIf="installError()" role="alert">{{ installError() }}</p>
+    <ol>
+      <li>
+        <strong>Android</strong
+        ><span
+          >En Chrome, abrí el menú ⋮ y elegí Instalar aplicación o Agregar a pantalla
+          principal.</span
+        >
+      </li>
+      <li>
+        <strong>iPhone</strong
+        ><span
+          >En Safari, tocá Compartir y luego Agregar a inicio. Activá Abrir como app si
+          aparece.</span
+        >
+      </li>
+    </ol>
+    <p class="install__note">
+      En PC, usá el icono de instalación o el menú de tu navegador. La opción depende del navegador.
+    </p>
+  </div>
+</section>

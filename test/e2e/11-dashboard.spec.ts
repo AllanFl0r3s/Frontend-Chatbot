@@ -19,11 +19,16 @@ test('panel de administración filtra, exporta el resultado visible y protege lo
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Descargar CSV' }).click();
   expect((await download).suggestedFilename()).toBe('panel-S01-2026-11.csv');
-  await page.setViewportSize({ width: 390, height: 844 });
-  expect(
-    await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
-  ).toBeTruthy();
-  await page.screenshot({ path: 'test-results/panel-movil.png', fullPage: true });
+  for (const width of [1440, 768, 390, 320]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    ).toBeTruthy();
+    await page.getByRole('heading', { name: 'Así va el negocio' }).scrollIntoViewIfNeeded();
+    await page.evaluate(() => window.scrollTo(0, 0));
+    if (width === 1440 || width === 390)
+      await page.screenshot({ path: `test-results/panel-${width}.png`, fullPage: true });
+  }
   await logoutMenu(page);
   for (const account of ['ci.vendedor', 'ci.supervisor']) {
     await loginScreen(page, account);

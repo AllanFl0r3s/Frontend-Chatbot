@@ -1,10 +1,15 @@
 <app-platform-header subtitle="Panel de administración" />
 <main id="main-content" class="dashboard">
-  <span class="eyebrow">Administración</span>
-  <h1>Así va el negocio</h1>
-  <p>Ventas, avance de tus clientes y estado de los avisos.</p>
+  <header class="dashboard-hero">
+    <div>
+      <span class="eyebrow">Administración · Istmania</span>
+      <h1>Así va el negocio</h1>
+      <p>Una mirada a tus ventas, tus clientes y el avance de cada ruta.</p>
+    </div>
+    <span class="hero-badge">Resumen comercial</span>
+  </header>
   <p class="notice">Demostración académica: datos ficticios, sin validez comercial.</p>
-  <form (ngSubmit)="load()" class="filters">
+  <form (ngSubmit)="load()" class="filters" aria-label="Filtros del reporte">
     <label
       >Mes del reporte<input
         type="month"
@@ -27,7 +32,7 @@
   <p *ngIf="loading()" role="status">Consultando el panel…</p>
   <p *ngIf="error()" role="alert" class="error">{{ error() }}</p>
   <ng-container *ngIf="report() as data">
-    <p>
+    <p class="period">
       {{ routeLabel(data.route) }} · {{ data.from | date: 'dd/MM/yyyy' }} al
       {{ data.to | date: 'dd/MM/yyyy' }}
     </p>
@@ -46,7 +51,7 @@
         ><small>Historial comercial del mes</small>
       </article>
     </section>
-    <section class="panel">
+    <section class="panel panel--funnel">
       <h2>Del cliente al comprobante</h2>
       <p>
         Clientes actualmente asignados a las rutas del reporte. Las etapas de venta y comprobante
@@ -55,8 +60,9 @@
       <ol class="funnel">
         <li *ngFor="let step of data.funnel">
           <div>
-            <strong>{{ step.label }}</strong
-            ><span>{{ step.count | number }} · {{ percentage(step.count) }} %</span>
+            <strong>{{ step.label }}</strong><span
+              >{{ step.count | number }} · {{ percentage(step.count) }} %</span
+            >
           </div>
           <progress
             [value]="step.count"
@@ -67,11 +73,12 @@
       </ol>
       <div class="actions">
         <button type="button" (click)="download()" [disabled]="downloading()">
-          {{ downloading() ? 'Preparando…' : 'Descargar CSV' }}</button
-        ><a routerLink="/metrics">Ver métricas y PDF</a>
+          {{ downloading() ? 'Preparando…' : 'Descargar CSV' }}</button><a routerLink="/metrics"
+          >Ver métricas y PDF</a
+        >
       </div>
     </section>
-    <section class="panel">
+    <section class="panel panel--notifications">
       <h2>Avisos por correo</h2>
       <p>
         {{
@@ -87,7 +94,7 @@
       </ul>
       <p *ngIf="!data.notifications.states.length">No hay avisos registrados en este período.</p>
     </section>
-    <section class="panel">
+    <section class="panel panel--operation">
       <h2>Estado de operación</h2>
       <p *ngIf="!data.errors.length">No se registraron errores en los últimos 15 minutos.</p>
       <ul>
