@@ -1,0 +1,160 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', sans-serif;
+  color: #17394b;
+}
+.connection {
+  padding: 0.8rem 1rem;
+  background: #fff6da;
+  color: #684b13;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.connection a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+}
+.install {
+  padding: 1.25rem 1rem 0;
+  background: #eef3f7;
+}
+.install__bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+.install__bar p {
+  margin: 0;
+  color: #526a7b;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.install__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 50px;
+  padding: 0.8rem 1.65rem;
+  background: #08496c;
+  color: white;
+  border: 1px solid #08496c;
+  border-radius: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 16px #08496c20;
+  transition:
+    background 0.15s,
+    box-shadow 0.15s;
+}
+.install__button:hover:not(:disabled) {
+  background: #063954;
+  box-shadow: 0 8px 20px #08496c30;
+}
+.install__button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.install__button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.install__help {
+  min-height: 44px;
+  padding: 0.35rem 0.75rem;
+  border: 0;
+  background: transparent;
+  color: #08496c;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 0.85rem;
+}
+.install__instructions {
+  max-width: 620px;
+  margin: 1rem auto 0;
+  padding: 1.25rem;
+  background: white;
+  border: 1px solid #d5e1eb;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px #173c560a;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+.install__instructions[hidden] {
+  display: none;
+}
+.instructions-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  justify-content: space-between;
+}
+.install__close {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d5e1eb;
+  border-radius: 10px;
+  background: #f4f8fb;
+  color: #08496c;
+  font-size: 1.5rem;
+}
+.install__instructions ol {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.install__instructions li {
+  display: grid;
+  gap: 0.25rem;
+}
+.install__instructions li strong {
+  color: #08496c;
+}
+.install__instructions li span,
+.install__note {
+  color: #526a7b;
+}
+.install__note {
+  padding-top: 0.75rem;
+  border-top: 1px solid #e2eaf0;
+  font-size: 0.8rem;
+  margin-bottom: 0;
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #d72143;
+  outline-offset: 4px;
+}
+@media (max-width: 480px) {
+  .install {
+    padding: 1rem 1.25rem 0;
+  }
+  .install__button {
+    width: min(100%, 300px);
+  }
+  .install__instructions {
+    padding: 1rem;
+  }
+  .install__bar p {
+    font-size: 0.78rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install__button {
+    transition: none;
+  }
+}

@@ -74,6 +74,35 @@ test(
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto(base + '/login');
     await page.getByRole('heading', { name: 'Iniciar sesión' }).waitFor();
+    const install = page.getByRole('button', { name: 'Instalar Istmania', exact: true });
+    await install.click();
+    await page.getByText('Agregá Istmania a tu pantalla de inicio', { exact: true }).waitFor();
+    await page.getByRole('button', { name: 'Cerrar instrucciones' }).click();
+    for (const width of [320, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const box = await install.boundingBox();
+      assert.ok(box && Math.abs(box.x + box.width / 2 - width / 2) < 2);
+      assert.ok(box.height >= 44);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (width === 390 || width === 1440)
+        await page.screenshot({ path: `test-results/instalar-${width}.png`, fullPage: true });
+    }
+    // Contrato simulado del navegador: cancelar no debe declarar la app instalada.
+    await page.evaluate(() => {
+      window.__installPrompts = 0;
+      const event = new Event('beforeinstallprompt', { cancelable: true });
+      Object.assign(event, {
+        prompt: async () => {
+          window.__installPrompts++;
+        },
+        userChoice: Promise.resolve({ outcome: 'dismissed' }),
+      });
+      window.dispatchEvent(event);
+    });
+    await install.click();
+    assert.equal(await page.evaluate(() => window.__installPrompts), 1);
+    assert.equal(await install.isVisible(), true);
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => navigator.serviceWorker.register('/ngsw-worker.js'));
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
