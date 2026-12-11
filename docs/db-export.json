@@ -1,11 +1,11 @@
 {
-  "generado_at": "2026-12-10T22:21:33.4298257Z",
+  "generado_at": "2026-12-11T01:55:18.5496640Z",
   "motor": "sqlserver",
   "tablas": [
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
-      "filas": 17,
+      "filas": 19,
       "columnas": [
         {
           "nombre": "Id",
@@ -444,7 +444,7 @@
     {
       "nombre": "ErroresOperacion",
       "esquema": "academico",
-      "filas": 1,
+      "filas": 2,
       "columnas": [
         {
           "nombre": "Id",
@@ -1415,12 +1415,12 @@
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "4c32ee010c08d5335fb8fc655013988423966c4b",
+    "backendCommit": "268e77ca9c4060a28458008a735efd6b811f9cc4",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
     "serverControlUncommitted": false,
-    "backendWorktreeUncommitted": true,
+    "backendWorktreeUncommitted": false,
     "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f"
   }
 }

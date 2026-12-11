@@ -1,11 +1,11 @@
 {
-  "generado_at": "2026-12-10T22:21:33.4298257Z",
+  "generado_at": "2026-12-11T01:55:18.5496640Z",
   "motor": "sqlserver",
   "tablas": [
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
-      "filas": 17,
+      "filas": 19,
       "columnas": [
         {
           "nombre": "Id",
@@ -444,7 +444,7 @@
     {
       "nombre": "ErroresOperacion",
       "esquema": "academico",
-      "filas": 1,
+      "filas": 2,
       "columnas": [
         {
           "nombre": "Id",
@@ -1413,17 +1413,17 @@
   "verificacion_repositorio": "https://github.com/AllanFl0r3s/ChatbotBackendLocal",
   "verificacion_origen": "src/route-access/route-access.service.ts",
   "formatVersion": 1,
-  "generatedAt": "2026-12-10T22:21:33.4420883Z",
+  "generatedAt": "2026-12-11T01:55:18.5524295Z",
   "engine": "SQL Server",
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "4c32ee010c08d5335fb8fc655013988423966c4b",
+    "backendCommit": "268e77ca9c4060a28458008a735efd6b811f9cc4",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
     "serverControlUncommitted": false,
-    "backendWorktreeUncommitted": true,
+    "backendWorktreeUncommitted": false,
     "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f"
   },
   "databases": [
@@ -1555,7 +1555,7 @@
         "IX_MENSAJES_Sesion",
         "PK__TBL_MENS__0071968E2F6601FE"
       ],
-      "approximateRowCount": 1660
+      "approximateRowCount": 1764
     },
     {
       "database": "CHATBOT",
@@ -1874,7 +1874,7 @@
         "IX_SESIONES_UsuarioCanal",
         "PK__TBL_SESI__4D1F3E2A3DD60006"
       ],
-      "approximateRowCount": 456
+      "approximateRowCount": 505
     },
     {
       "database": "CHATBOT",
@@ -2190,7 +2190,7 @@
         "IX_AuditoriaComercial_Fecha",
         "PK__Auditori__3214EC07FFDB82F8"
       ],
-      "approximateRowCount": 17
+      "approximateRowCount": 19
     },
     {
       "database": "DW_ISTMA",
@@ -3131,7 +3131,7 @@
         "PK__ErroresO__3214EC0726D7D0CD",
         "UQ_ErroresOperacion"
       ],
-      "approximateRowCount": 1
+      "approximateRowCount": 2
     },
     {
       "database": "DW_ISTMA",
