@@ -1,0 +1,19 @@
+{
+  "reportDate": "2026-12-13",
+  "environment": "Producción académica, datos ficticios",
+  "source": "Confirmación del responsable en el chat; no nueva ejecución del agente",
+  "application": "https://frontend-chatbot-alpha-six.vercel.app",
+  "flows": [
+    {"name":"Crear cliente","status":"reported-passed"},
+    {"name":"Registrar venta","status":"reported-passed"},
+    {"name":"Consultar métricas y descargar PDF","status":"reported-passed"},
+    {"name":"Adjuntar y recuperar comprobante","status":"reported-passed"},
+    {"name":"Administrar usuarios","status":"reported-passed"},
+    {"name":"Consultar auditoría","status":"reported-passed","confirmation":"Funciona y muestra las operaciones realizadas esta semana"}
+  ],
+  "limitations": [
+    "No se aportó en esta confirmación una captura nueva por cada flujo ni identificadores de todos los registros.",
+    "La confirmación de estos seis recorridos no demuestra por sí sola todos los rechazos de acceso entre roles y rutas.",
+    "Las pruebas automáticas y sus ejecuciones de CI se documentan por separado."
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "verifiedAtUTC": "2026-12-13T22:25:51Z",
+  "scope": "Azure SQL, réplica académica con datos ficticios",
+  "status": "passed-cleanup-reported-by-owner",
+  "cleanupConfirmation": "El responsable confirmó en el chat el 13/12/2026 que eliminó ambas copias temporales. No se volvió a inspeccionar el portal después del borrado.",
+  "server": "sql-chatbot-allanflores-2026",
+  "resourceGroup": "rg-chatbot-academico",
+  "restorePointUTC": "2026-12-13T18:35:00Z",
+  "databases": [
+    {
+      "source": "CHATBOT",
+      "target": "CHATBOT_RESTORE_20261213",
+      "creation": "Iniciada por el responsable en Azure Portal",
+      "deployment": "Se completó la implementación",
+      "databaseStatus": "Online",
+      "tier": "Básico",
+      "estimatedMonthlyUSD": 5.93,
+      "tablesCompared": true,
+      "integrityChecked": true,
+      "integrityCommand": "DBCC CHECKDB WITH NO_INFOMSGS",
+      "queryOutcome": "Consulta ejecutada correctamente; sin errores mostrados",
+      "tableCounts": {
+        "dbo.TBL_MENSAJES": 479,
+        "dbo.TBL_PERFIL": 1,
+        "dbo.TBL_ROLES": 3,
+        "dbo.TBL_SESIONES": 122,
+        "dbo.TBL_USUARIOS": 8
+      },
+      "sourceTableCounts": {
+        "dbo.TBL_MENSAJES": 479,
+        "dbo.TBL_PERFIL": 1,
+        "dbo.TBL_ROLES": 3,
+        "dbo.TBL_SESIONES": 122,
+        "dbo.TBL_USUARIOS": 8
+      },
+      "tableCountsMatch": true,
+      "queryEditor": "Conectado por el responsable; consultas de solo lectura ejecutadas en la copia",
+      "cleanup": "deleted-reported-by-owner"
+    },
+    {
+      "source": "DW_ISTMA",
+      "target": "DW_ISTMA_RESTORE_20261213",
+      "deployment": "Se completó la implementación; iniciada por el responsable",
+      "restoreForm": "Preparado para 2026-12-13 18:35 UTC, plan Básico 2 GB, 5.93 USD/mes; pendiente de aprobación de Crear",
+      "tablesCompared": true,
+      "receiptHashCompared": true,
+      "integrityChecked": true,
+      "integrityCommand": "DBCC CHECKDB WITH NO_INFOMSGS",
+      "integrityOutcome": "Consulta ejecutada correctamente; sin errores mostrados",
+      "deploymentStartLocal": "2026-12-13 16:17:13 America/Tegucigalpa",
+      "countDifferences": 0,
+      "receiptSHA256Match": true,
+      "sourceReport": {
+        "database": "DW_ISTMA",
+        "tables": 30,
+        "relations": 35,
+        "counts": [
+          {
+            "Tabla": "academico.AuditoriaComercial",
+            "Filas": 19
+          },
+          {
+            "Tabla": "academico.Bodegas",
+            "Filas": 2
+          },
+          {
+            "Tabla": "academico.CarteraDocumentos",
+            "Filas": 100
+          },
+          {
+            "Tabla": "academico.Categorias",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.ClienteAlta",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.ClienteRuta",
+            "Filas": 64
+          },
+          {
+            "Tabla": "academico.Clientes",
+            "Filas": 55
+          },
+          {
+            "Tabla": "academico.ComprobantesVenta",
+            "Filas": 7
+          },
+          {
+            "Tabla": "academico.ConfiguracionInventarioVenta",
+            "Filas": 1
+          },
+          {
+            "Tabla": "academico.ErroresOperacion",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.Existencias",
+            "Filas": 12
+          },
+          {
+            "Tabla": "academico.NotasCredito",
+            "Filas": 13
+          },
+          {
+            "Tabla": "academico.NotificacionesVenta",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.PedidoDetalle",
+            "Filas": 303
+          },
+          {
+            "Tabla": "academico.Pedidos",
+            "Filas": 52
+          },
+          {
+            "Tabla": "academico.Productos",
+            "Filas": 6
+          },
+          {
+            "Tabla": "academico.Promociones",
+            "Filas": 6
+          },
+          {
+            "Tabla": "academico.Proyecciones",
+            "Filas": 67
+          },
+          {
+            "Tabla": "academico.PushAvisos",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.PushDispositivos",
+            "Filas": 1
+          },
+          {
+            "Tabla": "academico.Rutas",
+            "Filas": 10
+          },
+          {
+            "Tabla": "academico.RutaTerritorio",
+            "Filas": 10
+          },
+          {
+            "Tabla": "academico.VendedorClientes",
+            "Filas": 53
+          },
+          {
+            "Tabla": "academico.Vendedores",
+            "Filas": 10
+          },
+          {
+            "Tabla": "academico.VentaInventario",
+            "Filas": 4
+          },
+          {
+            "Tabla": "academico.VentaRegistro",
+            "Filas": 11
+          },
+          {
+            "Tabla": "academico.Ventas",
+            "Filas": 329
+          },
+          {
+            "Tabla": "academico.Visitas",
+            "Filas": 68
+          },
+          {
+            "Tabla": "dbo.__AcademicMigrations",
+            "Filas": 21
+          },
+          {
+            "Tabla": "dbo.__AcademicSeeds",
+            "Filas": 1
+          }
+        ],
+        "receipt": {
+          "VentaId": 620,
+          "bytes": 170607,
+          "sha256": "2EB4C512A3B1DAD5758B97A0C24527726ACC26BD671BF38F7419AFD2992C7BB6"
+        }
+      },
+      "tier": "Básico",
+      "restoredReport": {
+        "database": "DW_ISTMA_RESTORE_20261213",
+        "tables": 30,
+        "relations": 35,
+        "counts": [
+          {
+            "Tabla": "academico.AuditoriaComercial",
+            "Filas": 19
+          },
+          {
+            "Tabla": "academico.Bodegas",
+            "Filas": 2
+          },
+          {
+            "Tabla": "academico.CarteraDocumentos",
+            "Filas": 100
+          },
+          {
+            "Tabla": "academico.Categorias",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.ClienteAlta",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.ClienteRuta",
+            "Filas": 64
+          },
+          {
+            "Tabla": "academico.Clientes",
+            "Filas": 55
+          },
+          {
+            "Tabla": "academico.ComprobantesVenta",
+            "Filas": 7
+          },
+          {
+            "Tabla": "academico.ConfiguracionInventarioVenta",
+            "Filas": 1
+          },
+          {
+            "Tabla": "academico.ErroresOperacion",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.Existencias",
+            "Filas": 12
+          },
+          {
+            "Tabla": "academico.NotasCredito",
+            "Filas": 13
+          },
+          {
+            "Tabla": "academico.NotificacionesVenta",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.PedidoDetalle",
+            "Filas": 303
+          },
+          {
+            "Tabla": "academico.Pedidos",
+            "Filas": 52
+          },
+          {
+            "Tabla": "academico.Productos",
+            "Filas": 6
+          },
+          {
+            "Tabla": "academico.Promociones",
+            "Filas": 6
+          },
+          {
+            "Tabla": "academico.Proyecciones",
+            "Filas": 67
+          },
+          {
+            "Tabla": "academico.PushAvisos",
+            "Filas": 3
+          },
+          {
+            "Tabla": "academico.PushDispositivos",
+            "Filas": 1
+          },
+          {
+            "Tabla": "academico.Rutas",
+            "Filas": 10
+          },
+          {
+            "Tabla": "academico.RutaTerritorio",
+            "Filas": 10
+          },
+          {
+            "Tabla": "academico.VendedorClientes",
+            "Filas": 53
+          },
+          {
+            "Tabla": "academico.Vendedores",
+            "Filas": 10
+          },
+          {
+            "Tabla": "academico.VentaInventario",
+            "Filas": 4
+          },
+          {
+            "Tabla": "academico.VentaRegistro",
+            "Filas": 11
+          },
+          {
+            "Tabla": "academico.Ventas",
+            "Filas": 329
+          },
+          {
+            "Tabla": "academico.Visitas",
+            "Filas": 68
+          },
+          {
+            "Tabla": "dbo.__AcademicMigrations",
+            "Filas": 21
+          },
+          {
+            "Tabla": "dbo.__AcademicSeeds",
+            "Filas": 1
+          }
+        ],
+        "receipt": {
+          "VentaId": 620,
+          "bytes": 170607,
+          "sha256": "2EB4C512A3B1DAD5758B97A0C24527726ACC26BD671BF38F7419AFD2992C7BB6"
+        }
+      },
+      "cleanup": "deleted-reported-by-owner",
+      "receiptBytesMatch": true,
+      "databaseStatus": "Online",
+      "estimatedMonthlyUSD": 5.93
+    }
+  ],
+  "verificationScript": "scripts/week9/azure-restore-verify.sql",
+  "applicationConnectionChanged": false,
+  "limitations": [
+    "Ambas bases restauradas fueron verificadas; las conexiones de Istmania permanecieron en las bases originales.",
+    "La eliminación de las copias fue confirmada por el responsable; no se verificó la facturación final de Azure.",
+    "No se atribuye una duración exacta a la restauración: el portal fue revisado después de terminar."
+  ],
+  "verificationReportScript": "scripts/week9/azure-restore-report.sql",
+  "automaticVerification": "Comparación de ambos informes CSV exportados desde Azure Portal: 0 diferencias de conteos; mismo VentaId, tamaño y SHA256 del comprobante.",
+  "receiptLimitation": "Se comprobó un comprobante por su contenido binario mediante SHA256 y tamaño; no se inspeccionaron visualmente las siete imágenes."
+}

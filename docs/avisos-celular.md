@@ -1,6 +1,6 @@
 # Avisos del celular y corrección de métricas
 
-Avance del 12/12/2026. Preparado en código y probado en bases CI aisladas. Falta publicar, configurar Render y comprobar una notificación recibida en el Android del responsable.
+Actualizado el 13/12/2026. Backend y frontend publicados; claves VAPID configuradas en Render. El responsable confirmó la recepción de la prueba y de una venta nueva en Istmania instalada en su Android, y guardó capturas. iPhone no probado.
 
 ## Error de pulperías
 
@@ -36,6 +36,6 @@ La aplicación debe estar publicada por HTTPS y su service worker activo; el ser
 
 El enunciado pide probar en un teléfono real. El responsable cuenta con Android; iPhone se documenta como no probado por falta de dispositivo. Se conserva el icono y la guía para iOS. No se bloquea el release por no disponer de ambos sistemas.
 
-Se puede acreditar la notificación con el push recibido al registrar una venta, o con el correo ya implementado, pero no con una simulación de tests. Las pruebas locales usan un transporte simulado y no han enviado notificaciones reales a ningún teléfono. Faltan esa comprobación física y las demás evidencias de operación indicadas en `operacion.md`.
+Se puede acreditar la notificación con el push recibido al registrar una venta, o con el correo ya implementado, pero no con una simulación de tests. Las pruebas automáticas usan un transporte simulado. La recepción física de Web Push fue confirmada por el responsable el 13/12/2026 en su Android con la PWA instalada: primero Enviar prueba y después una venta nueva. Las capturas las conserva el responsable; no se han incorporado al repositorio ni se documenta su modelo o versión del sistema sin verificarlos. El correo con Brevo sigue sin recepción real acreditada. Quedan las demás evidencias de operación indicadas en `operacion.md`.
 
 Referencias: [SwPush de Angular](https://angular.dev/api/service-worker/SwPush), [notificaciones del service worker](https://angular.dev/ecosystem/service-workers/push-notifications), [biblioteca Web Push](https://github.com/web-push-libs/web-push).

@@ -1,0 +1,153 @@
+{
+  "recordedAtUTC": "2026-12-13T18:08:13.933Z",
+  "environment": "Producción académica; datos ficticios",
+  "schedule": "Cada 5 minutos según cron de GitHub; puede retrasarse",
+  "secretConfigured": [
+    "GitHub Actions MONITOR_KEY",
+    "Render MONITOR_KEY"
+  ],
+  "secretValuesIncluded": false,
+  "productionRuns": [
+    {
+      "id": 49144125740,
+      "url": "https://github.com/AllanFl0r3s/Frontend-Chatbot/actions/runs/49144125740",
+      "sha": "ee5e926fafdec37aed3715213e37df240f595cea",
+      "event": "workflow_dispatch",
+      "conclusion": "failure",
+      "result": {
+        "dateUTC": "2026-12-13T18:01:42.106Z",
+        "ok": false,
+        "login": {
+          "ok": true,
+          "status": 200,
+          "milliseconds": 308
+        },
+        "health": {
+          "ok": true,
+          "status": 200,
+          "milliseconds": 79
+        },
+        "monitorConfigured": true,
+        "monitorOk": true,
+        "groups": [
+          {
+            "source": "api",
+            "route": "other",
+            "count": "1"
+          }
+        ]
+      }
+    },
+    {
+      "id": 49144753448,
+      "url": "https://github.com/AllanFl0r3s/Frontend-Chatbot/actions/runs/49144753448",
+      "sha": "ee5e926fafdec37aed3715213e37df240f595cea",
+      "event": "workflow_dispatch",
+      "conclusion": "success",
+      "result": {
+        "dateUTC": "2026-12-13T18:07:30.117Z",
+        "ok": true,
+        "login": {
+          "ok": true,
+          "status": 200,
+          "milliseconds": 344
+        },
+        "health": {
+          "ok": true,
+          "status": 200,
+          "milliseconds": 84
+        },
+        "monitorConfigured": true,
+        "monitorOk": true,
+        "groups": []
+      }
+    }
+  ],
+  "alerts": [
+    {
+      "number": 43,
+      "title": "[Operación] Revisar disponibilidad o errores",
+      "url": "https://github.com/AllanFl0r3s/Frontend-Chatbot/issues/43",
+      "state": "closed",
+      "author": "github-actions[bot]",
+      "createdAt": "2026-12-11T18:00:15Z",
+      "closedAt": "2026-12-13T18:07:30Z",
+      "closedBy": "github-actions[bot]"
+    },
+    {
+      "number": 45,
+      "title": "[Operación] Prueba controlada del monitor",
+      "url": "https://github.com/AllanFl0r3s/Frontend-Chatbot/issues/45",
+      "state": "closed",
+      "author": "AllanFl0r3s",
+      "createdAt": "2026-12-13T18:01:29Z",
+      "closedAt": "2026-12-13T18:07:10Z",
+      "closedBy": "AllanFl0r3s"
+    },
+    {
+      "number": 46,
+      "title": "[Operación] Prueba controlada del monitor",
+      "url": "https://github.com/AllanFl0r3s/Frontend-Chatbot/issues/46",
+      "state": "closed",
+      "author": "AllanFl0r3s",
+      "createdAt": "2026-12-13T18:01:47Z",
+      "closedAt": "2026-12-13T18:02:34Z",
+      "closedBy": "AllanFl0r3s"
+    }
+  ],
+  "controlledTest": {
+    "script": "scripts/week9/monitor.cjs",
+    "method": "Copia aislada, mismo circuito GitHub Issues, resultado fallido forzado sin interrumpir la aplicación. Después ejecución sin fallo forzado.",
+    "failure": {
+      "dateUTC": "2026-12-13T18:01:58.660Z",
+      "controlledTest": true,
+      "simulatedFailure": true,
+      "ok": false,
+      "login": {
+        "ok": true,
+        "status": 200,
+        "milliseconds": 196
+      },
+      "health": {
+        "ok": true,
+        "status": 200,
+        "milliseconds": 157
+      },
+      "monitorConfigured": true,
+      "monitorOk": true,
+      "groups": [
+        {
+          "source": "api",
+          "route": "other",
+          "count": "1"
+        }
+      ]
+    },
+    "recovery": {
+      "dateUTC": "2026-12-13T18:06:55.806Z",
+      "controlledTest": true,
+      "simulatedFailure": false,
+      "ok": true,
+      "login": {
+        "ok": true,
+        "status": 200,
+        "milliseconds": 356
+      },
+      "health": {
+        "ok": true,
+        "status": 200,
+        "milliseconds": 139
+      },
+      "monitorConfigured": true,
+      "monitorOk": true,
+      "groups": []
+    },
+    "duplicateIssue46": "Abierta manualmente durante la revisión de una respuesta tardía de GitHub y cerrada como duplicada. La prueba automática es #45."
+  },
+  "limitations": [
+    "No se confirmó recepción de correo de GitHub.",
+    "Health comprueba el proceso; no sustituye los seis recorridos ni verifica todas las dependencias.",
+    "Render gratuito puede suspenderse y superar el timeout del monitor.",
+    "Los contadores agrupan el día; se alertan grupos con última actividad dentro de 15 minutos."
+  ]
+}

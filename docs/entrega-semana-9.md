@@ -44,7 +44,15 @@ Abrir el mismo dominio en Safari → Compartir → Agregar a inicio (activar Abr
 
 Actualización 12/12/2026: el responsable pudo probar Android y no consiguió iPhone. La entrega pide un teléfono real: completar la evidencia de Android antes de marcar `phones_verified`. La prueba física de iPhone se declara pendiente.
 
+Actualización 13/12/2026: el responsable confirmó Web Push en Android con Istmania instalada, tanto al enviar la prueba como al registrar una venta nueva, y conserva las capturas. Render ya tiene las claves VAPID y el backend actualizado. Esta comprobación acredita la recepción en Android; no acredita una prueba de iPhone ni un envío real de Brevo.
+
+Monitoreo comprobado el 13/12/2026: `MONITOR_KEY` configurada en Render y GitHub, ejecución de Actions en verde y cierre automático de la alerta real tras la recuperación. Prueba aislada de apertura/cierre de incidencia también completada. Enlaces, resultados y límites en `docs/operacion.md` y `docs/evidencias/semana-9/monitoreo-produccion-2026-12-13.json`.
+
+Restauración real en Azure comprobada el 13/12/2026: copias separadas de CHATBOT y DW_ISTMA, integridad sin errores, conteos iguales a los originales y comprobante 620 con mismo tamaño y SHA-256. Evidencia y CSV en `docs/evidencias/semana-9/restauracion-azure-2026-12-13.json` y archivos asociados. El responsable confirmó la eliminación de ambas copias temporales el 13/12/2026. Se registraron mediciones de la versión actual en Android; no acreditan mejora antes/después. Falta el repaso final de los seis recorridos/roles y los requisitos del release.
+
 ## Datos para la plataforma
+
+Repaso confirmado por el responsable el 13/12/2026: los cinco primeros recorridos ya estaban probados y la auditoría muestra las operaciones de esta semana. Se registran los seis como aprobados por confirmación del responsable, sin presentarlos como una nueva ejecución del agente. Evidencia: `docs/evidencias/semana-9/recorridos-produccion-2026-12-13.json`. Esto no acredita por sí solo los rechazos de acceso entre los tres roles o rutas; revisar esa matriz y los requisitos del release antes de publicarlo.
 
 Inicio: `https://frontend-chatbot-alpha-six.vercel.app/`.
 Login: `https://frontend-chatbot-alpha-six.vercel.app/login`.
