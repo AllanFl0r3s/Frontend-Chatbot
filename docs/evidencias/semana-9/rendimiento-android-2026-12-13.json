@@ -1,0 +1,23 @@
+{
+  "reportDate": "2026-12-13",
+  "timezone": "America/Tegucigalpa",
+  "source": "Mediciones manuales reportadas por el responsable en el chat; no medición automática del agente",
+  "device": "Samsung Galaxy S21 Ultra",
+  "androidVersion": null,
+  "browserOrInstalledApp": "Istmania instalada (PWA), confirmado por el responsable",
+  "method": "Cronómetro manual propuesto por el responsable",
+  "measurements": [
+    {"network":"Wi-Fi","entryThroughMenuSeconds":15,"storesMetricsSeconds":3,"bestSellingProductsMetricsSeconds":3},
+    {"network":"Datos móviles","entryThroughMenuSeconds":14,"storesMetricsSeconds":3,"bestSellingProductsMetricsSeconds":3}
+  ],
+  "entryEndpointAsReported": "Para que muestre hasta el menú y todo",
+  "includesCredentialEntry": false,
+  "repetitions": "No desglosadas por el responsable; no se calculó promedio",
+  "limitations": [
+    "El ingreso hasta el menú no equivale al tiempo hasta que aparece el formulario de login.",
+    "El responsable confirmó que midió solo espera de carga, sin escribir credenciales, desde Istmania instalada.",
+    "No se registraron condiciones de caché, velocidad de red ni estado de arranque de Render.",
+    "Estos resultados describen la versión actual; no prueban una mejora antes/después en el teléfono.",
+    "No sustituyen la verificación automática del curso que pide respuesta web inferior a cuatro segundos."
+  ]
+}
