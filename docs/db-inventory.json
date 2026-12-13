@@ -1,11 +1,11 @@
 {
-  "generado_at": "2026-12-13T02:51:26.9968168Z",
+  "generado_at": "2026-12-13T03:46:26.9355670Z",
   "motor": "sqlserver",
   "tablas": [
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
-      "filas": 19,
+      "filas": 21,
       "columnas": [
         {
           "nombre": "Id",
@@ -444,7 +444,7 @@
     {
       "nombre": "ErroresOperacion",
       "esquema": "academico",
-      "filas": 2,
+      "filas": 4,
       "columnas": [
         {
           "nombre": "Id",
@@ -1594,17 +1594,17 @@
   "verificacion_repositorio": "https://github.com/AllanFl0r3s/ChatbotBackendLocal",
   "verificacion_origen": "src/route-access/route-access.service.ts",
   "formatVersion": 1,
-  "generatedAt": "2026-12-13T02:51:27.0073591Z",
+  "generatedAt": "2026-12-13T03:46:26.9383247Z",
   "engine": "SQL Server",
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "a815565cb313a5a0f6524162672478a41c53ea22",
+    "backendCommit": "e8fa65e2828d451b3427de628108b4e4536e0f27",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
     "serverControlUncommitted": false,
-    "backendWorktreeUncommitted": true,
+    "backendWorktreeUncommitted": false,
     "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f"
   },
   "databases": [
@@ -2055,7 +2055,7 @@
         "IX_SESIONES_UsuarioCanal",
         "PK__TBL_SESI__4D1F3E2A3DD60006"
       ],
-      "approximateRowCount": 521
+      "approximateRowCount": 538
     },
     {
       "database": "CHATBOT",
@@ -2371,7 +2371,7 @@
         "IX_AuditoriaComercial_Fecha",
         "PK__Auditori__3214EC07FFDB82F8"
       ],
-      "approximateRowCount": 19
+      "approximateRowCount": 21
     },
     {
       "database": "DW_ISTMA",
@@ -3312,7 +3312,7 @@
         "PK__ErroresO__3214EC0726D7D0CD",
         "UQ_ErroresOperacion"
       ],
-      "approximateRowCount": 2
+      "approximateRowCount": 4
     },
     {
       "database": "DW_ISTMA",
