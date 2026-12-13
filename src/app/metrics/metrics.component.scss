@@ -48,3 +48,8 @@ td:nth-child(3) { min-width: 200px; max-width: 360px; overflow-wrap: anywhere; }
 
 .client-zone { display: block; color: #526a7b; margin-top: .35rem; font-size: .8rem; }
 td a { color: #08496c; text-underline-offset: 3px; white-space: nowrap; }
+.client-cards{display:none}
+@media(max-width:700px){
+ .metric-views{display:grid;grid-template-columns:1fr;width:100%}.metric-views .pdf-download{margin-left:0}.filters>button{width:100%}
+ .ranking--clients .table-scroll{display:none}.client-cards{display:grid;gap:1rem;list-style:none;padding:1rem;margin:0}.client-cards>li{min-width:0;padding:1rem;border:1px solid #d6e2eb;border-radius:12px;background:#fbfdff}.client-card-heading{display:flex;gap:.7rem;align-items:flex-start}.client-position{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;background:#08496c;color:white;border-radius:8px;font-size:.85rem}.client-card-heading h3{font-size:1rem;margin:.25rem 0;overflow-wrap:anywhere}.client-card-heading small,.client-card-heading p{font-size:.8rem;color:#526a7b;margin:0}.client-cards dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:1.25rem 0}.client-cards dl>div{min-width:0}.client-cards dt{font-size:.75rem;color:#526a7b;line-height:1.5}.client-cards dd{margin:.25rem 0 0;color:#08496c;font-weight:600;overflow-wrap:anywhere}.client-cards a{display:flex;justify-content:center;min-height:44px;margin-top:.75rem;font-size:.85rem}
+}

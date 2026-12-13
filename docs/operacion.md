@@ -14,7 +14,7 @@ Medición reproducible: build cloud local, Chromium móvil emulado 390 × 844, c
 | Desbordamiento horizontal | No | No |
 | Fotografía principal | 1,975,939 bytes PNG | 60,124 bytes WebP |
 
-La transferencia bajó aproximadamente 80.5 %. El tiempo local es orientativo, varía entre ejecuciones y no demuestra una mejora de velocidad en un teléfono real. Se conservan los JSON antes/después en `docs/evidencias/semana-9/`. Falta medir el mismo recorrido en Android y iPhone reales, con la misma red y anotando modelo, navegador, fecha y resultado. No se declara esa prueba como hecha.
+La transferencia bajó aproximadamente 80.5 %. El tiempo local es orientativo, varía entre ejecuciones y no demuestra una mejora de velocidad en un teléfono real. Se conservan los JSON antes/después en `docs/evidencias/semana-9/`. Falta medir el mismo recorrido en Android real, con la misma red y anotando modelo, navegador, fecha y resultado. iPhone queda pendiente por falta de dispositivo. No se declara esa prueba como hecha.
 
 ## Los cuatro pilares
 
@@ -57,3 +57,7 @@ Sin red se abre el shell y hay una página útil `/offline.html`; guardar ventas
 
 Referencias: [service worker Angular](https://angular.dev/ecosystem/service-workers/config), [API transaccional de Brevo](https://developers.brevo.com/reference/send-transac-email).
 
+
+## Push del celular
+
+El 12/12/2026 se preparó Web Push como alternativa al correo para la notificación de una venta. Configuración, límites, permisos, pruebas y pasos de producción en [avisos-celular.md](avisos-celular.md). La generación de claves local no habilita envíos en Render. Antes de acreditar la notificación se debe recibir una de verdad en el Android del responsable. La falta de iPhone se documenta; el enunciado pide un teléfono real.

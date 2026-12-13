@@ -1,9 +1,9 @@
-# Modelo físico comprobado · 10 de diciembre de 2026
+# Modelo físico comprobado · 12 de diciembre de 2026
 
-Actualización de formato: el inventario completo tiene 33 tablas/35 FK
+Actualización de formato: el inventario completo tiene 35 tablas/37 FK
 y esta en [db-inventory.json](db-inventory.json). El export del curso en
 [db-export.json](db-export.json) excluye acceso/chat e infraestructura:
-**26 tablas del negocio y 33 relaciones**, con cantidades reales de filas/índices.
+**28 tablas del negocio y 35 relaciones**, con cantidades reales de filas/índices.
 Estas son las cifras para Fase 0. Ver [formato comprobado](formato-export-modulo-3.md).
 
 Export de SQL Server: **29 tablas, 22 comerciales y 31 relaciones FK**. Las otras tablas son cinco de acceso/chat y dos registros de migraciones/semillas. Los metadatos proceden de las bases locales aisladas CHATBOT_WEEK7_CI y DW_ISTMA_WEEK7_CI, creadas con las migraciones reales del backend. No se afirma haber inspeccionado directamente Azure. No incluye filas, hashes de contrasenas ni imagenes.
@@ -927,3 +927,7 @@ erDiagram
 ```
 
 `NotificacionesVenta.VentaId` es único y tiene FK sin cascada: no se puede borrar una venta con su trabajo pendiente. El trigger inserta un trabajo por nueva `VentaRegistro`; usuario identifica la cuenta del vendedor en CHATBOT y no tiene FK entre bases. CHECK restringe estados e intentos de 0 a 5. El worker reserva filas y solo finaliza con su token de reserva. `ErroresOperacion` tiene UNIQUE sobre día UTC, origen y ruta, con CHECK de origen/ruta y cantidad positiva; no almacena mensajes libres. No tiene FK porque cuenta fallos de infraestructura, incluso sin usuario. El inventario real de tablas y restricciones se regenera en `db-export.json`/`db-inventory.json`; su origen CI y el estado del código sin commit quedan explícitos.
+
+## Suscripciones y entregas al celular · 12/12/2026
+
+La migración 026 agrega `academico.PushDispositivos` (UUID PK, hash de endpoint UNIQUE, usuario/sesión, vencimiento, huella de credencial, claves públicas del navegador y estado) y `academico.PushAvisos` (UUID PK, FK a dispositivo y FK opcional a venta, tipo, estado, intentos, próxima ejecución y reserva). El índice filtrado UNIQUE sobre venta/dispositivo impide duplicar un aviso por reintento de la misma venta. Los CHECK restringen tipo, estado e intentos; no hay cascadas de borrado de ventas. Las referencias a usuario y sesión se validan en el servidor contra CHATBOT, sin FK entre bases. Cambiar de cuenta en un mismo dispositivo elimina los trabajos de la cuenta anterior antes de reasignar esa suscripción. No se otorga acceso directo a estas tablas al cliente: el backend ejecuta procedimientos con parámetros. El export incluye solo metadatos y cantidades de filas, sin endpoints ni claves individuales.

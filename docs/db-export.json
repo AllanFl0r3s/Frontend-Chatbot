@@ -1,5 +1,5 @@
 {
-  "generado_at": "2026-12-11T01:55:18.5496640Z",
+  "generado_at": "2026-12-13T02:51:26.9968168Z",
   "motor": "sqlserver",
   "tablas": [
     {
@@ -985,6 +985,187 @@
       "politicas_rls": []
     },
     {
+      "nombre": "PushAvisos",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "uniqueidentifier",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "DispositivoId",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Mes",
+          "tipo": "char",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Tipo",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Intentos",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "SiguienteIntento",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Lease",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "LeaseHasta",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "UltimoCodigo",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_PushAvisos_Cola",
+        "PK__PushAvis__3214EC07549FC39F",
+        "UQ_PushAvisos_Venta"
+      ],
+      "relaciones": [
+        {
+          "columna": "DispositivoId",
+          "referencia": "PushDispositivos.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "PushDispositivos",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "uniqueidentifier",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Sesion",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Expira",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Credencial",
+          "tipo": "char",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Endpoint",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "EndpointHash",
+          "tipo": "binary",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "P256dh",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Auth",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activo",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_PushDispositivos_Usuario",
+        "PK__PushDisp__3214EC07CEA031B0",
+        "UQ__PushDisp__36D304CFF1A8965E"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
       "nombre": "Rutas",
       "esquema": "academico",
       "filas": 10,
@@ -1415,12 +1596,12 @@
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "268e77ca9c4060a28458008a735efd6b811f9cc4",
+    "backendCommit": "a815565cb313a5a0f6524162672478a41c53ea22",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
     "serverControlUncommitted": false,
-    "backendWorktreeUncommitted": false,
+    "backendWorktreeUncommitted": true,
     "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f"
   }
 }

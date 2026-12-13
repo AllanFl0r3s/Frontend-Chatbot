@@ -25,6 +25,16 @@ describe('Filtros y estados de las métricas',()=>{
   afterEach(()=>{metrics.ngOnDestroy();http.verify();TestBed.resetTestingModule();});
   const request=()=>http.expectOne(req=>req.url.endsWith('/metrics/purchases'));
 
+  it('deja de cargar y permite reintentar si el reporte no responde',()=>{
+    jasmine.clock().install();
+    try{
+      metrics.load();const pending=request();expect(metrics.loading()).toBeTrue();
+      jasmine.clock().tick(20001);
+      expect(pending.cancelled).toBeTrue();expect(metrics.loading()).toBeFalse();expect(metrics.error()).toContain('tardando');
+      metrics.load();request().flush(ranking);expect(metrics.data()?.rows[0].code).toBe('CLI-038');expect(metrics.error()).toBe('');
+    }finally{jasmine.clock().uninstall();}
+  });
+
   it('abre el mes y el ranking de productos al volver de una venta',()=>{
     route.snapshot.queryParamMap=convertToParamMap({view:'products',month:'2026-11'});
     metrics.ngOnInit();const pending=http.expectOne(req=>req.url.endsWith('/metrics/products'));

@@ -28,8 +28,8 @@ Accesibilidad comprobada automáticamente: etiquetas de filtros, controles por r
 2. Backend: revisar cambios, commit, push, PR, checks verdes, merge y esperar Live en Render. Commit sugerido: `feat: agregar panel de ventas y avisos por correo`.
 3. Copiar el SHA completo de ese commit en `scripts/ci/backend-ref`. Regenerar `scripts/export-db-schema.ps1 -BackendDirectory <ruta>` después del commit del backend; verificar `backendWorktreeUncommitted=false`. No publicar este frontend con el SHA anterior: faltaría la migración 025 en CI.
 4. Frontend: commit sugerido `feat: preparar app instalable y panel de administración`, push, PR, todos los checks verdes, merge y esperar Ready en Vercel.
-5. Configurar correo y MONITOR_KEY según `docs/operacion.md`; ejecutar monitor y verificar recepción de un aviso con una cuenta propia.
-6. Probar ambos teléfonos, los seis flujos y roles en producción; hacer la restauración separada de Azure y documentar resultados.
+5. Configurar push o correo y MONITOR_KEY según `docs/avisos-celular.md` y `docs/operacion.md`; ejecutar monitor y verificar recepción real de un aviso con una cuenta propia.
+6. Probar al menos un teléfono real, los seis flujos y roles en producción; hacer la restauración separada de Azure y documentar resultados.
 7. Ejecutar manualmente Actions → Publicar semana-9 solo con las comprobaciones verdaderamente terminadas. El workflow comprueba el commit exacto, CI, secretos, historial real y archivos. No se ha publicado todavía el release.
 
 ## Instalación y prueba en Android
@@ -42,7 +42,7 @@ Abrir el dominio público en Chrome → menú ⋮ → Instalar aplicación o Agr
 
 Abrir el mismo dominio en Safari → Compartir → Agregar a inicio (activar Abrir como app si aparece) → Agregar. Abrir desde el icono, repetir ingreso, consulta, cierre/reapertura, modo avión y recuperación. El botón automático de instalación puede no aparecer en iOS; la opción de Safari es válida. Anotar modelo, versión de iOS/Safari, fecha, resultado y captura.
 
-El usuario confirmó que usará **ambos** sistemas. Eso todavía no confirma la instalación ni la prueba física. Se requiere esa evidencia antes de marcar `phones_verified`.
+Actualización 12/12/2026: el responsable pudo probar Android y no consiguió iPhone. La entrega pide un teléfono real: completar la evidencia de Android antes de marcar `phones_verified`. La prueba física de iPhone se declara pendiente.
 
 ## Datos para la plataforma
 

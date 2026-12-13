@@ -10,7 +10,7 @@ import { RouterLink } from '@angular/router';
       <a routerLink="/login">← Volver al inicio de sesión</a>
       <p class="eyebrow">ISTMANIA · DEMOSTRACIÓN ACADÉMICA</p>
       <h1>Política de privacidad</h1>
-      <p>Actualizada el 10 de diciembre de 2026.</p>
+      <p>Actualizada el 12 de diciembre de 2026.</p>
       <h2>Finalidad y datos que se guardan</h2>
       <p>Esta réplica se utiliza para una demostración académica. Las pulperías, ventas,
          pedidos y saldos son ficticios y no tienen validez comercial. Registramos los datos
@@ -27,6 +27,13 @@ import { RouterLink } from '@angular/router';
          esa consulta pueden enviarse al proveedor. Los comprobantes se guardan en la réplica
          y no se envían a OpenAI. La auditoría comercial la consulta el administrador.</p>
       <h2>Sesión y reportes</h2>
+      <p>Si activas los avisos del celular, registramos la suscripción de ese dispositivo,
+         vinculada a tu cuenta y sesión. El proveedor de notificaciones del navegador recibe
+         un mensaje cifrado con el número de tu venta y un enlace protegido, sin datos de
+         clientes, importes ni ubicación. El navegador pide permiso al pulsar Activar avisos.
+         Puedes desactivarlos desde la app o los ajustes del dispositivo. No se envían nuevos
+         avisos cuando la sesión está cerrada o vencida; al volver a entrar debes activarlos
+         de nuevo. Las suscripciones desactivadas se conservan durante la evaluación.</p>
       <p>Al crear un cliente puedes guardar su ubicación de forma opcional. El navegador
          solicita permiso únicamente al pulsar Tomar ubicación actual; se guardan las
          coordenadas y, cuando está disponible, su precisión. Puedes ajustarlas o quitarlas

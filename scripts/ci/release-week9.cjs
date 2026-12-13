@@ -89,7 +89,7 @@ async function main() {
   );
   for (const key of [
     'PHONES_VERIFIED',
-    'EMAIL_VERIFIED',
+    'NOTIFICATION_VERIFIED',
     'AZURE_RESTORE_VERIFIED',
     'MONITOR_VERIFIED',
   ])
