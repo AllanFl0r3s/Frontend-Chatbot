@@ -1,4 +1,5 @@
 import { CommonModule } from '@angular/common';
+import { PushSettingsComponent } from '../push/push-settings.component';
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -10,7 +11,7 @@ import { SaleInput, SaleOptions, SalesService, SavedSale } from './sales.service
 import { saleReceipt } from './sale-receipt';
 import { downloadBlob } from '../shared/download-blob';
 
-@Component({standalone: true, imports: [CommonModule, ReactiveFormsModule, RouterLink, PlatformHeaderComponent],
+@Component({standalone: true, imports: [CommonModule, ReactiveFormsModule, RouterLink, PlatformHeaderComponent, PushSettingsComponent],
   templateUrl: './sale-form.component.html', styleUrl: './sale-form.component.scss'})
 export class SaleFormComponent implements OnInit {
   private readonly api = inject(SalesService);

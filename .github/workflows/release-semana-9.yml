@@ -13,12 +13,12 @@ on:
         default: false
         required: true
       phones_verified:
-        description: 'Instalé, abrí y probé sin conexión en Android Y iPhone reales'
+        description: 'Instalé, abrí y probé sin conexión en un teléfono real (Android o iPhone)'
         type: boolean
         default: false
         required: true
-      email_verified:
-        description: 'Registré una venta y recibí el aviso en mi correo de prueba'
+      notification_verified:
+        description: 'Registré una venta y recibí un aviso real, por push o correo'
         type: boolean
         default: false
         required: true
@@ -57,7 +57,7 @@ jobs:
           PRODUCTION_VERIFIED: ${{ inputs.production_verified }}
           EXPORT_FORMAT_VERIFIED: ${{ inputs.export_format_verified }}
           PHONES_VERIFIED: ${{ inputs.phones_verified }}
-          EMAIL_VERIFIED: ${{ inputs.email_verified }}
+          NOTIFICATION_VERIFIED: ${{ inputs.notification_verified }}
           AZURE_RESTORE_VERIFIED: ${{ inputs.azure_restore_verified }}
           MONITOR_VERIFIED: ${{ inputs.monitor_verified }}
           TZ: America/Tegucigalpa

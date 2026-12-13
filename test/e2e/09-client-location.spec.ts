@@ -34,7 +34,8 @@ test('ubicación opcional del cliente: permiso, SQL, venta y mapa privado en mé
     await page.locator('input[type=password]').fill('SoloPruebaCI-2026!');
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
     await navigateMenu(page, 'Crear cliente');
-    await page.getByLabel('Nombre de la pulpería').fill('Pulpería GPS ' + randomUUID().slice(0, 8));
+    const clientName = 'Pulpería GPS ' + randomUUID().slice(0, 8);
+    await page.getByLabel('Nombre de la pulpería').fill(clientName);
     await page.getByLabel('Zona o colonia').fill('Colonia de prueba GPS');
     await page.getByRole('button', { name: 'Tomar ubicación actual' }).click();
     await expect(page.getByLabel('Latitud', { exact: true })).toHaveValue('15.500123');
@@ -68,9 +69,18 @@ test('ubicación opcional del cliente: permiso, SQL, venta y mapa privado en mé
     await navigateMenu(page, 'Métricas');
     await page.getByLabel('Mes de compra').fill(saleData.date.slice(0, 7));
     await page.getByRole('button', {name: 'Consultar', exact: true}).click();
+    const card = page.locator('.client-cards > li').filter({has: page.getByText(saved.code, {exact: true})});
+    await expect(card).toBeVisible();
+    await expect(card).toContainText('Colonia de prueba GPS');
+    await expect(card.getByRole('heading')).toHaveText(clientName);
+    await expect(card.getByRole('link')).toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=15.500123%2C-88.030123');
+    // El mismo cliente conserva su ubicación en la tabla de PC.
+    await page.setViewportSize({width: 1280, height: 900});
     const row = page.getByRole('row').filter({has: page.getByRole('cell', {name: saved.code, exact: true})});
+    await expect(row).toBeVisible();
     await expect(row).toContainText('Colonia de prueba GPS');
     await expect(row.getByRole('link')).toHaveAttribute('href', 'https://www.google.com/maps/search/?api=1&query=15.500123%2C-88.030123');
+    await page.setViewportSize({width: 390, height: 844});
     expect((await request.get(api + '/metrics/purchases?route=S02', {headers})).status()).toBe(403);
     const other = await login('ci.otro');
     const accounts = await (await request.get(api + '/users', {headers: adminHeaders})).json();

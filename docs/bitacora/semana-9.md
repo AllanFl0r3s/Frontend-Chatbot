@@ -12,3 +12,7 @@ Se ejecutó una restauración local real de las dos bases CI, con verificación 
 
 Validación local completada: 329 pruebas del backend, 58 unitarias del frontend en Node, 60 en navegador, 6 integraciones con SQL y 12 recorridos completos. También pasaron las pruebas del build público, PWA real sin conexión y protección de rutas. Resultados y límites en `docs/evidencias/semana-9/validacion-local.json`.
 
+
+## Corrección y avisos · 12/12/2026
+
+Se reprodujo y corrigió el fallo del ranking de pulperías con una cuenta SQL de permisos mínimos. Se preparó la migración 027, tarjetas de pulperías para móvil y recuperación ante consultas que superan 20 segundos. Se agregó Web Push con permiso explícito, registro por dispositivo/sesión y cola transaccional por venta; la migración 026 y los controles quedan en `docs/avisos-celular.md`. Las pruebas del proveedor son simuladas: falta recibir el aviso real después de publicar y configurar Render. La prueba física de iPhone se declara pendiente por falta de dispositivo; Android cubre el teléfono real que pide el enunciado.
