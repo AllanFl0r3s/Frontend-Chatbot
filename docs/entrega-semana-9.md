@@ -52,6 +52,17 @@ Restauración real en Azure comprobada el 13/12/2026: copias separadas de CHATBO
 
 ## Datos para la plataforma
 
+Notificaciones e integración externa:
+
+- Canal: Push (Web Push recibido en Android, según la comprobación del responsable).
+- Archivo que envía la notificación: `backend-verification/push.service.ts`.
+- Texto exacto: `Venta registrada · Istmania`.
+- Servicio externo: Web Push, mediante los servicios push del navegador y VAPID.
+- Archivo que lo usa: `backend-verification/push-transport.ts`.
+- Nombre exacto de la biblioteca: `web-push`.
+
+Son copias verificadas del código real del backend, no una implementación nueva en el navegador. Las rutas de origen y el control de coincidencia están documentados en `backend-verification/README.md`. No se declara recepción real de correo Brevo.
+
 PWA, después de publicar el ajuste del worker propio:
 
 - Ruta del service worker en el repo: `public/sw.js`.
