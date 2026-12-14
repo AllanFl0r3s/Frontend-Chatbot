@@ -77,6 +77,9 @@ $permissionSource = Join-Path $BackendDirectory 'src/route-access/route-access.s
 $permissionTarget = Join-Path $frontRoot $permissionRelativePath
 New-Item -ItemType Directory -Path (Split-Path -Parent $permissionTarget) -Force | Out-Null
 Copy-Item -LiteralPath $permissionSource -Destination $permissionTarget
+foreach ($pushFile in @('push.service.ts', 'push-transport.ts')) {
+    Copy-Item -LiteralPath (Join-Path $BackendDirectory "src/push/$pushFile") -Destination (Join-Path $frontRoot "backend-verification/$pushFile")
+}
 git -C $BackendDirectory diff --quiet HEAD -- src/route-access/route-access.service.ts
 $permissionUncommitted = ($LASTEXITCODE -ne 0)
 $export = [ordered]@{

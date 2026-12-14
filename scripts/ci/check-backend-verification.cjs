@@ -8,3 +8,10 @@ const snapshot=fs.readFileSync('backend-verification/route-access.service.ts');
 const normalize=buffer=>buffer.toString('utf8').replace(/\r\n/g,'\n');
 if(normalize(original)!==normalize(snapshot))throw Error('El control exportado no coincide con el backend fijado por SHA. Regenerar el export.');
 console.log('Control de ruta coincide con el backend del pipeline.');
+for (const name of ['push.service.ts', 'push-transport.ts']) {
+  const source = fs.readFileSync(path.join(backend, 'src/push', name));
+  const copy = fs.readFileSync(path.join('backend-verification', name));
+  if (normalize(source) !== normalize(copy))
+    throw Error(`La evidencia ${name} no coincide con el backend fijado por SHA.`);
+}
+console.log('Envío push e integración web-push coinciden con el backend del pipeline.');
