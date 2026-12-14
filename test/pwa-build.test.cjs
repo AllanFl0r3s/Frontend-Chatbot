@@ -21,6 +21,7 @@ test(
     assert.deepEqual(sw.dataGroups, []);
     assert.ok(!Object.keys(sw.hashTable).some((k) => k.includes('/api/')));
     let privateRequests = 0,
+      helpRequests = 0,
       connected = true;
     const server = http.createServer((req, res) => {
       if (!connected) {
@@ -28,6 +29,7 @@ test(
         return;
       }
       const url = new URL(req.url, 'http://localhost');
+      if (url.pathname === '/offline.html') helpRequests++;
       if (url.pathname === '/api/private-test') {
         privateRequests++;
         res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
@@ -103,7 +105,7 @@ test(
     assert.equal(await page.evaluate(() => window.__installPrompts), 1);
     assert.equal(await install.isVisible(), true);
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.evaluate(() => navigator.serviceWorker.register('/ngsw-worker.js'));
+    await page.evaluate(() => navigator.serviceWorker.register('/sw.js'));
     await page.evaluate(async () => {
       await navigator.serviceWorker.ready;
       if (!navigator.serviceWorker.controller)
@@ -111,6 +113,19 @@ test(
           navigator.serviceWorker.addEventListener('controllerchange', r, { once: true }),
         );
     });
+    assert.equal(await page.evaluate(() => new URL(navigator.serviceWorker.controller.scriptURL).pathname), '/sw.js');
+    // El wrapper debe seguir respondiendo al protocolo de SwUpdate/SwPush de Angular.
+    const updateReply = await page.evaluate(() => new Promise((resolve) => {
+      const nonce = 901;
+      navigator.serviceWorker.addEventListener('message', function receive(event) {
+        if (event.data?.type === 'OPERATION_COMPLETED' && event.data.nonce === nonce) {
+          navigator.serviceWorker.removeEventListener('message', receive);
+          resolve(event.data);
+        }
+      });
+      navigator.serviceWorker.controller.postMessage({ action: 'CHECK_FOR_UPDATES', nonce });
+    }));
+    assert.equal(updateReply.error, undefined);
     await page.evaluate(() => fetch('/api/private-test').then((r) => r.json()));
     assert.equal(privateRequests, 1);
     const cached = await page.evaluate(async () => {
@@ -121,6 +136,14 @@ test(
     });
     assert.ok(cached.some((u) => u.endsWith(sw.index)));
     assert.ok(!cached.some((u) => u.includes('/api/private-test')));
+    const helpEntries = await page.evaluate(async () =>
+      (await (await caches.open('istmania-ayuda-v1')).keys()).map((request) => new URL(request.url).pathname),
+    );
+    assert.deepEqual(helpEntries, ['/offline.html']);
+    const beforeHelp = helpRequests;
+    const help = await page.evaluate(() => fetch('/offline.html?ngsw-bypass=true').then((response) => response.text()));
+    assert.match(help, /Estás sin conexión/);
+    assert.equal(helpRequests, beforeHelp, 'Cache First no debe consultar la red si ya tiene la ayuda');
     assert.equal(
       await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       true,
@@ -136,8 +159,9 @@ test(
       throw error;
     }
     await page.getByText('Sin conexión. Necesitas internet', { exact: false }).waitFor();
-    await page.goto(base + '/offline.html');
-    await page.getByRole('heading').waitFor();
+    await page.getByRole('link', { name: 'Qué puedo hacer', exact: true }).click();
+    await page.getByRole('heading', { name: 'Estás sin conexión', exact: true }).waitFor();
+    assert.equal(helpRequests, beforeHelp);
     const privateFailed = await page.evaluate(() =>
       fetch('/api/private-test').then(
         (r) => !r.ok,

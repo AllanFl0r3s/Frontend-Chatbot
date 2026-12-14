@@ -1,5 +1,11 @@
 # Bitácora · Semana 9
 
+## Ajuste para declarar la PWA · 13/12/2026
+
+El formulario de la universidad busca un service worker con uso de `caches` y un nombre de caché presente en ese archivo. `ngsw-config.json` es una configuración y no cumple ese contrato. Se agregó `public/sw.js`, registrado desde Angular, que importa el worker generado y mantiene su protocolo de actualizaciones y avisos. La caché explícita `istmania-ayuda-v1` guarda únicamente la ayuda pública sin conexión, con Cache First; no agrega datos del negocio ni una cola de ventas. Se actualizó la prueba de navegador para ejercitar ese registro y el enlace real de ayuda. El cambio debe publicarse antes de volver a verificar la entrega; las pruebas físicas de Android anteriores no se presentan como un nuevo ensayo de esta versión.
+
+Validación local del ajuste: build cloud correcto, cuatro pruebas de configuración HTTPS y seguridad aprobadas y dos pruebas de navegador aprobadas (rutas públicas y PWA sin conexión). La prueba verifica que el enlace de ayuda no consulte la red si ya está en caché y que Angular responda a CHECK_FOR_UPDATES a través del wrapper. Esto no sustituye volver a recibir un aviso real en Android después de desplegar.
+
 10 de diciembre de 2026. Trabajo preparado en las ramas `semana-9/app-mercado`, pendiente de commit y publicación.
 
 Se agregó el panel del administrador con la cifra de ventas, unidades, embudo por clientes y exportación CSV. Se preparó la instalación de la aplicación en Android y iPhone, la apertura sin conexión y la exclusión de las respuestas privadas de la caché. Se corrigió el archivo de entrada de la app estática (`index.csr.html`), detectado al probar la recarga sin internet.

@@ -1,6 +1,6 @@
 <aside *ngIf="!online()" class="connection" role="status">
   Sin conexión. Necesitas internet para guardar ventas y consultar datos actuales.
-  <a href="/offline.html">Qué puedo hacer</a>
+  <a href="/offline.html?ngsw-bypass=true">Qué puedo hacer</a>
 </aside>
 <section *ngIf="showInstall() && !installed()" class="install" aria-label="Instalar la aplicación">
   <div class="install__bar">
