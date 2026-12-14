@@ -19,6 +19,6 @@ export const appConfig: ApplicationConfig = {
     provideRouter(routes),
     provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
     provideClientHydration(withEventReplay()),
-    provideServiceWorker('ngsw-worker.js', { enabled: environment.production && !environment.visualPreview, registrationStrategy: 'registerWhenStable:30000' }),
+    provideServiceWorker('sw.js', { enabled: environment.production && !environment.visualPreview, registrationStrategy: 'registerWhenStable:30000' }),
   ]
 };

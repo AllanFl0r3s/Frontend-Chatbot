@@ -73,7 +73,9 @@ ENVIADA significa aceptada por el proveedor, no entrega confirmada al buzón. Ve
 
 ## PWA y datos privados
 
-Manifest con iconos 192/512, icono Apple 180, HTTPS en producción, pantalla independiente y service worker Angular. La caché guarda código e imágenes públicas; `dataGroups` está vacío. No se almacenan respuestas de la API privada, ventas ni reportes en Cache Storage. El token de sesión sigue en localStorage como antes; usar Salir en equipos compartidos.
+Manifest con iconos 192/512, icono Apple 180, HTTPS en producción y pantalla independiente. El registro usa `public/sw.js`, que importa primero `ngsw-worker.js` y conserva el shell, las actualizaciones y Web Push de Angular. La caché de Angular guarda código e imágenes públicas; `dataGroups` está vacío. No se almacenan respuestas de la API privada, ventas ni reportes en Cache Storage. El token de sesión sigue en localStorage como antes; usar Salir en equipos compartidos.
+
+`public/sw.js` también abre la caché propia `istmania-ayuda-v1` con `caches.open(CACHE_NAME)`. Solo guarda `/offline.html`, sin credenciales y con estrategia Cache First. El enlace «Qué puedo hacer» usa `/offline.html?ngsw-bypass=true`: Angular deja pasar esa petición y el manejador propio devuelve la ayuda guardada. Los POST, las peticiones con Authorization, los otros orígenes y las demás rutas no entran en esa caché. Durante install se descarga la ayuda y durante activate se eliminan únicamente versiones anteriores cuyo nombre empiece por `istmania-ayuda-`; nunca se borran las cachés de Angular. Una falla de preparación de la ayuda no bloquea la instalación del worker de Angular. Las respuestas actuales del negocio siempre requieren red.
 
 Sin red se abre el shell y hay una página útil `/offline.html`; guardar ventas, adjuntar comprobantes y consultar cifras actuales requieren conexión. No existe cola de ventas sin conexión. El SW versiona el código por hashes. Las nuevas versiones se usan al cerrar y volver a abrir la app; el equipo no debe dejar pestañas antiguas abiertas durante la comprobación de una publicación.
 

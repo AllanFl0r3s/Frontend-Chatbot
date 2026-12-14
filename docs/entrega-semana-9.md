@@ -52,6 +52,16 @@ Restauración real en Azure comprobada el 13/12/2026: copias separadas de CHATBO
 
 ## Datos para la plataforma
 
+PWA, después de publicar el ajuste del worker propio:
+
+- Ruta del service worker en el repo: `public/sw.js`.
+- Nombre exacto de la caché propia: `istmania-ayuda-v1`.
+- `start_url` del manifest: `/login`.
+- Estrategia principal: `cache-first` para los recursos públicos guardados y la ayuda. El worker propio importa Angular para conservar actualizaciones y Web Push.
+- Explicación: «El service worker guarda el shell de la aplicación y la ayuda en Cache Storage con estrategia cache-first. El manifest inicia en /login. Sin conexión puedo abrir esa estructura y leer la ayuda después de haber instalado la PWA con internet. La API requiere red para iniciar sesión, registrar ventas y consultar inventario, métricas o reportes actuales. No se almacenan respuestas privadas ni ventas pendientes en caché: evito datos desactualizados y registros duplicados. La instalación y las notificaciones requieren HTTPS.»
+
+La prueba `test/pwa-build.test.cjs` comprueba el worker registrado, la comunicación con Angular, el contenido limitado de la caché propia, la ayuda sin red y que la API privada no quede guardada. La comprobación física de notificaciones en Android corresponde a la versión anterior: después de publicar este cambio hay que volver a probar Enviar prueba y una venta, sin declarar ese nuevo ensayo como hecho por adelantado.
+
 Repaso confirmado por el responsable el 13/12/2026: los cinco primeros recorridos ya estaban probados y la auditoría muestra las operaciones de esta semana. Se registran los seis como aprobados por confirmación del responsable, sin presentarlos como una nueva ejecución del agente. Evidencia: `docs/evidencias/semana-9/recorridos-produccion-2026-12-13.json`. Esto no acredita por sí solo los rechazos de acceso entre los tres roles o rutas; revisar esa matriz y los requisitos del release antes de publicarlo.
 
 Inicio: `https://frontend-chatbot-alpha-six.vercel.app/`.
