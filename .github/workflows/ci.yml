@@ -76,6 +76,9 @@ jobs:
       - name: Métricas y top de productos con SQL real
         working-directory: .ci/backend
         run: node --test --test-concurrency=1 test/metrics-http.integration.cjs test/products-sql.integration.cjs test/sales-http.integration.cjs test/receipts-http.integration.cjs test/inventory-http.integration.cjs test/operations-http.integration.cjs test/metrics-permissions.integration.cjs test/push-http.integration.cjs test/push-transport.test.cjs
+      - name: Cartera, visitas, cotizaciones y cobros con SQL real
+        working-directory: .ci/backend
+        run: node --test --test-concurrency=1 test/commercial-sql.integration.cjs test/commercial-http.integration.cjs
       - run: npx playwright install --with-deps chromium
       - name: Build público y navegación con redirecciones de Vercel
         run: npm run build:cloud && node --test test/cloud-routing.test.cjs test/pwa-build.test.cjs

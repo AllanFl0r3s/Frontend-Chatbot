@@ -13,7 +13,7 @@ test('vendedor entra, consulta su cartera, identifica pulpería y cierra sesión
   await page.getByRole('button', { name: 'Consultar mi cartera', exact: true }).click();
   await expect(page.locator('.msg:not(.me) .text').last()).toContainText('Saldo pendiente: L 3,200.00');
   const composer = page.getByPlaceholder('Escribe tu mensaje… (máx 300)');
-  await composer.fill('3');
+  await composer.fill('2');
   await page.getByRole('button', { name: 'Enviar', exact: true }).click();
   await expect(page.locator('.msg:not(.me) .text').last()).toContainText('CLI-001 — Pulpería La Bendición');
   await composer.fill('CLI-001');

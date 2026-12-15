@@ -141,6 +141,14 @@ showCompanyProfile = signal(false);
   }
 
   viewWallet(): void {
+    this.openCommercialMenu('7',true);
+  }
+
+  viewCommercialMenu(option: '8' | '11' | '12'): void {
+    this.openCommercialMenu(option);
+  }
+
+  private openCommercialMenu(option: string, summary = false): void {
     if (this.sending()) return;
     this.error.set(null);
     this.sending.set(true);
@@ -149,11 +157,11 @@ showCompanyProfile = signal(false);
       return this.api.sendMessage(text).pipe(tap(reply => this.appendBotReply(reply)));
     });
     send('menu').pipe(
-      concatMap(() => send('7')),
+      concatMap(() => send(option)),
       // Una denegación se conserva en pantalla y no dispara otra opción del menú.
-      concatMap(reply => reply.reply.includes('Cartera y vencimientos') ? send('1') : EMPTY),
+      concatMap(reply => summary && reply.reply.includes('Cartera y vencimientos') ? send('7') : EMPTY),
       finalize(() => { this.sending.set(false); this.scrollToBottom(); }),
-    ).subscribe({ error: error => this.error.set(error?.error?.message || 'No se pudo consultar la cartera. Intenta de nuevo.') });
+    ).subscribe({ error: error => this.error.set(error?.error?.message || 'No se pudo consultar el menú. Intenta de nuevo.') });
   }
 
   autoResize(ta: HTMLTextAreaElement): void {

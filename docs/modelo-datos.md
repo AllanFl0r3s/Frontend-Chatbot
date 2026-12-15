@@ -1,5 +1,7 @@
 # Modelo físico comprobado · 12 de diciembre de 2026
 
+Ampliación preparada el 14/12/2026: las migraciones 028/029 añaden siete tablas comerciales descritas al final. Las cifras del encabezado corresponden al export del 12/12; hay que regenerarlo después del commit del backend antes de publicar la ampliación.
+
 Actualización de formato: el inventario completo tiene 35 tablas/37 FK
 y esta en [db-inventory.json](db-inventory.json). El export del curso en
 [db-export.json](db-export.json) excluye acceso/chat e infraestructura:
@@ -931,3 +933,42 @@ erDiagram
 ## Suscripciones y entregas al celular · 12/12/2026
 
 La migración 026 agrega `academico.PushDispositivos` (UUID PK, hash de endpoint UNIQUE, usuario/sesión, vencimiento, huella de credencial, claves públicas del navegador y estado) y `academico.PushAvisos` (UUID PK, FK a dispositivo y FK opcional a venta, tipo, estado, intentos, próxima ejecución y reserva). El índice filtrado UNIQUE sobre venta/dispositivo impide duplicar un aviso por reintento de la misma venta. Los CHECK restringen tipo, estado e intentos; no hay cascadas de borrado de ventas. Las referencias a usuario y sesión se validan en el servidor contra CHATBOT, sin FK entre bases. Cambiar de cuenta en un mismo dispositivo elimina los trabajos de la cuenta anterior antes de reasignar esa suscripción. No se otorga acceso directo a estas tablas al cliente: el backend ejecuta procedimientos con parámetros. El export incluye solo metadatos y cantidades de filas, sin endpoints ni claves individuales.
+
+## Agenda, cotizaciones y cobros · 14/12/2026
+
+Las migraciones 028/029 amplían las consultas 7, 8, 11 y 12. Son fuentes académicas nuevas; el export anterior no se presenta como si ya incluyera esta ampliación. Las relaciones siguientes son FK reales, sin cascada de borrado.
+
+```mermaid
+erDiagram
+    Rutas ||--o{ AgendaVisitas : programa
+    Clientes ||--o{ AgendaVisitas : pertenece
+    AgendaVisitas o|--o| ResultadosVisita : cumplimiento
+    Rutas ||--o{ ResultadosVisita : registra
+    Clientes ||--o{ ResultadosVisita : recibe
+    Ventas o|--o{ ResultadosVisita : venta_opcional
+    Productos ||--o{ ReglasDescuento : condiciones
+    Clientes ||--o{ Cotizaciones : solicita
+    Rutas ||--o{ Cotizaciones : autoriza_consulta
+    Vendedores ||--o{ Cotizaciones : atiende
+    Pedidos o|--o{ Cotizaciones : convertido
+    Cotizaciones ||--o{ CotizacionDetalle : contiene
+    Productos ||--o{ CotizacionDetalle : producto
+    Promociones o|--o{ CotizacionDetalle : referencia
+    Clientes ||--o{ Cobros : paga
+    Rutas ||--o{ Cobros : autoriza_consulta
+    Vendedores ||--o{ Cobros : cobra
+    Cobros ||--o{ CobroAplicaciones : aplica
+    CarteraDocumentos ||--o{ CobroAplicaciones : recibe_pago
+```
+
+| Tabla | Campos y reglas |
+| --- | --- |
+| AgendaVisitas | Id int PK; RutaId/ClienteId int FK obligatorias; Fecha date; ActualizadoEn datetime2 UTC. UNIQUE sobre ruta, cliente y fecha. |
+| ResultadosVisita | Id int PK; AgendaId int FK opcional con índice UNIQUE filtrado; RutaId/ClienteId FK; FechaHora datetime2 UTC; VentaId FK opcional; MotivoNoVenta nvarchar(200) opcional; ActualizadoEn UTC. CHECK exige motivo sin venta o venta sin motivo. |
+| ReglasDescuento | Id int PK; ProductoId FK; CantidadMinima int positiva; HistorialMinimo decimal(18,3) no negativo; PorcentajeMaximo decimal(5,2) mayor que 0 y hasta 100; PermitePromocion/Activa bit; Desde/Hasta date; Descripcion nvarchar(200); ActualizadoEn UTC. UNIQUE sobre producto, cantidad y comienzo. Hasta no puede preceder Desde. |
+| Cotizaciones | Numero nvarchar(40) PK; ClienteId/RutaId/VendedorId FK; Fecha/VigenteHasta date; Estado nvarchar(20) PENDIENTE/APROBADA/RECHAZADA; PedidoId FK opcional; AprobadoPor nvarchar(100) opcional; ActualizadoEn UTC. Vigencia posterior o igual a emisión; solo APROBADA puede tener PedidoId. |
+| CotizacionDetalle | PK compuesta Cotizacion/ProductoId, ambas FK; Cantidad int positiva; Unidad nvarchar(20); PrecioUnitario decimal(18,2) positivo; DescuentoSolicitado decimal(5,2) de 0 a 100; DescuentoAprobado igual tipo/rango, nullable; PromocionId FK opcional. NULL no se interpreta como descuento aprobado. |
+| Cobros | Numero nvarchar(40) PK; ClienteId/RutaId/VendedorId FK; Fecha date; Monto decimal(18,2) positivo; Metodo nvarchar(20) EFECTIVO/TRANSFERENCIA; Referencia nvarchar(100) nullable; ActualizadoEn UTC. Índice por ruta/fecha/cliente. |
+| CobroAplicaciones | PK compuesta Recibo/Factura, ambas FK; Monto decimal(18,2) positivo. La semilla y las pruebas comprueban la suma respecto al recibo y la pertenencia al mismo cliente. No existe un formulario de escritura de cobros en esta entrega. |
+
+Índices adicionales de ResultadosVisita por ruta/fecha/cliente y Cotizaciones por ruta/cliente/fecha. Los lectores del backend reciben SELECT sin nuevos permisos de escritura. Un documento con dependencias no se puede borrar por las FK NO ACTION. Las cantidades del export se regeneran desde SQL CI después del commit del backend; no se inventan conteos de Azure. Detalles del alcance en [consultas-doce-opciones.md](consultas-doce-opciones.md).

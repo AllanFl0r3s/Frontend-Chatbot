@@ -200,6 +200,9 @@
         <div class="chat-shortcuts">
           <button class="wallet-shortcut" type="button" (click)="showMainMenu()" [disabled]="sending()">Menú principal</button>
           <button class="wallet-shortcut" type="button" (click)="viewWallet()" [disabled]="sending()">Consultar mi cartera</button>
+          <button class="wallet-shortcut" type="button" (click)="viewCommercialMenu('8')" [disabled]="sending()">Ruta y visitas</button>
+          <button class="wallet-shortcut" type="button" (click)="viewCommercialMenu('11')" [disabled]="sending()">Cotizaciones</button>
+          <button class="wallet-shortcut" type="button" (click)="viewCommercialMenu('12')" [disabled]="sending()">Cobros realizados</button>
         </div>
       </div>
 
