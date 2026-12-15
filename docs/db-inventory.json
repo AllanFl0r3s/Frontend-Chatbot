@@ -1,7 +1,59 @@
 {
-  "generado_at": "2026-12-13T03:46:26.9355670Z",
+  "generado_at": "2026-12-15T02:03:55.2776249Z",
   "motor": "sqlserver",
   "tablas": [
+    {
+      "nombre": "AgendaVisitas",
+      "esquema": "academico",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__AgendaVi__3214EC07C7564094",
+        "UQ__AgendaVi__42C8280D18A7657C"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
@@ -102,7 +154,7 @@
     {
       "nombre": "CarteraDocumentos",
       "esquema": "academico",
-      "filas": 50,
+      "filas": 70,
       "columnas": [
         {
           "nombre": "Numero",
@@ -349,6 +401,125 @@
       "politicas_rls": []
     },
     {
+      "nombre": "CobroAplicaciones",
+      "esquema": "academico",
+      "filas": 20,
+      "columnas": [
+        {
+          "nombre": "Recibo",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Factura",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Monto",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__CobroApl__2B672208541B4B42"
+      ],
+      "relaciones": [
+        {
+          "columna": "Factura",
+          "referencia": "CarteraDocumentos.Numero"
+        },
+        {
+          "columna": "Recibo",
+          "referencia": "Cobros.Numero"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Cobros",
+      "esquema": "academico",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "Numero",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VendedorId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Monto",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Metodo",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Referencia",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_Cobros_RutaFecha",
+        "PK__Cobros__7E532BC7938A0BEA"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VendedorId",
+          "referencia": "Vendedores.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
       "nombre": "ComprobantesVenta",
       "esquema": "academico",
       "filas": 0,
@@ -437,6 +608,169 @@
         {
           "columna": "BodegaId",
           "referencia": "Bodegas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "CotizacionDetalle",
+      "esquema": "academico",
+      "filas": 20,
+      "columnas": [
+        {
+          "nombre": "Cotizacion",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Unidad",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PrecioUnitario",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "DescuentoSolicitado",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "DescuentoAprobado",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "PromocionId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "PK__Cotizaci__728AB1CAE89EE187"
+      ],
+      "relaciones": [
+        {
+          "columna": "Cotizacion",
+          "referencia": "Cotizaciones.Numero"
+        },
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        },
+        {
+          "columna": "PromocionId",
+          "referencia": "Promociones.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Cotizaciones",
+      "esquema": "academico",
+      "filas": 20,
+      "columnas": [
+        {
+          "nombre": "Numero",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VendedorId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VigenteHasta",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PedidoId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "AprobadoPor",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_Cotizaciones_RutaCliente",
+        "PK__Cotizaci__7E532BC7D24B3CCB"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "PedidoId",
+          "referencia": "Pedidos.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VendedorId",
+          "referencia": "Vendedores.Id"
         }
       ],
       "politicas_rls": []
@@ -1166,6 +1500,169 @@
       "politicas_rls": []
     },
     {
+      "nombre": "ReglasDescuento",
+      "esquema": "academico",
+      "filas": 12,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CantidadMinima",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "HistorialMinimo",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PorcentajeMaximo",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PermitePromocion",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Desde",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Hasta",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activa",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__ReglasDe__3214EC070E158E7C",
+        "UQ__ReglasDe__0FC9C4D8846686C1"
+      ],
+      "relaciones": [
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ResultadosVisita",
+      "esquema": "academico",
+      "filas": 5,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "AgendaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "FechaHora",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "MotivoNoVenta",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_Resultado_RutaFecha",
+        "PK__Resultad__3214EC07A616097C",
+        "UX_Resultado_Agenda"
+      ],
+      "relaciones": [
+        {
+          "columna": "AgendaId",
+          "referencia": "AgendaVisitas.Id"
+        },
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
       "nombre": "Rutas",
       "esquema": "academico",
       "filas": 10,
@@ -1594,12 +2091,12 @@
   "verificacion_repositorio": "https://github.com/AllanFl0r3s/ChatbotBackendLocal",
   "verificacion_origen": "src/route-access/route-access.service.ts",
   "formatVersion": 1,
-  "generatedAt": "2026-12-13T03:46:26.9383247Z",
+  "generatedAt": "2026-12-15T02:03:55.2813335Z",
   "engine": "SQL Server",
   "source": {
     "environment": "isolated-local-fixture",
     "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
-    "backendCommit": "e8fa65e2828d451b3427de628108b4e4536e0f27",
+    "backendCommit": "e40830863d3b1526d0191ab411ab257d876cb94a",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
@@ -1616,13 +2113,13 @@
     {
       "name": "DW_ISTMA",
       "inspectedDatabase": "DW_ISTMA_WEEK7_CI",
-      "tableCount": 30
+      "tableCount": 37
     }
   ],
-  "tableCount": 35,
-  "applicationTableCount": 33,
-  "businessTableCount": 28,
-  "relationshipCount": 37,
+  "tableCount": 42,
+  "applicationTableCount": 40,
+  "businessTableCount": 35,
+  "relationshipCount": 56,
   "tables": [
     {
       "database": "CHATBOT",
@@ -1736,7 +2233,7 @@
         "IX_MENSAJES_Sesion",
         "PK__TBL_MENS__0071968E2F6601FE"
       ],
-      "approximateRowCount": 1782
+      "approximateRowCount": 2274
     },
     {
       "database": "CHATBOT",
@@ -2055,7 +2552,7 @@
         "IX_SESIONES_UsuarioCanal",
         "PK__TBL_SESI__4D1F3E2A3DD60006"
       ],
-      "approximateRowCount": 538
+      "approximateRowCount": 655
     },
     {
       "database": "CHATBOT",
@@ -2249,6 +2746,115 @@
         "UX_USUARIOS_Usuario"
       ],
       "approximateRowCount": 4
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
+      "name": "AgendaVisitas",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "Id",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": true,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "RutaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 3,
+          "name": "ClienteId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 4,
+          "name": "Fecha",
+          "type": "date",
+          "maxLengthBytes": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 5,
+          "name": "ActualizadoEn",
+          "type": "datetime2",
+          "maxLengthBytes": 8,
+          "precision": 27,
+          "scale": 7,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": "(sysutcdatetime())"
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "uniqueKeys": [
+        {
+          "name": "UQ__AgendaVi__42C8280D18A7657C",
+          "columns": [
+            "RutaId",
+            "ClienteId",
+            "Fecha"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "name": "FK__AgendaVis__Clien__61BB7BD9",
+          "columnName": "ClienteId",
+          "referencedSchema": "academico",
+          "referencedTable": "Clientes",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__AgendaVis__RutaI__60C757A0",
+          "columnName": "RutaId",
+          "referencedSchema": "academico",
+          "referencedTable": "Rutas",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [],
+      "indexes": [
+        "PK__AgendaVi__3214EC07C7564094",
+        "UQ__AgendaVi__42C8280D18A7657C"
+      ],
+      "approximateRowCount": 10
     },
     {
       "database": "DW_ISTMA",
@@ -2564,7 +3170,7 @@
       "indexes": [
         "PK__CarteraD__7E532BC7081C67A5"
       ],
-      "approximateRowCount": 50
+      "approximateRowCount": 70
     },
     {
       "database": "DW_ISTMA",
@@ -2994,6 +3600,254 @@
     {
       "database": "DW_ISTMA",
       "schema": "academico",
+      "name": "CobroAplicaciones",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "Recibo",
+          "type": "nvarchar",
+          "maxLengthBytes": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "Factura",
+          "type": "nvarchar",
+          "maxLengthBytes": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 3,
+          "name": "Monto",
+          "type": "decimal",
+          "maxLengthBytes": 9,
+          "precision": 18,
+          "scale": 2,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        }
+      ],
+      "primaryKey": [
+        "Recibo",
+        "Factura"
+      ],
+      "uniqueKeys": [],
+      "foreignKeys": [
+        {
+          "name": "FK__CobroApli__Factu__125EB334",
+          "columnName": "Factura",
+          "referencedSchema": "academico",
+          "referencedTable": "CarteraDocumentos",
+          "referencedColumn": "Numero",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__CobroApli__Recib__116A8EFB",
+          "columnName": "Recibo",
+          "referencedSchema": "academico",
+          "referencedTable": "Cobros",
+          "referencedColumn": "Numero",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [
+        {
+          "name": "CK__CobroApli__Monto__1352D76D",
+          "definition": "([Monto]>(0))"
+        }
+      ],
+      "indexes": [
+        "PK__CobroApl__2B672208541B4B42"
+      ],
+      "approximateRowCount": 20
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
+      "name": "Cobros",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "Numero",
+          "type": "nvarchar",
+          "maxLengthBytes": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "ClienteId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 3,
+          "name": "RutaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 4,
+          "name": "VendedorId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 5,
+          "name": "Fecha",
+          "type": "date",
+          "maxLengthBytes": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 6,
+          "name": "Monto",
+          "type": "decimal",
+          "maxLengthBytes": 9,
+          "precision": 18,
+          "scale": 2,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 7,
+          "name": "Metodo",
+          "type": "nvarchar",
+          "maxLengthBytes": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 8,
+          "name": "Referencia",
+          "type": "nvarchar",
+          "maxLengthBytes": 200,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 9,
+          "name": "ActualizadoEn",
+          "type": "datetime2",
+          "maxLengthBytes": 8,
+          "precision": 27,
+          "scale": 7,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": "(sysutcdatetime())"
+        }
+      ],
+      "primaryKey": [
+        "Numero"
+      ],
+      "uniqueKeys": [],
+      "foreignKeys": [
+        {
+          "name": "FK__Cobros__ClienteI__09C96D33",
+          "columnName": "ClienteId",
+          "referencedSchema": "academico",
+          "referencedTable": "Clientes",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Cobros__RutaId__0ABD916C",
+          "columnName": "RutaId",
+          "referencedSchema": "academico",
+          "referencedTable": "Rutas",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Cobros__Vendedor__0BB1B5A5",
+          "columnName": "VendedorId",
+          "referencedSchema": "academico",
+          "referencedTable": "Vendedores",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [
+        {
+          "name": "CK__Cobros__Metodo__0E8E2250",
+          "definition": "([Metodo]=N'TRANSFERENCIA' OR [Metodo]=N'EFECTIVO')"
+        },
+        {
+          "name": "CK__Cobros__Monto__0CA5D9DE",
+          "definition": "([Monto]>(0))"
+        }
+      ],
+      "indexes": [
+        "IX_Cobros_RutaFecha",
+        "PK__Cobros__7E532BC7938A0BEA"
+      ],
+      "approximateRowCount": 10
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
       "name": "ComprobantesVenta",
       "category": "application",
       "columns": [
@@ -3188,6 +4042,362 @@
         "PK__Configur__3214EC07EB35FBD5"
       ],
       "approximateRowCount": 1
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
+      "name": "CotizacionDetalle",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "Cotizacion",
+          "type": "nvarchar",
+          "maxLengthBytes": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "ProductoId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 3,
+          "name": "Cantidad",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 4,
+          "name": "Unidad",
+          "type": "nvarchar",
+          "maxLengthBytes": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": "(N'UN')"
+        },
+        {
+          "ordinal": 5,
+          "name": "PrecioUnitario",
+          "type": "decimal",
+          "maxLengthBytes": 9,
+          "precision": 18,
+          "scale": 2,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 6,
+          "name": "DescuentoSolicitado",
+          "type": "decimal",
+          "maxLengthBytes": 5,
+          "precision": 5,
+          "scale": 2,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 7,
+          "name": "DescuentoAprobado",
+          "type": "decimal",
+          "maxLengthBytes": 5,
+          "precision": 5,
+          "scale": 2,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 8,
+          "name": "PromocionId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        }
+      ],
+      "primaryKey": [
+        "Cotizacion",
+        "ProductoId"
+      ],
+      "uniqueKeys": [],
+      "foreignKeys": [
+        {
+          "name": "FK__Cotizacio__Cotiz__004002F9",
+          "columnName": "Cotizacion",
+          "referencedSchema": "academico",
+          "referencedTable": "Cotizaciones",
+          "referencedColumn": "Numero",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Cotizacio__Produ__01342732",
+          "columnName": "ProductoId",
+          "referencedSchema": "academico",
+          "referencedTable": "Productos",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Cotizacio__Promo__06ED0088",
+          "columnName": "PromocionId",
+          "referencedSchema": "academico",
+          "referencedTable": "Promociones",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [
+        {
+          "name": "CK__Cotizacio__Canti__02284B6B",
+          "definition": "([Cantidad]>(0))"
+        },
+        {
+          "name": "CK__Cotizacio__Descu__0504B816",
+          "definition": "([DescuentoSolicitado]>=(0) AND [DescuentoSolicitado]<=(100))"
+        },
+        {
+          "name": "CK__Cotizacio__Descu__05F8DC4F",
+          "definition": "([DescuentoAprobado]>=(0) AND [DescuentoAprobado]<=(100))"
+        },
+        {
+          "name": "CK__Cotizacio__Preci__041093DD",
+          "definition": "([PrecioUnitario]>(0))"
+        }
+      ],
+      "indexes": [
+        "PK__Cotizaci__728AB1CAE89EE187"
+      ],
+      "approximateRowCount": 20
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
+      "name": "Cotizaciones",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "Numero",
+          "type": "nvarchar",
+          "maxLengthBytes": 80,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "ClienteId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 3,
+          "name": "RutaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 4,
+          "name": "VendedorId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 5,
+          "name": "Fecha",
+          "type": "date",
+          "maxLengthBytes": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 6,
+          "name": "VigenteHasta",
+          "type": "date",
+          "maxLengthBytes": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 7,
+          "name": "Estado",
+          "type": "nvarchar",
+          "maxLengthBytes": 40,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 8,
+          "name": "PedidoId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 9,
+          "name": "AprobadoPor",
+          "type": "nvarchar",
+          "maxLengthBytes": 200,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 10,
+          "name": "ActualizadoEn",
+          "type": "datetime2",
+          "maxLengthBytes": 8,
+          "precision": 27,
+          "scale": 7,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": "(sysutcdatetime())"
+        }
+      ],
+      "primaryKey": [
+        "Numero"
+      ],
+      "uniqueKeys": [],
+      "foreignKeys": [
+        {
+          "name": "FK__Cotizacio__Clien__76B698BF",
+          "columnName": "ClienteId",
+          "referencedSchema": "academico",
+          "referencedTable": "Clientes",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Cotizacio__Pedid__7A8729A3",
+          "columnName": "PedidoId",
+          "referencedSchema": "academico",
+          "referencedTable": "Pedidos",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Cotizacio__RutaI__77AABCF8",
+          "columnName": "RutaId",
+          "referencedSchema": "academico",
+          "referencedTable": "Rutas",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Cotizacio__Vende__789EE131",
+          "columnName": "VendedorId",
+          "referencedSchema": "academico",
+          "referencedTable": "Vendedores",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [
+        {
+          "name": "CK__Cotizacio__Estad__7993056A",
+          "definition": "([Estado]=N'RECHAZADA' OR [Estado]=N'APROBADA' OR [Estado]=N'PENDIENTE')"
+        },
+        {
+          "name": "CK__Cotizaciones__7C6F7215",
+          "definition": "([VigenteHasta]>=[Fecha])"
+        },
+        {
+          "name": "CK__Cotizaciones__7D63964E",
+          "definition": "([PedidoId] IS NULL OR [Estado]=N'APROBADA')"
+        }
+      ],
+      "indexes": [
+        "IX_Cotizaciones_RutaCliente",
+        "PK__Cotizaci__7E532BC7D24B3CCB"
+      ],
+      "approximateRowCount": 20
     },
     {
       "database": "DW_ISTMA",
@@ -4761,6 +5971,367 @@
     {
       "database": "DW_ISTMA",
       "schema": "academico",
+      "name": "ReglasDescuento",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "Id",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": true,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "ProductoId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 3,
+          "name": "CantidadMinima",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 4,
+          "name": "HistorialMinimo",
+          "type": "decimal",
+          "maxLengthBytes": 9,
+          "precision": 18,
+          "scale": 3,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 5,
+          "name": "PorcentajeMaximo",
+          "type": "decimal",
+          "maxLengthBytes": 5,
+          "precision": 5,
+          "scale": 2,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 6,
+          "name": "PermitePromocion",
+          "type": "bit",
+          "maxLengthBytes": 1,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 7,
+          "name": "Desde",
+          "type": "date",
+          "maxLengthBytes": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 8,
+          "name": "Hasta",
+          "type": "date",
+          "maxLengthBytes": 3,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 9,
+          "name": "Descripcion",
+          "type": "nvarchar",
+          "maxLengthBytes": 400,
+          "precision": 0,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 10,
+          "name": "Activa",
+          "type": "bit",
+          "maxLengthBytes": 1,
+          "precision": 1,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": "((1))"
+        },
+        {
+          "ordinal": 11,
+          "name": "ActualizadoEn",
+          "type": "datetime2",
+          "maxLengthBytes": 8,
+          "precision": 27,
+          "scale": 7,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": "(sysutcdatetime())"
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "uniqueKeys": [
+        {
+          "name": "UQ__ReglasDe__0FC9C4D8846686C1",
+          "columns": [
+            "ProductoId",
+            "CantidadMinima",
+            "Desde"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "name": "FK__ReglasDes__Produ__6E2152BE",
+          "columnName": "ProductoId",
+          "referencedSchema": "academico",
+          "referencedTable": "Productos",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [
+        {
+          "name": "CK__ReglasDes__Canti__6F1576F7",
+          "definition": "([CantidadMinima]>(0))"
+        },
+        {
+          "name": "CK__ReglasDes__Histo__70099B30",
+          "definition": "([HistorialMinimo]>=(0))"
+        },
+        {
+          "name": "CK__ReglasDes__Porce__70FDBF69",
+          "definition": "([PorcentajeMaximo]>(0) AND [PorcentajeMaximo]<=(100))"
+        },
+        {
+          "name": "CK__ReglasDescuento__73DA2C14",
+          "definition": "([Hasta]>=[Desde])"
+        }
+      ],
+      "indexes": [
+        "PK__ReglasDe__3214EC070E158E7C",
+        "UQ__ReglasDe__0FC9C4D8846686C1"
+      ],
+      "approximateRowCount": 12
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
+      "name": "ResultadosVisita",
+      "category": "application",
+      "columns": [
+        {
+          "ordinal": 1,
+          "name": "Id",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": true,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 2,
+          "name": "AgendaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 3,
+          "name": "RutaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 4,
+          "name": "ClienteId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 5,
+          "name": "FechaHora",
+          "type": "datetime2",
+          "maxLengthBytes": 8,
+          "precision": 27,
+          "scale": 7,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 6,
+          "name": "VentaId",
+          "type": "int",
+          "maxLengthBytes": 4,
+          "precision": 10,
+          "scale": 0,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 7,
+          "name": "MotivoNoVenta",
+          "type": "nvarchar",
+          "maxLengthBytes": 400,
+          "precision": 0,
+          "scale": 0,
+          "nullable": true,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": null
+        },
+        {
+          "ordinal": 8,
+          "name": "ActualizadoEn",
+          "type": "datetime2",
+          "maxLengthBytes": 8,
+          "precision": 27,
+          "scale": 7,
+          "nullable": false,
+          "identityColumn": false,
+          "computed": false,
+          "defaultExpression": "(sysutcdatetime())"
+        }
+      ],
+      "primaryKey": [
+        "Id"
+      ],
+      "uniqueKeys": [
+        {
+          "name": "UX_Resultado_Agenda",
+          "columns": [
+            "AgendaId"
+          ]
+        }
+      ],
+      "foreignKeys": [
+        {
+          "name": "FK__Resultado__Agend__658C0CBD",
+          "columnName": "AgendaId",
+          "referencedSchema": "academico",
+          "referencedTable": "AgendaVisitas",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Resultado__Clien__6774552F",
+          "columnName": "ClienteId",
+          "referencedSchema": "academico",
+          "referencedTable": "Clientes",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Resultado__RutaI__668030F6",
+          "columnName": "RutaId",
+          "referencedSchema": "academico",
+          "referencedTable": "Rutas",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        },
+        {
+          "name": "FK__Resultado__Venta__68687968",
+          "columnName": "VentaId",
+          "referencedSchema": "academico",
+          "referencedTable": "Ventas",
+          "referencedColumn": "Id",
+          "ordinal": 1,
+          "onDelete": "NO_ACTION",
+          "onUpdate": "NO_ACTION"
+        }
+      ],
+      "checks": [
+        {
+          "name": "CK__ResultadosVisita__6A50C1DA",
+          "definition": "([VentaId] IS NOT NULL AND [MotivoNoVenta] IS NULL OR [VentaId] IS NULL AND len(ltrim(rtrim([MotivoNoVenta])))>(0))"
+        },
+        {
+          "name": "CK_ResultadosVisita_VentaMotivo",
+          "definition": "([VentaId] IS NOT NULL AND [MotivoNoVenta] IS NULL OR [VentaId] IS NULL AND [MotivoNoVenta] IS NOT NULL AND len(ltrim(rtrim([MotivoNoVenta])))>(0))"
+        }
+      ],
+      "indexes": [
+        "IX_Resultado_RutaFecha",
+        "PK__Resultad__3214EC07A616097C",
+        "UX_Resultado_Agenda"
+      ],
+      "approximateRowCount": 5
+    },
+    {
+      "database": "DW_ISTMA",
+      "schema": "academico",
       "name": "Rutas",
       "category": "application",
       "columns": [
@@ -5705,7 +7276,7 @@
       "indexes": [
         "PK_AcademicMigrations"
       ],
-      "approximateRowCount": 20
+      "approximateRowCount": 22
     },
     {
       "database": "DW_ISTMA",
@@ -5787,6 +7358,34 @@
       "toTable": "dbo.TBL_ROLES",
       "toColumns": [
         "ID_ROL"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__AgendaVis__Clien__61BB7BD9",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.AgendaVisitas",
+      "fromColumns": [
+        "ClienteId"
+      ],
+      "toTable": "academico.Clientes",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__AgendaVis__RutaI__60C757A0",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.AgendaVisitas",
+      "fromColumns": [
+        "RutaId"
+      ],
+      "toTable": "academico.Rutas",
+      "toColumns": [
+        "Id"
       ],
       "onDelete": "NO_ACTION",
       "onUpdate": "NO_ACTION"
@@ -5876,6 +7475,76 @@
       "onUpdate": "NO_ACTION"
     },
     {
+      "name": "FK__CobroApli__Factu__125EB334",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.CobroAplicaciones",
+      "fromColumns": [
+        "Factura"
+      ],
+      "toTable": "academico.CarteraDocumentos",
+      "toColumns": [
+        "Numero"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__CobroApli__Recib__116A8EFB",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.CobroAplicaciones",
+      "fromColumns": [
+        "Recibo"
+      ],
+      "toTable": "academico.Cobros",
+      "toColumns": [
+        "Numero"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cobros__ClienteI__09C96D33",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.Cobros",
+      "fromColumns": [
+        "ClienteId"
+      ],
+      "toTable": "academico.Clientes",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cobros__RutaId__0ABD916C",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.Cobros",
+      "fromColumns": [
+        "RutaId"
+      ],
+      "toTable": "academico.Rutas",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cobros__Vendedor__0BB1B5A5",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.Cobros",
+      "fromColumns": [
+        "VendedorId"
+      ],
+      "toTable": "academico.Vendedores",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
       "name": "FK__Comproban__RutaI__7D0E9093",
       "database": "DW_ISTMA",
       "fromTable": "academico.ComprobantesVenta",
@@ -5911,6 +7580,104 @@
         "BodegaId"
       ],
       "toTable": "academico.Bodegas",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cotizacio__Cotiz__004002F9",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.CotizacionDetalle",
+      "fromColumns": [
+        "Cotizacion"
+      ],
+      "toTable": "academico.Cotizaciones",
+      "toColumns": [
+        "Numero"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cotizacio__Produ__01342732",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.CotizacionDetalle",
+      "fromColumns": [
+        "ProductoId"
+      ],
+      "toTable": "academico.Productos",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cotizacio__Promo__06ED0088",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.CotizacionDetalle",
+      "fromColumns": [
+        "PromocionId"
+      ],
+      "toTable": "academico.Promociones",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cotizacio__Clien__76B698BF",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.Cotizaciones",
+      "fromColumns": [
+        "ClienteId"
+      ],
+      "toTable": "academico.Clientes",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cotizacio__Pedid__7A8729A3",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.Cotizaciones",
+      "fromColumns": [
+        "PedidoId"
+      ],
+      "toTable": "academico.Pedidos",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cotizacio__RutaI__77AABCF8",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.Cotizaciones",
+      "fromColumns": [
+        "RutaId"
+      ],
+      "toTable": "academico.Rutas",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Cotizacio__Vende__789EE131",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.Cotizaciones",
+      "fromColumns": [
+        "VendedorId"
+      ],
+      "toTable": "academico.Vendedores",
       "toColumns": [
         "Id"
       ],
@@ -6089,6 +7856,76 @@
       "name": "FK__PushAviso__Venta__1C1D2798",
       "database": "DW_ISTMA",
       "fromTable": "academico.PushAvisos",
+      "fromColumns": [
+        "VentaId"
+      ],
+      "toTable": "academico.Ventas",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__ReglasDes__Produ__6E2152BE",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.ReglasDescuento",
+      "fromColumns": [
+        "ProductoId"
+      ],
+      "toTable": "academico.Productos",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Resultado__Agend__658C0CBD",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.ResultadosVisita",
+      "fromColumns": [
+        "AgendaId"
+      ],
+      "toTable": "academico.AgendaVisitas",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Resultado__Clien__6774552F",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.ResultadosVisita",
+      "fromColumns": [
+        "ClienteId"
+      ],
+      "toTable": "academico.Clientes",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Resultado__RutaI__668030F6",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.ResultadosVisita",
+      "fromColumns": [
+        "RutaId"
+      ],
+      "toTable": "academico.Rutas",
+      "toColumns": [
+        "Id"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION"
+    },
+    {
+      "name": "FK__Resultado__Venta__68687968",
+      "database": "DW_ISTMA",
+      "fromTable": "academico.ResultadosVisita",
       "fromColumns": [
         "VentaId"
       ],

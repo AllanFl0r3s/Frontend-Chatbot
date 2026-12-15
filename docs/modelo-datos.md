@@ -1,14 +1,14 @@
-# Modelo físico comprobado · 12 de diciembre de 2026
+# Modelo físico comprobado · 14 de diciembre de 2026
 
-Ampliación preparada el 14/12/2026: las migraciones 028/029 añaden siete tablas comerciales descritas al final. Las cifras del encabezado corresponden al export del 12/12; hay que regenerarlo después del commit del backend antes de publicar la ampliación.
+Export regenerado desde SQL CI después del commit de backend `e40830863d3b1526d0191ab411ab257d876cb94a`, sin cambios pendientes en ese código. Las migraciones 028/029 añaden siete tablas comerciales descritas al final. Esto no acredita que se hayan aplicado todavía en Azure.
 
-Actualización de formato: el inventario completo tiene 35 tablas/37 FK
+Actualización de formato: el inventario completo tiene 42 tablas/56 FK
 y esta en [db-inventory.json](db-inventory.json). El export del curso en
 [db-export.json](db-export.json) excluye acceso/chat e infraestructura:
-**28 tablas del negocio y 35 relaciones**, con cantidades reales de filas/índices.
+**35 tablas del negocio y 54 relaciones**, con cantidades reales de filas/índices.
 Estas son las cifras para Fase 0. Ver [formato comprobado](formato-export-modulo-3.md).
 
-Export de SQL Server: **29 tablas, 22 comerciales y 31 relaciones FK**. Las otras tablas son cinco de acceso/chat y dos registros de migraciones/semillas. Los metadatos proceden de las bases locales aisladas CHATBOT_WEEK7_CI y DW_ISTMA_WEEK7_CI, creadas con las migraciones reales del backend. No se afirma haber inspeccionado directamente Azure. No incluye filas, hashes de contrasenas ni imagenes.
+Inventario de SQL Server: **42 tablas, 35 comerciales y 56 relaciones FK**. Las otras tablas son cinco de acceso/chat y dos registros de migraciones/semillas. Los metadatos proceden de las bases locales aisladas CHATBOT_WEEK7_CI y DW_ISTMA_WEEK7_CI, creadas con las migraciones reales del backend. No se afirma haber inspeccionado directamente Azure. No incluye filas, hashes de contrasenas ni imagenes.
 
 El [export](db-export.json) contiene tipos, longitudes en bytes, precision/escala, nulabilidad, identidad, PK, claves unicas, FK, valores predeterminados y CHECK. SQL Server no permite FK entre estas dos bases; los identificadores de cuenta en el esquema comercial se comprueban en servidor, no se dibujan como FK inexistentes.
 
@@ -936,7 +936,7 @@ La migración 026 agrega `academico.PushDispositivos` (UUID PK, hash de endpoint
 
 ## Agenda, cotizaciones y cobros · 14/12/2026
 
-Las migraciones 028/029 amplían las consultas 7, 8, 11 y 12. Son fuentes académicas nuevas; el export anterior no se presenta como si ya incluyera esta ampliación. Las relaciones siguientes son FK reales, sin cascada de borrado.
+Las migraciones 028/029 amplían las consultas 7, 8, 11 y 12. Son fuentes académicas nuevas incluidas en el export regenerado desde SQL CI. Las relaciones siguientes son FK reales, sin cascada de borrado.
 
 ```mermaid
 erDiagram

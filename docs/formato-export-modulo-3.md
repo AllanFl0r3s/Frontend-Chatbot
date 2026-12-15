@@ -10,11 +10,11 @@ servidor y verificacion_path identifica el codigo comprobable de autorizacion.
 
 ## Resultado generado desde SQL Server
 
-- docs/db-export.json: **22 tablas del negocio, 29 relaciones FK, 19 tablas con datos**.
+- Actualización 14/12/2026, después de 028/029: docs/db-export.json contiene **35 tablas del negocio, 54 relaciones FK y 28 tablas con datos**.
 - Todas las tablas tienen PK; los indices proceden de sys.indexes y las cantidades
   aproximadas de filas de sys.partitions. No se exportan filas individuales.
 - No contiene tablas de usuarios, sesiones, mensajes ni registros de migracion/semilla.
-- docs/db-inventory.json conserva el inventario tecnico anterior: 29 tablas y 31 FK,
+- docs/db-inventory.json conserva el inventario técnico completo: 42 tablas y 56 FK,
   incluidos acceso/chat e infraestructura. No usar esas cifras en Fase 0.
 - El origen sigue siendo SQL Server local CI, reconstruido con migraciones reales;
   no se declara una inspeccion directa de Azure ni conteos de sus registros.
@@ -29,6 +29,8 @@ existencia del archivo de control. La lectura del formato no equivale a haber
 iniciado ni aprobado el reto individual del curso.
 
 ## Estado de publicacion
+
+Actualización 14/12/2026: el backend `e40830863d3b1526d0191ab411ab257d876cb94a` está confirmado y subido en `feat/completar-menu-comercial`; el pin y los exports del frontend ya se actualizaron desde ese código limpio. Falta confirmar este ajuste del frontend y completar la publicación. Esta ampliación requiere ejecutar 028/029 en DW_ISTMA académica. Los pasos siguientes describen el cambio anterior del 04/12, no sustituyen la guía actual de `consultas-doce-opciones.md`.
 
 Correccion incorporada a feat/metricas-admin-y-export, desde main despues del PR #34.
 El autor tambien pidio consultas de todas las rutas para administrador. Publicar
