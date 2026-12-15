@@ -21,6 +21,7 @@ describe('Acceso guiado a la cartera de la ruta asignada', () => {
     chat.input = 'CLI-001'; chat.viewWallet();
     expect(chat.messages().at(-1)?.text).toBe('Saldo pendiente: L 3,200.00');
     expect(chat.input).toBe('CLI-001'); expect(chat.sending()).toBeFalse();
+    expect(api.sendMessage.calls.allArgs()).toEqual([['menu'], ['7'], ['7']]);
   });
   it('una cuenta sin permiso no dispara la opción 1 de otro menú', () => {
     api.sendMessage.and.returnValues(of({ reply: 'Menú' }), of({ reply: 'No tienes permiso para esa ruta' }));
@@ -42,6 +43,13 @@ describe('Acceso guiado a la cartera de la ruta asignada', () => {
     chat.viewWallet(); chat.viewWallet();
     expect(api.sendMessage).toHaveBeenCalledTimes(1);
     pending.error({}); expect(chat.sending()).toBeFalse();
+  });
+
+  it('abre cotizaciones desde el menú principal y conserva el borrador',()=>{
+    api.sendMessage.and.returnValues(of({reply:'Menú principal'}),of({reply:'Cotizaciones'}));
+    chat.input='Mi consulta';chat.viewCommercialMenu('11');
+    expect(api.sendMessage.calls.allArgs()).toEqual([['menu'],['11']]);
+    expect(chat.messages().at(-1)?.text).toBe('Cotizaciones');expect(chat.input).toBe('Mi consulta');
   });
 
   it('el menú automático sigue al saludo sin inventar mensajes del usuario y conserva el borrador', () => {

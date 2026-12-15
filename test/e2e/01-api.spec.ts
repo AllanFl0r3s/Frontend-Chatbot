@@ -24,19 +24,19 @@ test('permisos, dinero y cambio de ruta atraviesan HTTP, JWT, negocio y SQL', as
     expect((await request.patch(api + '/users/' + id, { headers: userHeaders, data: { rutaCodigo: 'S02' } })).status()).toBe(403);
     expect((await request.patch(api + '/users/' + id, { headers: adminHeaders, data: { rutaCodigo: 'S11' } })).status()).toBe(400);
     await chat('menu'); await chat('7');
-    const totals = await chat('1');
+    const totals = await chat('7');
     expect(totals).toContain('Saldo pendiente: L 3,200.00');
     expect(totals).toContain('Saldo vencido: L 1,800.00');
     expect(totals).toContain('Vence de hoy a 7 días: L 500.00');
-    await chat('menu'); await chat('7'); await chat('3');
-    expect(await chat('CLI-005')).toContain('No hay documentos con saldo');
-    await chat('menu'); await chat('7'); await chat('3');
-    expect(await chat('CLI-006')).toContain('No hay documentos con saldo');
+    await chat('menu'); await chat('7'); await chat('2');
+    expect(await chat('CLI-005')).toContain('No existen registros');
+    await chat('menu'); await chat('7'); await chat('2');
+    expect(await chat('CLI-006')).toContain('No encontré ese cliente en tu ruta');
     await chat('menu'); await chat('7');
     await assign('S02');
     expect(await chat('1')).toContain('No tienes permiso');
     await chat('menu'); await chat('8');
-    expect(await chat('1')).toContain('CLI-006');
+    expect(await chat('1')).toContain('Indica hoy');
     await assign(null);
     expect(await chat('1')).toContain('No tienes permiso');
     expect((await request.post(api + '/auth/register', { data: { nombre: 'Fixture', usuario: 'ci.no-role', email: 'fixture@example.invalid', ...credentials, roleId: 1 } })).status()).toBe(400);
@@ -65,8 +65,8 @@ test('los centavos se calculan en SQL y no se aceptan pagos mayores al documento
     expect(marker.recordset[0]?.value).toBe('Frontend-Chatbot semana-7');
     await query().query("UPDATE academico.CarteraDocumentos SET Monto=1000.05,Pagado=200.01 WHERE Numero='FAC-DEMO-CORT-S01-01'");
     await chat('menu'); await chat('7');
-    expect(await chat('1')).toContain('Saldo pendiente: L 3,200.04');
-    await chat('3'); expect(await chat('CLI-001')).toContain('Saldo: L 800.04');
+    expect(await chat('7')).toContain('Saldo pendiente: L 3,200.04');
+    await chat('2'); expect(await chat('CLI-001')).toContain('Saldo: L 800.04');
     await expect(query().query("UPDATE academico.CarteraDocumentos SET Pagado=Monto+1 WHERE Numero='FAC-DEMO-CORT-S01-01'")).rejects.toThrow();
   } finally {
     await query().query("UPDATE academico.CarteraDocumentos SET Monto=1000,Pagado=200 WHERE Numero='FAC-DEMO-CORT-S01-01'");
