@@ -212,13 +212,25 @@
           class="msg"
           [class.me]="m.from==='user'"
         >
-          <div class="bubble-wrap">
+          <div class="bubble-wrap" [class.notes-wrap]="m.from === 'bot' && ((m.text | creditNotes) || (m.text | commercialResult))">
             <div
               class="bubble"
               [class.bot]="m.from==='bot'"
               [class.user]="m.from==='user'"
             >
-              <div class="text" [innerHTML]="formatMessage(m.text)"></div>
+              <app-credit-note-summary
+                *ngIf="m.from === 'bot' && (m.text | creditNotes) as summary; else commercialMessage"
+                [summary]="summary"
+              />
+              <ng-template #commercialMessage>
+                <app-commercial-result
+                  *ngIf="m.from === 'bot' && (m.text | commercialResult) as result; else plainMessage"
+                  [result]="result"
+                />
+              </ng-template>
+              <ng-template #plainMessage>
+                <div class="text" [innerHTML]="formatMessage(m.text)"></div>
+              </ng-template>
               <div class="meta">{{ m.at | date:'shortTime' }}</div>
             </div>
           </div>
@@ -244,7 +256,8 @@
             [(ngModel)]="input"
             (input)="autoResize(ta)"
             (keydown)="onEnter($event)"
-            placeholder="Escribe tu mensaje… (máx 300)"
+            placeholder="Escribí tu consulta…"
+            aria-describedby="message-counter"
             aria-label="Mensaje para el asistente"
             rows="1"
           ></textarea>
@@ -261,7 +274,7 @@
 
         <div class="composer-meta">
           <span class="muted">Enter para enviar • Shift+Enter para salto</span>
-          <span class="counter" [class.over]="input.length > 300">
+          <span id="message-counter" class="counter" [class.over]="input.length > 300">
             {{ input.length }}/300
           </span>
         </div>

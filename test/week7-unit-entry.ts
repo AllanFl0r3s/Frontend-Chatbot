@@ -7,3 +7,7 @@ import '../src/app/core/commercial-writer.spec';
 import '../src/app/sales/sales-receipts.spec';
 import '../src/app/shared/navigation.spec';
 import '../src/app/push/push-settings.spec';
+
+import '../src/app/chat/credit-note-summary.spec';
+
+import '../src/app/chat/commercial-presentation.spec';

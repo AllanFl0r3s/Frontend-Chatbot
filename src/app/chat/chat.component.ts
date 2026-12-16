@@ -14,12 +14,16 @@ import { AuthService } from '../core/auth.service';
 import { ChatApiService, ChatReply } from './chat-api.service';
 import { EMPTY, concatMap, defer, finalize, tap } from 'rxjs';
 
+import { CommercialPresentationPipe, CreditNoteSummaryPipe } from './commercial-presentation.pipe';
+import { CommercialResultComponent } from './commercial-result.component';
+import { CreditNoteSummaryComponent } from './credit-note-summary.component';
+
 type Msg = { from: 'user' | 'bot'; text: string; at: Date };
 
 @Component({
   standalone: true,
   selector: 'app-chat',
-  imports: [CommonModule, FormsModule, PlatformHeaderComponent],
+  imports: [CommonModule, FormsModule, PlatformHeaderComponent, CreditNoteSummaryComponent, CommercialResultComponent, CommercialPresentationPipe, CreditNoteSummaryPipe],
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.css'],
 })

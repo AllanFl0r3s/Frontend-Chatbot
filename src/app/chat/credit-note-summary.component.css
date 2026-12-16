@@ -1,0 +1,12 @@
+:host { display: block; font-size: 14px; line-height: 1.45; }
+h3 { margin: 2px 0 14px; color: #08496c; font-size: 15px; line-height: 1.4; }
+ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+li { border: 1px solid #d5e0e9; border-radius: 12px; padding: 14px; background: #f8fbfd; overflow-wrap: anywhere; }
+.client-name { color: #12354a; font-weight: 650; }
+.client-code { color: #526675; font-size: 12px; margin-top: 4px; }
+dl { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin: 12px 0 0; padding-top: 10px; border-top: 1px solid #dfe8ee; }
+dt { color: #526675; font-size: 12px; }
+dd { margin: 3px 0 0; color: #12354a; font-weight: 650; font-variant-numeric: tabular-nums; }
+.total { text-align: right; }
+.total dd { font-size: 17px; color: #08496c; }
+p { margin: 14px 0 2px; color: #526675; white-space: pre-wrap; }
