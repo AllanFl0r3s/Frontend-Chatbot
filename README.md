@@ -1,6 +1,23 @@
 LEARN-CAP-72EA885A
 # Chatbot académico — Istmania
 
+## Manual y demostración actualizados, 16/12/2026
+
+La réplica académica ofrece doce opciones de consulta y operaciones de clientes,
+ventas y comprobantes. El [manual de usuario por rol](docs/manual.md) explica
+acceso, PWA, inventario central, recibos, métricas, ubicación, avisos y auditoría.
+El [guion de cuatro pasos](docs/guion-demostracion.md) sirve para ensayar la
+presentación. [Preparación de semana 10](docs/bitacora/semana-10.md).
+
+Cotizaciones, cobros y agenda se consultan sobre registros ficticios; no se
+incluyen formularios para crearlos o aprobarlos. Esta es una demostración,
+pendiente de integración y validación empresarial para operar con datos reales.
+
+El export del curso actualmente contiene **35 tablas de negocio y 54 relaciones**;
+su procedencia declarada es SQL CI aislado, no una inspección nueva de Azure.
+Las secciones siguientes conservan estados históricos de semanas anteriores.
+
+
 ## Semana 8 · cierre preparado
 
 Formato del modulo 3 ya consultado: [export del curso](docs/db-export.json) con
