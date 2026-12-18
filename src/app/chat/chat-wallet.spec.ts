@@ -16,6 +16,12 @@ describe('Acceso guiado a la cartera de la ruta asignada', () => {
     expect(formatted).toContain('<b>L 3,200.00</b> &amp; saldo');
     expect(chat.formatMessage('')).toBe('');
   });
+  it('presenta la etiqueta de promoción sin cambiar el mensaje del usuario ni permitir HTML', () => {
+    const text = 'Futura, no debe mostrarse en noviembre <img src=x> L 25.00';
+    expect(chat.formatMessage(text, 'bot')).toContain('Promoción de diciembre de demostración &lt;img');
+    expect(chat.formatMessage(text, 'user')).toContain('Futura, no debe mostrarse en noviembre &lt;img');
+    expect(chat.formatMessage(text, 'bot')).toContain('<b>L 25.00</b>');
+  });
   it('muestra el saldo del servidor y conserva el borrador del usuario', () => {
     api.sendMessage.and.returnValues(of({ reply: 'Menú' }), of({ reply: 'Cartera y vencimientos' }), of({ reply: 'Saldo pendiente: L 3,200.00' }));
     chat.input = 'CLI-001'; chat.viewWallet();

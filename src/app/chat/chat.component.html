@@ -229,7 +229,7 @@
                 />
               </ng-template>
               <ng-template #plainMessage>
-                <div class="text" [innerHTML]="formatMessage(m.text)"></div>
+                <div class="text" [innerHTML]="formatMessage(m.text, m.from)"></div>
               </ng-template>
               <div class="meta">{{ m.at | date:'shortTime' }}</div>
             </div>

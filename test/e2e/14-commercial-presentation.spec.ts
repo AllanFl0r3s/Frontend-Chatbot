@@ -5,7 +5,7 @@ test('promociones, cartera, visitas e historial conservan datos y detalles en m�
   await page.route('**/perfil', route => route.fulfill({ json: {} }));
   const provenance = '\n\nRuta S01 · Consultado: 2026-12-14. Datos ficticios. La hora de consulta no es la de sincronización; pueden faltar documentos pendientes de sincronizar. Escribe “atrás” para volver.';
   const replies: Record<string, string> = {
-    '6': 'Encontré 2 promociones disponibles.\nMostrando 1-2:\n\n1) Quartz agua purificada botella 600 ml | Promo DEMO: Compra 6 botellas y recibe 1 gratis. Sujeto a stock; sin validez comercial. (SKU: PT990000001)\n2) Vitalit naranja mandarina 600 ml | Promo DEMO: Promoción de diciembre. (SKU: PT990000004)\n\nEscribe el número de la opción para consultar stock.\nEscribe "mensaje 1" para generar texto listo para cliente.\nNo hay más promociones.',
+    '6': 'Encontré 2 promociones disponibles.\nMostrando 1-2:\n\n1) Quartz agua purificada botella 600 ml | Promo DEMO: Compra 6 botellas y recibe 1 gratis. Sujeto a stock; sin validez comercial. (SKU: PT990000001)\n2) Vitalit naranja mandarina 600 ml | Promo DEMO: Futura, no debe mostrarse en noviembre (SKU: PT990000004)\n\nEscribe el número de la opción para consultar stock.\nEscribe "mensaje 1" para generar texto listo para cliente.\nNo hay más promociones.',
     '7': 'Saldo pendiente: L 18,420.25\nSaldo vencido: L 8,341.75\nVence de hoy a 7 días: L 10,078.50\nFacturas: 10\nMostrando 1 a 1 de 1.' + provenance,
     '8': 'Codigo: CLI-001\nCliente: Pulpería Doña Rosa · San Pedro Sula\nRuta: S01\nFecha: 2026-12-14\nEstado: Visitado\nPeríodo: 2026-12-14 al 2026-12-14.\nMostrando 1 a 1 de 1.\nSolo se cuentan visitas confirmadas de ResultadosVisita; los registros antiguos sin resultado no acreditan cumplimiento.' + provenance,
     '9': 'Pulpería La Bendición · San Pedro Sula\n\n1) Quartz agua purificada botella 600 ml [DEMO-PROMO-1] · SKU PT990000001\nCompra 6 botellas y recibe 1 botella.\nPromoción de demostración: sujeta a disponibilidad.\nVigencia: 27/11/2026 al 31/12/2026.\nRegistros de compra: 2. Stock reportado: 115 (unidad de la fuente).\n\nDatos ficticios · Consultado: 14/12/2026\nActualización de promociones no registrada. El stock puede cambiar.',
@@ -36,6 +36,13 @@ test('promociones, cartera, visitas e historial conservan datos y detalles en m�
       await expect(detail).toHaveAttribute('open', '');
       await composer.fill('');
       await detail.locator('summary').click();
+    }
+    if (option === '6') {
+      const promotion = result.getByRole('listitem').nth(1);
+      await promotion.locator('summary').click();
+      await expect(promotion).toContainText('Promoción de diciembre de demostración');
+      await expect(promotion).not.toContainText('no debe mostrarse');
+      await promotion.locator('summary').click();
     }
     if (option === '7') {
       for (const amount of ['L 18,420.25', 'L 8,341.75', 'L 10,078.50']) await expect(result).toContainText(amount);

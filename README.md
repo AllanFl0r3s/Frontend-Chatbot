@@ -1,79 +1,120 @@
 LEARN-CAP-72EA885A
-# Chatbot académico — Istmania
+# Istmania - Asistente comercial
 
-## Manual y demostración actualizados, 16/12/2026
+Demostración académica de un asistente comercial para vendedores, supervisores y administradores. Reúne doce opciones de consulta y permite registrar clientes y ventas, controlar existencias de bodega central, adjuntar comprobantes y consultar métricas desde PC o celular.
 
-La réplica académica ofrece doce opciones de consulta y operaciones de clientes,
-ventas y comprobantes. El [manual de usuario por rol](docs/manual.md) explica
-acceso, PWA, inventario central, recibos, métricas, ubicación, avisos y auditoría.
-El [guion de cuatro pasos](docs/guion-demostracion.md) sirve para ensayar la
-presentación. [Preparación de semana 10](docs/bitacora/semana-10.md).
+**[Abrir la aplicación](https://frontend-chatbot-alpha-six.vercel.app/login)** · **[Manual ilustrado](docs/manual.md)** · **[Recorrido guiado](docs/guion-demostracion.md)**
 
-Cotizaciones, cobros y agenda se consultan sobre registros ficticios; no se
-incluyen formularios para crearlos o aprobarlos. Esta es una demostración,
-pendiente de integración y validación empresarial para operar con datos reales.
+La aplicación utiliza una réplica con datos ficticios, sin validez comercial o fiscal. La integración con los sistemas y reglas reales de Istmania requiere validación empresarial y una prueba piloto.
 
-El export del curso actualmente contiene **35 tablas de negocio y 54 relaciones**;
-su procedencia declarada es SQL CI aislado, no una inspección nueva de Azure.
-Las secciones siguientes conservan estados históricos de semanas anteriores.
+## Funciones del chatbot
 
+Para iniciar una consulta, escribí `menu` y seguí los pasos de la opción elegida. Los resultados y documentos dependen de la ruta, período y permisos de la cuenta.
 
-## Semana 8 · cierre preparado
+| Opción | Función |
+| --- | --- |
+| 1 | Consultar stock y existencias por bodega. |
+| 2 | Consultar productos y cantidades de un pedido. |
+| 3 | Consultar ventas por los filtros disponibles. |
+| 4 | Consultar proyecciones registradas en la fuente de datos. |
+| 5 | Consultar clientes y documentos de notas de crédito. |
+| 6 | Consultar promociones vigentes y sus condiciones. |
+| 7 | Consultar cartera, saldos, vencimientos, atraso y totales de ruta. |
+| 8 | Consultar agenda, visitas confirmadas, pendientes, motivos y cumplimiento. |
+| 9 | Consultar promociones sugeridas según cliente, historial y disponibilidad. |
+| 10 | Consultar historial de compras, productos y clientes sin compras. |
+| 11 | Consultar cotizaciones, descuentos, ahorro y totales proyectados o aprobados. |
+| 12 | Consultar cobros, recibos, aplicaciones a facturas y totales por vendedor. |
 
-Formato del modulo 3 ya consultado: [export del curso](docs/db-export.json) con
-**22 tablas del negocio y 29 relaciones**; 19 tablas tienen datos. El inventario
-tecnico completo de 29 tablas/31 FK queda en docs/db-inventory.json. Usar las
-cifras del export del curso en Fase 0. [Detalle](docs/formato-export-modulo-3.md).
+Cotizaciones, cobros y agenda de visitas se consultan sobre registros preparados. Esta edición no incorpora formularios para crearlos o aprobarlos. La proyección consultada procede de SQL; no se presenta como un modelo predictivo de IA entrenado. El lector de códigos de barras y OCR están fuera del alcance acordado.
 
-[Guia de entrega y cinco recorridos](docs/entrega-semana-8.md),
-[seguridad](docs/seguridad.md), [bitacora](docs/bitacora/semana-8.md) y
-[modelo/export real](docs/db-export.json): 22 tablas comerciales y 29 FK.
-Supervisor, comprobantes, auditoria y menu lateral estan en main. Este cierre
-agrega evidencia, escape de HTML y control de moderacion externa; requiere PR.
+## Operaciones y reportes
 
-HTTPS, cabeceras, token, privacidad y rechazo sin sesion comprobados el 04/12.
-PR #34 publicado y CI/Vercel aprobados. El nuevo [selector de rutas para admin](docs/metricas-administrador.md)
-y la correccion del formato estan preparados en feat/metricas-admin-y-export.
-Falta publicar backend primero, fijar su SHA y completar los cinco recorridos HTTPS autenticados
-antes de ejecutar Publicar semana-8.
-No se ha creado el release ni se certifica una comprobacion pendiente.
+- **Clientes:** alta de pulperías en la ruta autorizada, con ubicación opcional y enlace a Google Maps.
+- **Ventas e inventario:** cantidades y precio validados; descuento de bodega central, aviso de inventario bajo y rechazo si se supera el stock disponible.
+- **Comprobantes:** descarga del recibo de venta en PNG, carga de imagen PNG o JPG y descarga privada del archivo guardado.
+- **Métricas:** pulperías que más compran y productos más vendidos, filtros por período y exportación PDF.
+- **Panel del administrador:** monto vendido, unidades, embudo de clientes y exportación CSV.
+- **Auditoría:** eventos de creación de cliente, registro de venta y carga de comprobante.
+- **Avisos:** notificaciones Web Push de ventas, con permiso del dispositivo y suscripción activa.
+- **PWA:** instalación en navegadores compatibles, diseño adaptable y estructura/ayuda disponible sin conexión después de cargarse. Las consultas actualizadas y operaciones de escritura requieren internet.
 
-Los apartados antiguos conservan su estado historico; el estado vigente esta en
-la guia de entrega. Publicar backend primero y actualizar scripts/ci/backend-ref.
+Una venta nueva actualiza historial, métricas y existencias; no genera automáticamente deuda en cartera. El recibo descargado de una venta y el recibo de cobro de la opción 12 son documentos distintos.
 
-## Semana 7
+## Roles y permisos
 
-Entrega principal: Frontend-Chatbot. Estrategia por riesgo en [docs/pruebas.md](docs/pruebas.md), resultados en [bitácora de semana 7](docs/bitacora/semana-7.md) y pasos de publicación en [preparación del PR](docs/preparacion-pr-semana-7.md).
+| Rol | Acceso principal |
+| --- | --- |
+| Vendedor | Consultas y métricas de su ruta; alta de clientes, registro de ventas propias y comprobantes. |
+| Supervisor | Consulta y seguimiento de su ruta, sin registro de ventas/clientes ni administración de usuarios. |
+| Administrador | Consultas globales o por ruta, panel, CSV, usuarios y auditoría. Las operaciones comerciales respetan sus permisos y ruta aplicable. |
 
-El nuevo flujo añade **Consultar mi cartera** al chat y verifica login, permisos, saldos, pulperías y logout con Angular, Nest y SQL reales. La rama preparada es `semana-7/pipeline-cartera`. El pipeline está en [.github/workflows/ci.yml](.github/workflows/ci.yml). main ya está protegida con PR y dos comprobaciones obligatorias.
+Los permisos se verifican en el servidor. Cambiar una URL o indicar otra ruta no concede acceso. Las credenciales de demostración se entregan por un canal privado; el repositorio y el manual no publican contraseñas de usuarios.
 
-Las pruebas y la compilación pasaron localmente. **Actions remoto, el nuevo PR mezclado, la publicación de este flujo y el release semana-7 todavía requieren el commit y push del propietario y su verificación posterior.** No se presenta un workflow local como evidencia de CI remoto en verde.
+## Vistas de la demostración
 
-Aplicación principal: [frontend-chatbot-alpha-six.vercel.app](https://frontend-chatbot-alpha-six.vercel.app). Las bases y cuentas CI son independientes de Azure. El workflow manual [Publicar semana-7](.github/workflows/release-semana-7.yml) comprueba CI, PR, protección, documentos y commits antes de publicar el release.
+Capturas del entorno local con datos ficticios. Ilustran la interfaz y no sustituyen evidencia de una prueba en producción.
 
-## Historial de semanas 5 y 6
+### Registrar una venta
 
-> Avance 23/11/2026: el backend local ya tiene historial de compras y promociones sugeridas con datos ficticios. No requiere cambiar las pantallas Angular. Las copias de la migración 006 y su verificador 007 están en database; la migración 006 ya se aplicó y verificó en Azure; la publicación del backend y su prueba pública siguen pendientes. Ver docs/replica-historial-promociones.md.
+![Venta confirmada, existencias restantes y acciones para descargar o adjuntar el recibo](docs/assets/manual-demo/04-venta-guardada.png)
 
-Aplicación: https://chatbot-clase-vista-previa.vercel.app
+### Cotizaciones y control comercial
 
-Backend: https://chatbotbackendlocal-1.onrender.com/health
+![Cotización aprobada con los totales proyectado y aprobado separados](docs/assets/manual-demo/opcion-11-aprobada.png)
 
-Frontend Angular con API NestJS en [ChatbotBackendLocal](https://github.com/AllanFl0r3s/ChatbotBackendLocal), Render y bases Azure SQL. Proyecto académico con datos ficticios; el catálogo local es anterior al publicado.
+### Métricas de compras
 
-El alcance incluye acceso, las seis consultas comerciales con datos ficticios, visitas autorizadas y administración por rol. El menú completo está implementado y su migración SQL está aplicada en Azure, según la revisión del 14/11. El 21/11 se repitieron las pruebas y compilaciones locales. Falta confirmar el código desplegado y repetir los recorridos públicos. No se certifica IA conversacional general.
+![Reporte de pulperías con filtros y descarga PDF](docs/assets/manual-demo/08-metricas-pulperias.png)
 
-- [Arquitectura: contexto, contenedores, capas y carpetas](docs/arquitectura.md).
-- [Decisión 1: entorno académico separado](docs/decisiones/001-separar-entorno-academico.md).
-- [Decisión 2: permisos de visitas en el backend](docs/decisiones/002-autorizar-visitas-en-backend.md).
-- [Segundo flujo propuesto y verificación local](docs/segundo-flujo.md).
-- [Bitácora de semana 6 y uso de IA](docs/bitacora/semana-6.md).
-- [Preparación de issues y PR](docs/preparacion-pr-semana-6.md).
+## Acceso y recorrido
 
-- [Pruebas con usuarios: guion y resultados](docs/pruebas-usuarios.md).
-- [Bitácora de semana 5](docs/bitacora/semana-5.md).
-- [Hallazgos y prioridades](docs/hallazgos-semana-5.md).
-- [Configuración de despliegue](docs/despliegue-cloud.md).
-- [Menú completo: ejemplos, datos y publicación](docs/menu-academico.md).
+Aplicación: [Istmania](https://frontend-chatbot-alpha-six.vercel.app/login). Estado del servidor: [endpoint de salud](https://chatbotbackendlocal-1.onrender.com/health). Backend: [ChatbotBackendLocal](https://github.com/AllanFl0r3s/ChatbotBackendLocal).
 
-Entrega de semana 6 en preparación: faltan pruebas con participantes, elección final del segundo flujo, verificación pública, dos PR fusionados con sus issues y etiqueta/release semana-6. El 21/11 la página de acceso respondió 200; la API de Render agotó el plazo de espera de 45 segundos. Las credenciales se comparten privadamente. La documentación de semanas anteriores conserva el estado registrado en cada fecha.
+| Paso | Pantalla | Operación |
+| --- | --- | --- |
+| 1 | [/login](https://frontend-chatbot-alpha-six.vercel.app/login) | Ingresar con una cuenta de demostración del rol correspondiente. |
+| 2 | [/chat](https://frontend-chatbot-alpha-six.vercel.app/chat) | Consultar stock y cartera o cotizaciones; abrir los detalles. |
+| 3 | [/sales/new](https://frontend-chatbot-alpha-six.vercel.app/sales/new) | Registrar una venta y adjuntar el recibo desde Mis ventas. |
+| 4 | [/metrics](https://frontend-chatbot-alpha-six.vercel.app/metrics) | Consultar resultados y descargar PDF. El administrador dispone además de panel y auditoría. |
+
+El [manual ilustrado por rol](docs/manual.md) explica cada procedimiento. El [guion de demostración](docs/guion-demostracion.md) ofrece un recorrido de 8 a 10 minutos para el expositor; es independiente del manual del usuario.
+
+## Tecnología y datos
+
+Frontend Angular y TypeScript; API NestJS; bases SQL Server. Frontend en Vercel y backend en Render, con bases académicas en Azure SQL. Las pruebas utilizan bases CI independientes.
+
+El [export del curso](docs/db-export.json) contiene **35 tablas de negocio y 54 relaciones**. El [inventario técnico](docs/db-inventory.json) contiene 42 tablas y 56 relaciones. Los archivos declaran su fecha y procedencia: metadatos de SQL CI aislado, sin filas individuales. No se presentan como una exportación nueva de Azure.
+
+- [Arquitectura](docs/arquitectura.md) y [modelo de datos](docs/modelo-datos.md).
+- [Decisiones de arquitectura](docs/decisiones/001-separar-entorno-academico.md).
+- [Seguridad](docs/seguridad.md) y [permisos](docs/permisos.md), con el historial de cambios documentado.
+- [Operación, monitoreo y restauración](docs/operacion.md).
+- [Avisos del celular](docs/avisos-celular.md) y [alcance de las doce opciones](docs/consultas-doce-opciones.md).
+
+## Desarrollo y validación
+
+Requisito: Node.js 22 y la configuración de la [guía de despliegue](docs/despliegue-cloud.md). Para el frontend:
+
+```powershell
+npm ci
+npm run test:unit:ci
+npm run test:e2e:types
+$env:PUBLIC_API_URL = 'https://chatbotbackendlocal-1.onrender.com'
+npm run build:cloud
+```
+
+La integración y los recorridos completos requieren el backend fijado en `scripts/ci/backend-ref`, SQL Server local de pruebas y la configuración de `scripts/ci/environment.cjs`. El [pipeline de GitHub Actions](.github/workflows/ci.yml) prepara ese entorno, aplica las migraciones y ejecuta las comprobaciones. No utilizar las bases de producción para ejecutar las pruebas.
+
+La [estrategia de pruebas](docs/pruebas.md) y las bitácoras distinguen validaciones locales, recepción física de avisos y comprobaciones públicas. La instalación y recepción de Web Push se comprobaron en Android; no se acredita una prueba física de iPhone.
+
+## Documentación de la entrega
+
+- [Manual de usuario ilustrado](docs/manual.md).
+- [Guion y cuatro pasos del recorrido](docs/guion-demostracion.md).
+- [Bitácora y estado de semana 10](docs/bitacora/semana-10.md).
+- [Bitácora de semana 9](docs/bitacora/semana-9.md).
+- [Bitácora de semana 8](docs/bitacora/semana-8.md).
+- [README histórico anterior](docs/historial/readme-anterior-2026-12-17.md).
+
+La bitácora de semana 10 conserva los pasos de publicación y verificación pendientes. El guion escrito no se declara como una presentación ya publicada y este avance no acredita la auditoría final del curso ni el release `semana-10`.

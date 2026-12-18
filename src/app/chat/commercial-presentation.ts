@@ -1,3 +1,8 @@
+/** Display name for a legacy demo fixture; its dates and conditions stay intact. */
+export function promotionDisplayText(text: string): string {
+  return text.replaceAll('Futura, no debe mostrarse en noviembre', 'Promoción de diciembre de demostración');
+}
+
 export interface ResultCard {
   title: string;
   tag?: string;
@@ -21,7 +26,7 @@ const field = (label: string, value: string) => ({ label, value, emphasis: /^L -
 
 /** Only recognize complete, known server replies. Unknown formats keep their original text. */
 export function parseCommercialPresentation(text: string): CommercialPresentation | null {
-  const source = text.trim().replace(/\r\n/g, '\n');
+  const source = promotionDisplayText(text).trim().replace(/\r\n/g, '\n');
   const promo = /^Encontré \d+ promociones (?:disponibles\.|para .+\.)\nMostrando \d+-\d+:\n\n/.exec(source);
   if (promo) {
     const end = source.indexOf('\n\nEscribe el número de la opción para consultar stock.');

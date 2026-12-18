@@ -22,3 +22,13 @@ Los requisitos de commits y días distintos deben comprobarse al publicar. No se
 Se amplió el manual a 18 páginas con 15 capturas y pies de imagen que explican la acción y el resultado esperado. Las imágenes están en docs/assets/manual-demo/ y se referencian desde docs/manual.md. Se capturaron acceso, menú, venta, comprobantes, métricas, panel y auditoría sobre el entorno CI local; los ejemplos visuales del chat utilizan respuestas ficticias controladas. No se presentan como evidencia nueva de producción.
 
 Los recorridos locales de métricas, venta/comprobante, auditoría y panel pasaron; los datos de las ventas creadas por los recorridos se limpian con sus rutinas de prueba. Se revisó la edición PDF página por página. Se conserva el manual original de la universidad y la primera edición de texto.
+
+## Pulido final del README y las promociones, 17/12/2026
+
+Se reorganizó el README alrededor del producto actual: doce opciones, operaciones de venta y comprobantes, roles, capturas, recorrido, tecnologías y documentación. El texto anterior se conservó en docs/historial/readme-anterior-2026-12-17.md para evitar mezclar pendientes históricos con el alcance vigente.
+
+La descripción heredada “Futura, no debe mostrarse en noviembre” se presenta como “Promoción de diciembre de demostración” en las respuestas del bot y tarjetas. Es un ajuste de presentación del frontend: conserva fechas, condiciones, importes y reglas de elegibilidad de la fuente. Los mensajes escritos por el usuario no se sustituyen y el escape de HTML se mantiene.
+
+Validación del ajuste: 75 unitarias de frontend en Node, tipado E2E, cinco comprobaciones de configuración de seguridad/export y compilación cloud correctas. El recorrido visual de promociones, cartera, visitas, historial, cotizaciones y cobros pasó en tamaños de PC y móvil. La revisión funcional previa de este día había aprobado 391 pruebas del backend y 15 recorridos E2E completos; no se repitió toda esa batería para un cambio de etiqueta.
+
+Se observó el commit local del propietario 9f41850 con el manual y sus imágenes. La reorganización del README y este ajuste de texto quedan como cambios posteriores pendientes de commit/publicación. No se creó el release semana-10 ni se modificó la base de Azure.

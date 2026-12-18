@@ -13,6 +13,7 @@ import { PlatformHeaderComponent } from '../shared/platform-header.component';
 import { AuthService } from '../core/auth.service';
 import { ChatApiService, ChatReply } from './chat-api.service';
 import { EMPTY, concatMap, defer, finalize, tap } from 'rxjs';
+import { promotionDisplayText } from './commercial-presentation';
 
 import { CommercialPresentationPipe, CreditNoteSummaryPipe } from './commercial-presentation.pipe';
 import { CommercialResultComponent } from './commercial-result.component';
@@ -254,9 +255,10 @@ showCompanyProfile = signal(false);
     }, 0);
   }
 
-  formatMessage(text: string): string {
+  formatMessage(text: string, from: 'user' | 'bot' = 'bot'): string {
     if (!text) return '';
-    const escaped = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    const display = from === 'bot' ? promotionDisplayText(text) : text;
+    const escaped = display.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     return escaped.replace(/L\s[\d,]+\.\d{2}/g, '<b>$&</b>');
   }
