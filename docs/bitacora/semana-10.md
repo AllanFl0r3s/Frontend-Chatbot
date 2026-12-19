@@ -32,3 +32,9 @@ La descripción heredada “Futura, no debe mostrarse en noviembre” se present
 Validación del ajuste: 75 unitarias de frontend en Node, tipado E2E, cinco comprobaciones de configuración de seguridad/export y compilación cloud correctas. El recorrido visual de promociones, cartera, visitas, historial, cotizaciones y cobros pasó en tamaños de PC y móvil. La revisión funcional previa de este día había aprobado 391 pruebas del backend y 15 recorridos E2E completos; no se repitió toda esa batería para un cambio de etiqueta.
 
 Se observó el commit local del propietario 9f41850 con el manual y sus imágenes. La reorganización del README y este ajuste de texto quedan como cambios posteriores pendientes de commit/publicación. No se creó el release semana-10 ni se modificó la base de Azure.
+
+## Corrección de auditoría de dependencias, 19/12/2026
+
+El PR #53 falló en `npm audit --audit-level=critical`, antes de ejecutar las pruebas del frontend. La versión transitiva Vite 7.3.7 estaba afectada por [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). Se fijó Vite 7.3.8 mediante `overrides` y se actualizó el lockfile, conservando Angular 20 y la comprobación de seguridad del pipeline.
+
+La auditoría local con el umbral del pipeline terminó correctamente, sin vulnerabilidades críticas. Persisten avisos de otras severidades que requieren una revisión separada; no se declara el árbol libre de vulnerabilidades. Pasaron 75 unitarias, tipado E2E y las comprobaciones de seguridad, export y configuración cloud.
