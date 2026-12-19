@@ -10,7 +10,7 @@ Se preparó [un recorrido de cuatro pasos con URLs y guion](../guion-demostracio
 
 - Confirmar y probar una cuenta publicada por cada rol; entregar credenciales por un canal privado.
 - Ensayar el recorrido en producción con las pantallas actualizadas y guardar evidencia de lo observado.
-- Publicar la presentación del producto y enlazarla desde el README. El guion escrito no se declara como presentación ya publicada.
+- Integrar en main la presentación del producto preparada el 19/12 y enlazada desde el README.
 - Verificar si el export existente cumple la exigencia del docente de base real: su fuente declarada es SQL CI aislado. Si exige la base desplegada, regenerarlo desde la réplica académica de Azure, sin usar datos de la empresa.
 - Publicar los documentos mediante commit y PR, completar CI y preparar el release o etiqueta semana-10 después de las verificaciones. No se creó ese release en este avance.
 - Realizar la auditoría final de la plataforma universitaria. No se promete una nota ni se acredita esa auditoría con pruebas locales.
@@ -38,3 +38,9 @@ Se observó el commit local del propietario 9f41850 con el manual y sus imágene
 El PR #53 falló en `npm audit --audit-level=critical`, antes de ejecutar las pruebas del frontend. La versión transitiva Vite 7.3.7 estaba afectada por [GHSA-p4f5-76q4-ffq7](https://github.com/advisories/GHSA-p4f5-76q4-ffq7). Se fijó Vite 7.3.8 mediante `overrides` y se actualizó el lockfile, conservando Angular 20 y la comprobación de seguridad del pipeline.
 
 La auditoría local con el umbral del pipeline terminó correctamente, sin vulnerabilidades críticas. Persisten avisos de otras severidades que requieren una revisión separada; no se declara el árbol libre de vulnerabilidades. Pasaron 75 unitarias, tipado E2E y las comprobaciones de seguridad, export y configuración cloud.
+
+## Presentación del producto, 19/12/2026
+
+El PR #53 se fusionó después de aprobar las ocho comprobaciones de GitHub, incluidos los recorridos E2E con SQL. Se preparó una presentación editable de once diapositivas con notas del expositor y una copia visual pública en docs/presentacion.md, enlazada desde el README. Incluye las doce consultas, roles, venta, comprobante, métricas, cotizaciones, arquitectura y alcance de la integración empresarial. Las capturas proceden del entorno local y se identifican como ilustraciones con datos ficticios.
+
+La presentación se revisó diapositiva por diapositiva. Este avance no crea el release semana-10 ni acredita la auditoría universitaria, las cuentas de demostración desplegadas o una nueva exportación desde Azure.
