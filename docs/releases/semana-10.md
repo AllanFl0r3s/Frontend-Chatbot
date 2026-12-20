@@ -15,6 +15,6 @@ Se mejoró la presentación de las consultas comerciales y se separaron los impo
 
 ## Límites de esta versión
 
-El export incluido procede de SQL CI y lo declara expresamente. La regeneración desde Azure queda pendiente por un rechazo de acceso al portal. También siguen pendientes la auditoría universitaria y la revisión de las alertas recientes del monitor externo.
+El export incluido procede de SQL CI y lo declara expresamente. La regeneración desde Azure queda pendiente por un rechazo de acceso al portal. También sigue pendiente la auditoría universitaria. El monitor se recuperó y cerró su alerta durante la revisión del 19/12; los fallos anteriores quedan documentados en el estado de entrega.
 
 Las cotizaciones, cobros y agenda se consultan sobre registros preparados. Esta edición no incorpora formularios para crearlos o aprobarlos. La integración empresarial requiere fuentes autorizadas, reglas reales y un piloto. Esta publicación identifica una versión académica y no declara completada la evaluación del curso.

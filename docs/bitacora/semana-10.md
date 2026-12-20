@@ -25,7 +25,7 @@ Se verificaron en la aplicación publicada el acceso administrativo a usuarios y
 
 Se observó un rechazo de autorización al portal de Azure después del inicio de sesión. El responsable reportó el mismo problema desde otra computadora y una solicitud sin respuesta a soporte de Unitec. No se cambió la procedencia declarada del export CI ni se modificaron permisos de Azure.
 
-El backend respondió con estado de salud correcto después de sondeos iniciales sin respuesta en treinta segundos. Existen ejecuciones recientes fallidas del monitor externo y una alerta abierta; su diagnóstico continúa pendiente. Las consultas autenticadas de usuarios y métricas sí devolvieron datos en esta sesión. No se presenta esta revisión como una nueva ejecución de las doce opciones ni como auditoría universitaria aprobada.
+El backend respondió con estado de salud correcto después de sondeos iniciales sin respuesta en treinta segundos. Se observaron ejecuciones anteriores fallidas del monitor externo. Después, la ejecución 50567699882 terminó correctamente y cerró automáticamente la alerta #50 el 19/12 a las 19:58 de Honduras. No se atribuye una causa no comprobada a los fallos anteriores. Las consultas autenticadas de usuarios y métricas sí devolvieron datos en esta sesión. No se presenta esta revisión como una nueva ejecución de las doce opciones ni como auditoría universitaria aprobada.
 
 ## Manual ilustrado
 

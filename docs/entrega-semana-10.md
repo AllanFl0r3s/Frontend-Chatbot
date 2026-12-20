@@ -37,7 +37,7 @@ Al iniciar el cierre del 19/12/2026, `main` tenía 136 commits en 24 fechas dist
 
 Los PR [53](https://github.com/AllanFl0r3s/Frontend-Chatbot/pull/53) y [54](https://github.com/AllanFl0r3s/Frontend-Chatbot/pull/54) aprobaron sus comprobaciones y se integraron en `main`. El pipeline de `main` para el commit `77b7126` también terminó correctamente. Los recorridos CI no sustituyen la auditoría de la plataforma universitaria.
 
-En la revisión pública de esta noche, el frontend respondió correctamente y `/health` devolvió `{"status":"ok"}`. Hubo sondeos iniciales sin respuesta dentro de treinta segundos y existen fallos recientes del monitor externo. La revisión operativa de esas alertas sigue pendiente; no se atribuye una causa sin revisar sus resultados.
+En la revisión pública de esta noche, el frontend respondió correctamente y `/health` devolvió `{"status":"ok"}`. Hubo sondeos iniciales sin respuesta dentro de treinta segundos y fallos anteriores del monitor externo. La [ejecución 50567699882](https://github.com/AllanFl0r3s/Frontend-Chatbot/actions/runs/50567699882), iniciada a las 01:57:55 UTC del 20/12 (19:57:55 del 19/12 en Honduras), terminó correctamente y el monitor cerró automáticamente la alerta #50. No se atribuye una causa a los fallos previos ni se promete disponibilidad continua a partir de un sondeo correcto.
 
 ## Pendientes externos
 
