@@ -15,3 +15,8 @@ for (const name of ['push.service.ts', 'push-transport.ts']) {
     throw Error(`La evidencia ${name} no coincide con el backend fijado por SHA.`);
 }
 console.log('Envío push e integración web-push coinciden con el backend del pipeline.');
+const auditSource = fs.readFileSync(path.join(backend, 'database/academic/022_comprobantes_auditoria.sql'));
+const auditCopy = fs.readFileSync('backend-verification/022_comprobantes_auditoria.sql');
+if (normalize(auditSource) !== normalize(auditCopy))
+  throw Error('La evidencia de auditoría no coincide con el backend fijado por SHA.');
+console.log('Triggers de auditoría coinciden con el backend del pipeline.');

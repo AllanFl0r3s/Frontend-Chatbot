@@ -80,6 +80,7 @@ Copy-Item -LiteralPath $permissionSource -Destination $permissionTarget
 foreach ($pushFile in @('push.service.ts', 'push-transport.ts')) {
     Copy-Item -LiteralPath (Join-Path $BackendDirectory "src/push/$pushFile") -Destination (Join-Path $frontRoot "backend-verification/$pushFile")
 }
+Copy-Item -LiteralPath (Join-Path $BackendDirectory 'database/academic/022_comprobantes_auditoria.sql') -Destination (Join-Path $frontRoot 'backend-verification/022_comprobantes_auditoria.sql')
 git -C $BackendDirectory diff --quiet HEAD -- src/route-access/route-access.service.ts
 $permissionUncommitted = ($LASTEXITCODE -ne 0)
 $export = [ordered]@{
