@@ -3,7 +3,7 @@ LEARN-CAP-72EA885A
 
 Demostración académica de un asistente comercial para vendedores, supervisores y administradores. Reúne doce opciones de consulta y permite registrar clientes y ventas, controlar existencias de bodega central, adjuntar comprobantes y consultar métricas desde PC o celular.
 
-**[Abrir la aplicación](https://frontend-chatbot-alpha-six.vercel.app/login)** · **[Manual ilustrado](docs/manual.md)** · **[Recorrido guiado](docs/guion-demostracion.md)** · **[Presentación del producto](docs/presentacion.md)**
+**[Abrir la aplicación](https://frontend-chatbot-alpha-six.vercel.app/login)** · **[Manual ilustrado](docs/manual.md)** · **[Recorrido guiado](docs/guion-demostracion.md)** · **[Presentación del producto](docs/presentacion.md)** · **[Estado de entrega](docs/entrega-semana-10.md)**
 
 La aplicación utiliza una réplica con datos ficticios, sin validez comercial o fiscal. La integración con los sistemas y reglas reales de Istmania requiere validación empresarial y una prueba piloto.
 
@@ -117,4 +117,4 @@ La [estrategia de pruebas](docs/pruebas.md) y las bitácoras distinguen validaci
 - [Bitácora de semana 8](docs/bitacora/semana-8.md).
 - [README histórico anterior](docs/historial/readme-anterior-2026-12-17.md).
 
-La bitácora de semana 10 conserva los pasos de publicación y verificación pendientes. El guion escrito no se declara como una presentación ya publicada y este avance no acredita la auditoría final del curso ni el release `semana-10`.
+La [presentación del producto](docs/presentacion.md) está publicada y es independiente del guion del expositor. El [estado de entrega](docs/entrega-semana-10.md) registra la comprobación de los tres roles y el bloqueo de acceso al portal de Azure. Las [notas de semana-10](docs/releases/semana-10.md) describen la versión académica; su etiqueta identifica el código entregado y no sustituye la auditoría final del curso. La regeneración del export desde Azure y la evaluación universitaria permanecen pendientes.
