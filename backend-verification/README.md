@@ -20,3 +20,13 @@ para enviar el mensaje cifrado al servicio push del navegador con VAPID.
 CI compara ambos archivos con el checkout del servidor y el generador de export
 actualiza las copias. No se ejecutan en el frontend ni contienen claves VAPID.
 La recepción real en Android está documentada en `docs/avisos-celular.md`.
+
+## Auditoría comercial
+
+`022_comprobantes_auditoria.sql` copia el original
+`database/academic/022_comprobantes_auditoria.sql` del backend fijado por
+`scripts/ci/backend-ref`. Define `academico.AuditoriaComercial` y los triggers
+que registran clientes, ventas y comprobantes dentro de su transacción.
+CI contrasta esta copia con el original, normalizando únicamente CRLF/LF.
+El generador de export actualiza también la copia. Este SQL es evidencia;
+no se ejecuta desde Angular ni modifica la base al publicar el frontend.

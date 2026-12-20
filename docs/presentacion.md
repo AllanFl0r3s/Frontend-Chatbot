@@ -1,5 +1,10 @@
 # Istmania: presentación del producto
 
+[Abrir la presentación y manual resumido en HTML](https://frontend-chatbot-alpha-six.vercel.app/presentacion.html).
+El archivo público `public/presentacion.html` contiene las ocho secciones,
+estilos e imágenes embebidos y el token de propiedad, sin dependencias externas.
+Las diapositivas siguientes se conservan como apoyo para la exposición.
+
 Demostración académica de Allan Mauricio Flores Javier. Recorrido de 8 a 10 minutos. Las capturas ilustran el entorno local y respuestas ficticias controladas; no acreditan una integración empresarial ni una prueba nueva de producción.
 
 [Abrir la aplicación](https://frontend-chatbot-alpha-six.vercel.app/login) · [Manual ilustrado](manual.md) · [Guion del expositor](guion-demostracion.md)
