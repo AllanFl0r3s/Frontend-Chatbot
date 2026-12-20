@@ -117,4 +117,4 @@ La [estrategia de pruebas](docs/pruebas.md) y las bitácoras distinguen validaci
 - [Bitácora de semana 8](docs/bitacora/semana-8.md).
 - [README histórico anterior](docs/historial/readme-anterior-2026-12-17.md).
 
-La bitácora de semana 10 conserva los pasos de publicación y verificación pendientes. El guion escrito no se declara como una presentación ya publicada y este avance no acredita la auditoría final del curso ni el release `semana-10`.
+La [presentación del producto](docs/presentacion.md) está publicada y es independiente del guion del expositor. El [estado de entrega](docs/entrega-semana-10.md) registra la comprobación de los tres roles y el bloqueo de acceso al portal de Azure. Las [notas de semana-10](docs/releases/semana-10.md) describen la versión académica; su etiqueta identifica el código entregado y no sustituye la auditoría final del curso. La regeneración del export desde Azure y la evaluación universitaria permanecen pendientes.

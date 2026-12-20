@@ -1,19 +1,22 @@
 # Semana 10: preparación de la demostración y documentación
 
-Iniciada el 16 de diciembre de 2026. Estado actualizado el 19/12: manual, README y presentación publicados en main; cierre de versión académica en preparación, con pendientes externos documentados.
+Iniciada el 16 de diciembre de 2026. Estado actualizado el 19/12: manual, README y presentación publicados en main; tres roles comprobados y cierre de versión académica documentado, con pendientes externos explícitos.
 
 Se revisó el manual anterior de 19 páginas y se elaboró una edición de demostración con las doce consultas, perfiles de vendedor/supervisor/administrador, registro de venta, descuento de inventario central, descarga y carga de comprobantes, métricas y PDF, ubicación opcional, avisos push, panel CSV y auditoría. La versión de repositorio está en [manual.md](../manual.md); el PDF se entrega como copia nueva y no reemplaza el original.
 
 Se preparó [un recorrido de cuatro pasos con URLs y guion](../guion-demostracion.md). El README enlaza los documentos actuales y distingue los registros ficticios de una integración empresarial pendiente. Se conservan los hechos y estados históricos de las entregas previas.
 
-## Pendientes para acreditar semana 10
+## Estado de entrega
 
-- Las tres cuentas publicadas se comprobaron el 19/12: administrador, vendedor S01 y supervisor S05. Las contraseñas se entregan por un canal privado.
-- Ensayar el recorrido en producción con las pantallas actualizadas y guardar evidencia de lo observado.
-- La presentación y el README ya se integraron en main mediante los PR #53 y #54, con comprobaciones aprobadas.
-- Verificar si el export existente cumple la exigencia del docente de base real: su fuente declarada es SQL CI aislado. Si exige la base desplegada, regenerarlo desde la réplica académica de Azure, sin usar datos de la empresa.
-- Publicar los documentos mediante commit y PR, completar CI y preparar el release o etiqueta semana-10 después de las verificaciones. No se creó ese release en este avance.
-- Realizar la auditoría final de la plataforma universitaria. No se promete una nota ni se acredita esa auditoría con pruebas locales.
+Las tres cuentas publicadas se comprobaron el 19/12: administrador, vendedor S01 y supervisor S05. Las contraseñas se entregan por un canal privado. La presentación y el README se integraron en main mediante los PR #53 y #54, con comprobaciones aprobadas. El cierre técnico incluye estas notas, el estado de entrega y la etiqueta semana-10 sobre una versión revisada; la existencia y el commit de la etiqueta se comprueban en GitHub.
+
+Pendientes para acreditar la entrega completa:
+
+- Regenerar el export desde la réplica académica de Azure cuando se recupere el acceso, si el docente exige la base desplegada. El export existente conserva su fuente declarada SQL CI aislado.
+- Adjuntar de forma privada la evidencia del rechazo de acceso y de la solicitud a soporte.
+- Realizar la auditoría final de la plataforma universitaria y responder sus preguntas. No se promete una nota ni se acredita esa auditoría con pruebas locales.
+
+Para la exposición se conserva el guion del recorrido y las capturas ilustrativas. La revisión de las tres cuentas no se declara como un nuevo ensayo completo de las doce opciones ni de todas las operaciones de escritura.
 
 Los requisitos de commits y días distintos deben comprobarse al publicar. No se alteran fechas ni se generan commits para simular actividad.
 
