@@ -3,7 +3,7 @@ LEARN-CAP-72EA885A
 
 Demostración académica de un asistente comercial para vendedores, supervisores y administradores. Reúne doce opciones de consulta y permite registrar clientes y ventas, controlar existencias de bodega central, adjuntar comprobantes y consultar métricas desde PC o celular.
 
-**[Abrir la aplicación](https://frontend-chatbot-alpha-six.vercel.app/login)** · **[Manual ilustrado](docs/manual.md)** · **[Recorrido guiado](docs/guion-demostracion.md)** · **[Presentación del producto](docs/presentacion.md)**
+**[Abrir la aplicación](https://frontend-chatbot-alpha-six.vercel.app/login)** · **[Manual ilustrado](docs/manual.md)** · **[Recorrido guiado](docs/guion-demostracion.md)** · **[Presentación del producto](docs/presentacion.md)** · **[Estado de entrega](docs/entrega-semana-10.md)**
 
 La aplicación utiliza una réplica con datos ficticios, sin validez comercial o fiscal. La integración con los sistemas y reglas reales de Istmania requiere validación empresarial y una prueba piloto.
 

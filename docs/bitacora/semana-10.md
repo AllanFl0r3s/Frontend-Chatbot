@@ -1,6 +1,6 @@
 # Semana 10: preparación de la demostración y documentación
 
-16 de diciembre de 2026. Estado: documentación preparada localmente; entrega final aún en preparación.
+Iniciada el 16 de diciembre de 2026. Estado actualizado el 19/12: manual, README y presentación publicados en main; cierre de versión académica en preparación, con pendientes externos documentados.
 
 Se revisó el manual anterior de 19 páginas y se elaboró una edición de demostración con las doce consultas, perfiles de vendedor/supervisor/administrador, registro de venta, descuento de inventario central, descarga y carga de comprobantes, métricas y PDF, ubicación opcional, avisos push, panel CSV y auditoría. La versión de repositorio está en [manual.md](../manual.md); el PDF se entrega como copia nueva y no reemplaza el original.
 
@@ -8,14 +8,24 @@ Se preparó [un recorrido de cuatro pasos con URLs y guion](../guion-demostracio
 
 ## Pendientes para acreditar semana 10
 
-- Confirmar y probar una cuenta publicada por cada rol; entregar credenciales por un canal privado.
+- Las tres cuentas publicadas se comprobaron el 19/12: administrador, vendedor S01 y supervisor S05. Las contraseñas se entregan por un canal privado.
 - Ensayar el recorrido en producción con las pantallas actualizadas y guardar evidencia de lo observado.
-- Integrar en main la presentación del producto preparada el 19/12 y enlazada desde el README.
+- La presentación y el README ya se integraron en main mediante los PR #53 y #54, con comprobaciones aprobadas.
 - Verificar si el export existente cumple la exigencia del docente de base real: su fuente declarada es SQL CI aislado. Si exige la base desplegada, regenerarlo desde la réplica académica de Azure, sin usar datos de la empresa.
 - Publicar los documentos mediante commit y PR, completar CI y preparar el release o etiqueta semana-10 después de las verificaciones. No se creó ese release en este avance.
 - Realizar la auditoría final de la plataforma universitaria. No se promete una nota ni se acredita esa auditoría con pruebas locales.
 
 Los requisitos de commits y días distintos deben comprobarse al publicar. No se alteran fechas ni se generan commits para simular actividad.
+
+## Cierre de la versión académica, 19/12/2026
+
+Se prepararon el [estado de entrega](../entrega-semana-10.md) y las [notas de semana-10](../releases/semana-10.md). Al iniciar esta revisión, main tenía 136 commits en 24 fechas distintas y 39 commits en los últimos diez días. El pipeline de main para 77b7126 estaba aprobado.
+
+Se verificaron en la aplicación publicada el acceso administrativo a usuarios y métricas de todas las rutas, el acceso del vendedor a métricas de S01 y el acceso del supervisor a métricas de S05. La navegación directa del vendedor a /users lo devolvió al chat; el intento del supervisor de abrir /sales/new lo devolvió a métricas. Su menú solo ofrecía chat y métricas. El responsable ingresó manualmente en cada cuenta. Las credenciales permanecen fuera del repositorio y no se modificaron roles, contraseñas ni rutas para forzar las pruebas.
+
+Se observó un rechazo de autorización al portal de Azure después del inicio de sesión. El responsable reportó el mismo problema desde otra computadora y una solicitud sin respuesta a soporte de Unitec. No se cambió la procedencia declarada del export CI ni se modificaron permisos de Azure.
+
+El backend respondió con estado de salud correcto después de sondeos iniciales sin respuesta en treinta segundos. Existen ejecuciones recientes fallidas del monitor externo y una alerta abierta; su diagnóstico continúa pendiente. Las consultas autenticadas de usuarios y métricas sí devolvieron datos en esta sesión. No se presenta esta revisión como una nueva ejecución de las doce opciones ni como auditoría universitaria aprobada.
 
 ## Manual ilustrado
 
