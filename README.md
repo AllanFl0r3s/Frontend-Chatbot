@@ -84,7 +84,7 @@ El [manual ilustrado por rol](docs/manual.md) explica cada procedimiento. El [gu
 
 Frontend Angular y TypeScript; API NestJS; bases SQL Server. Frontend en Vercel y backend en Render, con bases académicas en Azure SQL. Las pruebas utilizan bases CI independientes.
 
-El [export del curso](docs/db-export.json) contiene **35 tablas de negocio y 54 relaciones**. El [inventario técnico](docs/db-inventory.json) contiene 42 tablas y 56 relaciones. Los archivos declaran su fecha y procedencia: metadatos de SQL CI aislado, sin filas individuales. No se presentan como una exportación nueva de Azure.
+El [export del curso](docs/db-export.json) contiene **35 tablas de negocio y 54 relaciones**, consultadas en la base académica `DW_ISTMA` de Azure SQL el 19/12/2026 a las 20:13 de Honduras. Incluye nombres, columnas, índices, relaciones y cantidades aproximadas, sin filas individuales. Se conservan el [CSV original y la verificación de procedencia](docs/evidencias/semana-10/export-azure-2026-12-19.json), junto con una [consulta de solo lectura para repetir la extracción](scripts/export-azure-schema-readonly.sql). El [inventario técnico](docs/db-inventory.json), con 42 tablas y 56 relaciones de las dos bases CI, conserva su procedencia histórica y no representa una inspección nueva de CHATBOT en Azure.
 
 - [Arquitectura](docs/arquitectura.md) y [modelo de datos](docs/modelo-datos.md).
 - [Decisiones de arquitectura](docs/decisiones/001-separar-entorno-academico.md).
@@ -117,4 +117,4 @@ La [estrategia de pruebas](docs/pruebas.md) y las bitácoras distinguen validaci
 - [Bitácora de semana 8](docs/bitacora/semana-8.md).
 - [README histórico anterior](docs/historial/readme-anterior-2026-12-17.md).
 
-La [presentación del producto](docs/presentacion.md) está publicada y es independiente del guion del expositor. El [estado de entrega](docs/entrega-semana-10.md) registra la comprobación de los tres roles y el bloqueo de acceso al portal de Azure. Las [notas de semana-10](docs/releases/semana-10.md) describen la versión académica; su etiqueta identifica el código entregado y no sustituye la auditoría final del curso. La regeneración del export desde Azure y la evaluación universitaria permanecen pendientes.
+La [presentación del producto](docs/presentacion.md) está publicada y es independiente del guion del expositor. El [estado de entrega](docs/entrega-semana-10.md) registra la comprobación de los tres roles y la extracción del export desde Azure. Las [notas de semana-10](docs/releases/semana-10.md) describen la versión académica y esta actualización posterior de metadatos. La evaluación y auditoría de la plataforma universitaria siguen pendientes.

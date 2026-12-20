@@ -15,6 +15,8 @@ Se mejoró la presentación de las consultas comerciales y se separaron los impo
 
 ## Límites de esta versión
 
-El export incluido procede de SQL CI y lo declara expresamente. La regeneración desde Azure queda pendiente por un rechazo de acceso al portal. También sigue pendiente la auditoría universitaria. El monitor se recuperó y cerró su alerta durante la revisión del 19/12; los fallos anteriores quedan documentados en el estado de entrega.
+El export actualizado procede de DW_ISTMA en Azure SQL: 35 tablas y 54 relaciones, con cantidades aproximadas y sin filas individuales. El CSV original y la comprobación de procedencia están en docs/evidencias/semana-10/. La extracción se realizó después de publicar la etiqueta inicial semana-10; esa etiqueta conserva el cierre anterior y esta actualización se registra en los commits posteriores. El inventario técnico conserva su fuente CI.
+
+Sigue pendiente la auditoría universitaria. El monitor se recuperó y cerró su alerta durante la revisión del 19/12; los fallos anteriores quedan documentados en el estado de entrega.
 
 Las cotizaciones, cobros y agenda se consultan sobre registros preparados. Esta edición no incorpora formularios para crearlos o aprobarlos. La integración empresarial requiere fuentes autorizadas, reglas reales y un piloto. Esta publicación identifica una versión académica y no declara completada la evaluación del curso.
