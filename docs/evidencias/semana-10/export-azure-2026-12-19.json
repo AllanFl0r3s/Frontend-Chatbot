@@ -1,0 +1,18 @@
+{
+  "capturedAtUtc": "2026-12-20T02:13:54.1830515Z",
+  "localDate": "2026-12-19",
+  "timezone": "America/Tegucigalpa",
+  "inspectedServer": "sql-chatbot-allanflores-2026",
+  "inspectedDatabase": "DW_ISTMA",
+  "tableCount": 35,
+  "relationshipCount": 54,
+  "containsIndividualRows": false,
+  "rowCounts": "approximate sys.partitions metadata",
+  "csvParts": 16,
+  "csvEvidencePath": "evidencias/semana-10/azure-dw-metadata-2026-12-19.csv",
+  "csvSha256": "1c0442fb032d99887174324c2dd90d5f566140b30222b11a71ed3b41531168b8",
+  "exportSha256": "ab365e69051b8bb3492c05ddb6a647e6098927bce43e23bcc0c2b4bb4b68794c",
+  "previousCiExport": "db-export-ci-2026-12-15.json",
+  "operations": "SELECT de catalogos sys; sin INSERT, UPDATE, DELETE ni cambios de esquema o permisos",
+  "validation": "JSON completo reconstruido; PK presentes y 54 referencias verificadas contra sus columnas de destino"
+}

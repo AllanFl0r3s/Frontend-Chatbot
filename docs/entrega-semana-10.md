@@ -27,9 +27,11 @@ Las tres cuentas se comprobaron con inicio manual del responsable el 19/12/2026:
 
 ## Procedencia de la base exportada
 
-[db-export.json](db-export.json) contiene metadatos de SQL Server CI, con datos ficticios y sin filas individuales. Su campo `source.environment` identifica `isolated-local-fixture`. No se declara como una nueva exportación de Azure.
+[db-export.json](db-export.json) contiene metadatos de la base académica `DW_ISTMA` del servidor Azure SQL `sql-chatbot-allanflores-2026`. Su campo `source.environment` identifica `azure-academic-database`. La extracción terminó el 19/12/2026 a las 20:13:54 de Honduras (20/12 a las 02:13:54 UTC): 35 tablas, 54 relaciones y sus cantidades aproximadas. No incluye filas individuales ni contraseñas.
 
-El 19/12/2026 se observó en Microsoft el mensaje de inicio de sesión correcto con acceso al recurso rechazado. El responsable informó que probó en otra computadora y solicitó ayuda a soporte de Unitec sin recibir respuesta. La causa exacta y la autorización requerida siguen sin determinarse. No se modificaron permisos ni recursos de Azure. El bloqueo del portal no equivale a una caída de las bases: la aplicación devolvió usuarios y métricas autenticadas durante esta revisión.
+Durante la primera revisión del 19/12 se observó un rechazo de acceso al portal y el responsable informó que había solicitado apoyo a soporte. Posteriormente recuperó el acceso y conectó manualmente el editor SQL. Se confirmó `DB_NAME() = DW_ISTMA` antes de consultar los catálogos del sistema. No se modificaron permisos, tablas ni datos para realizar la extracción; no se atribuye una causa no comprobada al rechazo anterior.
+
+Se conservan el [CSV original](evidencias/semana-10/azure-dw-metadata-2026-12-19.csv), la [verificación de procedencia](evidencias/semana-10/export-azure-2026-12-19.json) y el [export CI anterior](evidencias/semana-10/db-export-ci-2026-12-15.json). Los 16 fragmentos del CSV se reconstruyeron en orden y se comprobaron todas las referencias de columnas. El inventario técnico de las dos bases sigue identificado como CI; esta extracción de Azure abarca DW_ISTMA.
 
 ## Revisión de actividad y funcionamiento
 
@@ -41,7 +43,6 @@ En la revisión pública de esta noche, el frontend respondió correctamente y `
 
 ## Pendientes externos
 
-- Recuperar el acceso al recurso de Azure y regenerar el export desde la base académica desplegada, si así lo exige el docente.
-- Conservar y entregar de forma privada la evidencia del error de Azure y de la solicitud a soporte.
 - Completar en la plataforma del curso la auditoría Fase 0 y las respuestas sobre el producto.
-- Presentar al docente los pendientes documentados para que determine su aceptación. La etiqueta de versión no acredita por sí sola el cumplimiento total ni una calificación.
+- Entregar al docente las credenciales de las cuentas de demostración por un canal privado.
+- Presentar la documentación y las evidencias para su evaluación. La etiqueta de versión no acredita por sí sola el cumplimiento total ni una calificación.

@@ -12,13 +12,20 @@ Las tres cuentas publicadas se comprobaron el 19/12: administrador, vendedor S01
 
 Pendientes para acreditar la entrega completa:
 
-- Regenerar el export desde la réplica académica de Azure cuando se recupere el acceso, si el docente exige la base desplegada. El export existente conserva su fuente declarada SQL CI aislado.
-- Adjuntar de forma privada la evidencia del rechazo de acceso y de la solicitud a soporte.
 - Realizar la auditoría final de la plataforma universitaria y responder sus preguntas. No se promete una nota ni se acredita esa auditoría con pruebas locales.
+- Entregar las credenciales de demostración al docente por un canal privado.
 
 Para la exposición se conserva el guion del recorrido y las capturas ilustrativas. La revisión de las tres cuentas no se declara como un nuevo ensayo completo de las doce opciones ni de todas las operaciones de escritura.
 
 Los requisitos de commits y días distintos deben comprobarse al publicar. No se alteran fechas ni se generan commits para simular actividad.
+
+## Export desde Azure, 19/12/2026
+
+Después de publicar la etiqueta inicial semana-10, el responsable recuperó el acceso al portal y conectó manualmente el editor SQL de DW_ISTMA. Se confirmó el nombre de la base mediante SELECT DB_NAME(). La consulta de los catálogos sys terminó correctamente a las 20:13:54 de Honduras y produjo un CSV con 16 fragmentos ordenados. No se ejecutaron operaciones de escritura ni se consultaron filas individuales.
+
+Se generó docs/db-export.json desde ese resultado: 35 tablas del esquema academico, 54 relaciones, claves primarias, columnas, índices y cantidades aproximadas. Se validaron todas las referencias y pasaron las cinco comprobaciones existentes de configuración y formato de export. El CSV original, su huella y el export CI anterior se conservan en docs/evidencias/semana-10/. La verificación del control de acceso corresponde al backend fijado e408308 y coincide con el archivo de ese repositorio, sin cambios pendientes en src o database.
+
+Se actualizaron README, estado de entrega y notas para retirar el bloqueo de Azure de los pendientes actuales. El inventario técnico db-inventory.json sigue siendo el inventario CI de dos bases; no se renombra como una inspección de CHATBOT en Azure. La etiqueta inicial semana-10 conserva su commit anterior a esta extracción.
 
 ## Cierre de la versión académica, 19/12/2026
 

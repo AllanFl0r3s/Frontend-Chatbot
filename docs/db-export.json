@@ -1,5 +1,5 @@
 {
-  "generado_at": "2026-12-15T02:03:55.2776249Z",
+  "generado_at": "2026-12-20T02:13:54.1830515Z",
   "motor": "sqlserver",
   "tablas": [
     {
@@ -39,8 +39,8 @@
         }
       ],
       "indices": [
-        "PK__AgendaVi__3214EC07C7564094",
-        "UQ__AgendaVi__42C8280D18A7657C"
+        "PK__AgendaVi__3214EC07DF8349B2",
+        "UQ__AgendaVi__42C8280D66071B08"
       ],
       "relaciones": [
         {
@@ -57,7 +57,7 @@
     {
       "nombre": "AuditoriaComercial",
       "esquema": "academico",
-      "filas": 21,
+      "filas": 19,
       "columnas": [
         {
           "nombre": "Id",
@@ -104,7 +104,7 @@
       ],
       "indices": [
         "IX_AuditoriaComercial_Fecha",
-        "PK__Auditori__3214EC07FFDB82F8"
+        "PK__Auditori__3214EC076B186127"
       ],
       "relaciones": [
         {
@@ -154,7 +154,7 @@
     {
       "nombre": "CarteraDocumentos",
       "esquema": "academico",
-      "filas": 70,
+      "filas": 120,
       "columnas": [
         {
           "nombre": "Numero",
@@ -194,7 +194,7 @@
         }
       ],
       "indices": [
-        "PK__CarteraD__7E532BC7081C67A5"
+        "PK__CarteraD__7E532BC7332CBF16"
       ],
       "relaciones": [
         {
@@ -238,7 +238,7 @@
     {
       "nombre": "ClienteAlta",
       "esquema": "academico",
-      "filas": 0,
+      "filas": 3,
       "columnas": [
         {
           "nombre": "ClienteId",
@@ -302,8 +302,8 @@
         }
       ],
       "indices": [
-        "PK__ClienteA__71ABD0875893B131",
-        "UQ__ClienteA__76719A89A5FB622E"
+        "PK__ClienteA__71ABD08716ED3EAF",
+        "UQ__ClienteA__76719A89325F6E20"
       ],
       "relaciones": [
         {
@@ -320,7 +320,7 @@
     {
       "nombre": "ClienteRuta",
       "esquema": "academico",
-      "filas": 61,
+      "filas": 64,
       "columnas": [
         {
           "nombre": "ClienteId",
@@ -366,7 +366,7 @@
     {
       "nombre": "Clientes",
       "esquema": "academico",
-      "filas": 51,
+      "filas": 55,
       "columnas": [
         {
           "nombre": "Id",
@@ -425,7 +425,7 @@
         }
       ],
       "indices": [
-        "PK__CobroApl__2B672208541B4B42"
+        "PK__CobroApl__2B6722081BB80A08"
       ],
       "relaciones": [
         {
@@ -501,7 +501,7 @@
       ],
       "indices": [
         "IX_Cobros_RutaFecha",
-        "PK__Cobros__7E532BC7938A0BEA"
+        "PK__Cobros__7E532BC72026956A"
       ],
       "relaciones": [
         {
@@ -522,7 +522,7 @@
     {
       "nombre": "ComprobantesVenta",
       "esquema": "academico",
-      "filas": 0,
+      "filas": 7,
       "columnas": [
         {
           "nombre": "Id",
@@ -568,8 +568,8 @@
         }
       ],
       "indices": [
-        "PK__Comproba__3214EC078D899E0E",
-        "UQ__Comproba__5B4150AD6057E90F"
+        "PK__Comproba__3214EC074FEE3BD2",
+        "UQ__Comproba__5B4150AD09F3E8F1"
       ],
       "relaciones": [
         {
@@ -602,7 +602,7 @@
         }
       ],
       "indices": [
-        "PK__Configur__3214EC07EB35FBD5"
+        "PK__Configur__3214EC07B516ABA1"
       ],
       "relaciones": [
         {
@@ -667,7 +667,7 @@
         }
       ],
       "indices": [
-        "PK__Cotizaci__728AB1CAE89EE187"
+        "PK__Cotizaci__728AB1CABE4E104B"
       ],
       "relaciones": [
         {
@@ -753,7 +753,7 @@
       ],
       "indices": [
         "IX_Cotizaciones_RutaCliente",
-        "PK__Cotizaci__7E532BC7D24B3CCB"
+        "PK__Cotizaci__7E532BC739594A44"
       ],
       "relaciones": [
         {
@@ -778,7 +778,7 @@
     {
       "nombre": "ErroresOperacion",
       "esquema": "academico",
-      "filas": 4,
+      "filas": 3,
       "columnas": [
         {
           "nombre": "Id",
@@ -824,7 +824,7 @@
         }
       ],
       "indices": [
-        "PK__ErroresO__3214EC0726D7D0CD",
+        "PK__ErroresO__3214EC0763360661",
         "UQ_ErroresOperacion"
       ],
       "relaciones": [],
@@ -892,7 +892,7 @@
     {
       "nombre": "NotasCredito",
       "esquema": "academico",
-      "filas": 3,
+      "filas": 13,
       "columnas": [
         {
           "nombre": "Id",
@@ -932,8 +932,8 @@
         }
       ],
       "indices": [
-        "PK__NotasCre__3214EC071DF8DD7E",
-        "UQ__NotasCre__7E532BC6CDEC875E"
+        "PK__NotasCre__3214EC0759BE174C",
+        "UQ__NotasCre__7E532BC6D008AC3B"
       ],
       "relaciones": [
         {
@@ -946,7 +946,7 @@
     {
       "nombre": "NotificacionesVenta",
       "esquema": "academico",
-      "filas": 0,
+      "filas": 3,
       "columnas": [
         {
           "nombre": "Id",
@@ -1023,8 +1023,8 @@
       ],
       "indices": [
         "IX_NotificacionesVenta_Cola",
-        "PK__Notifica__3214EC07153ED8C5",
-        "UQ__Notifica__5B4150ADA58BFE69"
+        "PK__Notifica__3214EC07E11A7B09",
+        "UQ__Notifica__5B4150AD4F77E2F4"
       ],
       "relaciones": [
         {
@@ -1037,7 +1037,7 @@
     {
       "nombre": "PedidoDetalle",
       "esquema": "academico",
-      "filas": 3,
+      "filas": 303,
       "columnas": [
         {
           "nombre": "PedidoId",
@@ -1059,7 +1059,7 @@
         }
       ],
       "indices": [
-        "PK__PedidoDe__23F91EDAE43D60FA"
+        "PK__PedidoDe__23F91EDA366E5F38"
       ],
       "relaciones": [
         {
@@ -1076,7 +1076,7 @@
     {
       "nombre": "Pedidos",
       "esquema": "academico",
-      "filas": 2,
+      "filas": 52,
       "columnas": [
         {
           "nombre": "Id",
@@ -1104,8 +1104,8 @@
         }
       ],
       "indices": [
-        "PK__Pedidos__3214EC0718F813D0",
-        "UQ__Pedidos__7E532BC604875DFF"
+        "PK__Pedidos__3214EC07DB6F7736",
+        "UQ__Pedidos__7E532BC67A15D402"
       ],
       "relaciones": [
         {
@@ -1243,8 +1243,8 @@
         }
       ],
       "indices": [
-        "PK__Promocio__3214EC079257E843",
-        "UQ__Promocio__A430AEA2DD42A7C4"
+        "PK__Promocio__3214EC077EA7A4A2",
+        "UQ__Promocio__A430AEA2A725BDF6"
       ],
       "relaciones": [
         {
@@ -1257,7 +1257,7 @@
     {
       "nombre": "Proyecciones",
       "esquema": "academico",
-      "filas": 7,
+      "filas": 67,
       "columnas": [
         {
           "nombre": "Id",
@@ -1303,8 +1303,8 @@
         }
       ],
       "indices": [
-        "PK__Proyecci__3214EC0702D98F14",
-        "UQ__Proyecci__FBC472E22919E332"
+        "PK__Proyecci__3214EC07295C7256",
+        "UQ__Proyecci__FBC472E2989E7864"
       ],
       "relaciones": [
         {
@@ -1321,7 +1321,7 @@
     {
       "nombre": "PushAvisos",
       "esquema": "academico",
-      "filas": 0,
+      "filas": 3,
       "columnas": [
         {
           "nombre": "Id",
@@ -1404,7 +1404,7 @@
       ],
       "indices": [
         "IX_PushAvisos_Cola",
-        "PK__PushAvis__3214EC07549FC39F",
+        "PK__PushAvis__3214EC0781C66B58",
         "UQ_PushAvisos_Venta"
       ],
       "relaciones": [
@@ -1422,7 +1422,7 @@
     {
       "nombre": "PushDispositivos",
       "esquema": "academico",
-      "filas": 0,
+      "filas": 1,
       "columnas": [
         {
           "nombre": "Id",
@@ -1493,8 +1493,8 @@
       ],
       "indices": [
         "IX_PushDispositivos_Usuario",
-        "PK__PushDisp__3214EC07CEA031B0",
-        "UQ__PushDisp__36D304CFF1A8965E"
+        "PK__PushDisp__3214EC079327D40C",
+        "UQ__PushDisp__36D304CF0A4A1F6D"
       ],
       "relaciones": [],
       "politicas_rls": []
@@ -1572,8 +1572,8 @@
         }
       ],
       "indices": [
-        "PK__ReglasDe__3214EC070E158E7C",
-        "UQ__ReglasDe__0FC9C4D8846686C1"
+        "PK__ReglasDe__3214EC079E051B6D",
+        "UQ__ReglasDe__0FC9C4D8DF220773"
       ],
       "relaciones": [
         {
@@ -1639,7 +1639,7 @@
       ],
       "indices": [
         "IX_Resultado_RutaFecha",
-        "PK__Resultad__3214EC07A616097C",
+        "PK__Resultad__3214EC07AF9932E1",
         "UX_Resultado_Agenda"
       ],
       "relaciones": [
@@ -1730,7 +1730,7 @@
         }
       ],
       "indices": [
-        "PK__RutaTerr__7B61998ED03418FD"
+        "PK__RutaTerr__7B61998EB48D8858"
       ],
       "relaciones": [
         {
@@ -1743,7 +1743,7 @@
     {
       "nombre": "VendedorClientes",
       "esquema": "academico",
-      "filas": 50,
+      "filas": 53,
       "columnas": [
         {
           "nombre": "ClienteId",
@@ -1771,7 +1771,7 @@
         }
       ],
       "indices": [
-        "PK__Vendedor__71ABD0873C5E537B"
+        "PK__Vendedor__71ABD087741EB98B"
       ],
       "relaciones": [
         {
@@ -1814,8 +1814,8 @@
         }
       ],
       "indices": [
-        "PK__Vendedor__3214EC07EC4B6670",
-        "UQ__Vendedor__06370DAC30C6772A"
+        "PK__Vendedor__3214EC0784D662FF",
+        "UQ__Vendedor__06370DAC265172BE"
       ],
       "relaciones": [],
       "politicas_rls": []
@@ -1823,7 +1823,7 @@
     {
       "nombre": "VentaInventario",
       "esquema": "academico",
-      "filas": 0,
+      "filas": 4,
       "columnas": [
         {
           "nombre": "VentaId",
@@ -1870,7 +1870,7 @@
       ],
       "indices": [
         "IX_VentaInventario_Existencia",
-        "PK__VentaInv__5B4150AC7D126FEE"
+        "PK__VentaInv__5B4150AC9791F809"
       ],
       "relaciones": [
         {
@@ -1887,7 +1887,7 @@
     {
       "nombre": "VentaRegistro",
       "esquema": "academico",
-      "filas": 0,
+      "filas": 11,
       "columnas": [
         {
           "nombre": "VentaId",
@@ -1921,8 +1921,8 @@
         }
       ],
       "indices": [
-        "PK__VentaReg__5B4150AC335DD0CD",
-        "UQ__VentaReg__76719A898E35D122"
+        "PK__VentaReg__5B4150AC49BD45AB",
+        "UQ__VentaReg__76719A896A7F1F46"
       ],
       "relaciones": [
         {
@@ -1939,7 +1939,7 @@
     {
       "nombre": "Ventas",
       "esquema": "academico",
-      "filas": 19,
+      "filas": 329,
       "columnas": [
         {
           "nombre": "Id",
@@ -2003,7 +2003,7 @@
         }
       ],
       "indices": [
-        "PK__Ventas__3214EC077E12B483"
+        "PK__Ventas__3214EC07D5AD0694"
       ],
       "relaciones": [
         {
@@ -2024,7 +2024,7 @@
     {
       "nombre": "Visitas",
       "esquema": "academico",
-      "filas": 38,
+      "filas": 68,
       "columnas": [
         {
           "nombre": "Id",
@@ -2091,14 +2091,21 @@
   "verificacion_repositorio": "https://github.com/AllanFl0r3s/ChatbotBackendLocal",
   "verificacion_origen": "src/route-access/route-access.service.ts",
   "source": {
-    "environment": "isolated-local-fixture",
-    "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
+    "environment": "azure-academic-database",
+    "description": "Metadatos consultados en DW_ISTMA de Azure SQL mediante el editor del portal. Base academica con datos ficticios. Sin filas individuales; solo cantidades aproximadas de sys.partitions.",
+    "inspectedDatabase": "DW_ISTMA",
+    "inspectedServer": "sql-chatbot-allanflores-2026",
+    "acquisition": "Azure SQL query editor; resultado CSV dividido en fragmentos ordenados",
+    "evidencePath": "evidencias/semana-10/azure-dw-metadata-2026-12-19.csv",
+    "evidenceSha256": "1c0442fb032d99887174324c2dd90d5f566140b30222b11a71ed3b41531168b8",
+    "queryReference": "scripts/export-azure-schema-readonly.sql",
     "backendCommit": "e40830863d3b1526d0191ab411ab257d876cb94a",
     "containsRows": false,
     "universityFormatVerified": true,
     "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
     "serverControlUncommitted": false,
     "backendWorktreeUncommitted": false,
-    "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f"
+    "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f",
+    "scope": "Solo DW_ISTMA. El inventario tecnico db-inventory.json conserva su procedencia CI y no se presenta como nueva inspeccion de CHATBOT en Azure."
   }
 }

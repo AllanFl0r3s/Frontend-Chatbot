@@ -1,0 +1,2104 @@
+{
+  "generado_at": "2026-12-15T02:03:55.2776249Z",
+  "motor": "sqlserver",
+  "tablas": [
+    {
+      "nombre": "AgendaVisitas",
+      "esquema": "academico",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__AgendaVi__3214EC07C7564094",
+        "UQ__AgendaVi__42C8280D18A7657C"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "AuditoriaComercial",
+      "esquema": "academico",
+      "filas": 21,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Accion",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Registro",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Detalle",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "FechaUTC",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_AuditoriaComercial_Fecha",
+        "PK__Auditori__3214EC07FFDB82F8"
+      ],
+      "relaciones": [
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Bodegas",
+      "esquema": "academico",
+      "filas": 2,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Codigo",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Nombre",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activa",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK_Academico_Bodegas",
+        "UQ_Academico_Bodegas_Codigo"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "CarteraDocumentos",
+      "esquema": "academico",
+      "filas": 70,
+      "columnas": [
+        {
+          "nombre": "Numero",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Emision",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Vencimiento",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Monto",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Pagado",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__CarteraD__7E532BC7081C67A5"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Categorias",
+      "esquema": "academico",
+      "filas": 3,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Nombre",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activa",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK_Academico_Categorias",
+        "UQ_Academico_Categorias_Nombre"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ClienteAlta",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Zona",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Solicitud",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Latitud",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Longitud",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "PrecisionMetros",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "UbicacionGuardadaEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "PK__ClienteA__71ABD0875893B131",
+        "UQ__ClienteA__76719A89A5FB622E"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ClienteRuta",
+      "esquema": "academico",
+      "filas": 61,
+      "columnas": [
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Desde",
+          "tipo": "date",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Hasta",
+          "tipo": "date",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "IX_Academico_ClienteRuta_Ruta",
+        "PK_Academico_ClienteRuta"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Clientes",
+      "esquema": "academico",
+      "filas": 51,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Codigo",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Nombre",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activo",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK_Academico_Clientes",
+        "UQ_Academico_Clientes_Codigo"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "CobroAplicaciones",
+      "esquema": "academico",
+      "filas": 20,
+      "columnas": [
+        {
+          "nombre": "Recibo",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Factura",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Monto",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__CobroApl__2B672208541B4B42"
+      ],
+      "relaciones": [
+        {
+          "columna": "Factura",
+          "referencia": "CarteraDocumentos.Numero"
+        },
+        {
+          "columna": "Recibo",
+          "referencia": "Cobros.Numero"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Cobros",
+      "esquema": "academico",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "Numero",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VendedorId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Monto",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Metodo",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Referencia",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_Cobros_RutaFecha",
+        "PK__Cobros__7E532BC7938A0BEA"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VendedorId",
+          "referencia": "Vendedores.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ComprobantesVenta",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "uniqueidentifier",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Contenido",
+          "tipo": "varbinary",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Huella",
+          "tipo": "binary",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "FechaUTC",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Comproba__3214EC078D899E0E",
+        "UQ__Comproba__5B4150AD6057E90F"
+      ],
+      "relaciones": [
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ConfiguracionInventarioVenta",
+      "esquema": "academico",
+      "filas": 1,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "tinyint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "BodegaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Configur__3214EC07EB35FBD5"
+      ],
+      "relaciones": [
+        {
+          "columna": "BodegaId",
+          "referencia": "Bodegas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "CotizacionDetalle",
+      "esquema": "academico",
+      "filas": 20,
+      "columnas": [
+        {
+          "nombre": "Cotizacion",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Unidad",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PrecioUnitario",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "DescuentoSolicitado",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "DescuentoAprobado",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "PromocionId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "PK__Cotizaci__728AB1CAE89EE187"
+      ],
+      "relaciones": [
+        {
+          "columna": "Cotizacion",
+          "referencia": "Cotizaciones.Numero"
+        },
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        },
+        {
+          "columna": "PromocionId",
+          "referencia": "Promociones.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Cotizaciones",
+      "esquema": "academico",
+      "filas": 20,
+      "columnas": [
+        {
+          "nombre": "Numero",
+          "tipo": "nvarchar",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VendedorId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VigenteHasta",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PedidoId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "AprobadoPor",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_Cotizaciones_RutaCliente",
+        "PK__Cotizaci__7E532BC7D24B3CCB"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "PedidoId",
+          "referencia": "Pedidos.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VendedorId",
+          "referencia": "Vendedores.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ErroresOperacion",
+      "esquema": "academico",
+      "filas": 4,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "bigint",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "DiaUTC",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Origen",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Ruta",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PrimeroUTC",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UltimoUTC",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__ErroresO__3214EC0726D7D0CD",
+        "UQ_ErroresOperacion"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Existencias",
+      "esquema": "academico",
+      "filas": 12,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "BodegaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Minimo",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_Academico_Existencias_Bodega",
+        "PK_Academico_Existencias",
+        "UQ_Academico_Existencias_ProductoBodega"
+      ],
+      "relaciones": [
+        {
+          "columna": "BodegaId",
+          "referencia": "Bodegas.Id"
+        },
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "NotasCredito",
+      "esquema": "academico",
+      "filas": 3,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Numero",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Total",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__NotasCre__3214EC071DF8DD7E",
+        "UQ__NotasCre__7E532BC6CDEC875E"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "NotificacionesVenta",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "uniqueidentifier",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Mes",
+          "tipo": "char",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Intentos",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "SiguienteIntentoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "LeaseToken",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "LeaseHasta",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "UltimoCodigo",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "EnviadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "IX_NotificacionesVenta_Cola",
+        "PK__Notifica__3214EC07153ED8C5",
+        "UQ__Notifica__5B4150ADA58BFE69"
+      ],
+      "relaciones": [
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "PedidoDetalle",
+      "esquema": "academico",
+      "filas": 3,
+      "columnas": [
+        {
+          "nombre": "PedidoId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__PedidoDe__23F91EDAE43D60FA"
+      ],
+      "relaciones": [
+        {
+          "columna": "PedidoId",
+          "referencia": "Pedidos.Id"
+        },
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Pedidos",
+      "esquema": "academico",
+      "filas": 2,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Numero",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Pedidos__3214EC0718F813D0",
+        "UQ__Pedidos__7E532BC604875DFF"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Productos",
+      "esquema": "academico",
+      "filas": 6,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "CategoriaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "SKU",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Nombre",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "PrecioBase",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activo",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_Academico_Productos_Categoria",
+        "PK_Academico_Productos",
+        "UQ_Academico_Productos_SKU"
+      ],
+      "relaciones": [
+        {
+          "columna": "CategoriaId",
+          "referencia": "Categorias.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Promociones",
+      "esquema": "academico",
+      "filas": 6,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Desde",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Hasta",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activa",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "BuyQuantity",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "BuyUnit",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "BonusQuantity",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "BonusUnit",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "PK__Promocio__3214EC079257E843",
+        "UQ__Promocio__A430AEA2DD42A7C4"
+      ],
+      "relaciones": [
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Proyecciones",
+      "esquema": "academico",
+      "filas": 7,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VendedorId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Zona",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Mes",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Anio",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Cajas",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Proyecci__3214EC0702D98F14",
+        "UQ__Proyecci__FBC472E22919E332"
+      ],
+      "relaciones": [
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        },
+        {
+          "columna": "VendedorId",
+          "referencia": "Vendedores.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "PushAvisos",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "uniqueidentifier",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "DispositivoId",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Mes",
+          "tipo": "char",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Tipo",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Estado",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Intentos",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "SiguienteIntento",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Lease",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "LeaseHasta",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "UltimoCodigo",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_PushAvisos_Cola",
+        "PK__PushAvis__3214EC07549FC39F",
+        "UQ_PushAvisos_Venta"
+      ],
+      "relaciones": [
+        {
+          "columna": "DispositivoId",
+          "referencia": "PushDispositivos.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "PushDispositivos",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "uniqueidentifier",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Sesion",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Expira",
+          "tipo": "bigint",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Credencial",
+          "tipo": "char",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Endpoint",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "EndpointHash",
+          "tipo": "binary",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "P256dh",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Auth",
+          "tipo": "varchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activo",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_PushDispositivos_Usuario",
+        "PK__PushDisp__3214EC07CEA031B0",
+        "UQ__PushDisp__36D304CFF1A8965E"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ReglasDescuento",
+      "esquema": "academico",
+      "filas": 12,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CantidadMinima",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "HistorialMinimo",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PorcentajeMaximo",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PermitePromocion",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Desde",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Hasta",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Descripcion",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activa",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__ReglasDe__3214EC070E158E7C",
+        "UQ__ReglasDe__0FC9C4D8846686C1"
+      ],
+      "relaciones": [
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "ResultadosVisita",
+      "esquema": "academico",
+      "filas": 5,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "AgendaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "FechaHora",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "MotivoNoVenta",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "ActualizadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_Resultado_RutaFecha",
+        "PK__Resultad__3214EC07A616097C",
+        "UX_Resultado_Agenda"
+      ],
+      "relaciones": [
+        {
+          "columna": "AgendaId",
+          "referencia": "AgendaVisitas.Id"
+        },
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Rutas",
+      "esquema": "academico",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Codigo",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Nombre",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Activa",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK_Academico_Rutas",
+        "UQ_Academico_Rutas_Codigo"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "RutaTerritorio",
+      "esquema": "academico",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Municipio",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Departamento",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Zona",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__RutaTerr__7B61998ED03418FD"
+      ],
+      "relaciones": [
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "VendedorClientes",
+      "esquema": "academico",
+      "filas": 50,
+      "columnas": [
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "VendedorId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Desde",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Vendedor__71ABD0873C5E537B"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VendedorId",
+          "referencia": "Vendedores.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Vendedores",
+      "esquema": "academico",
+      "filas": 10,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "Codigo",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Nombre",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Vendedor__3214EC07EC4B6670",
+        "UQ__Vendedor__06370DAC30C6772A"
+      ],
+      "relaciones": [],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "VentaInventario",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ExistenciaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Antes",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Despues",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Minimo",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "IX_VentaInventario_Existencia",
+        "PK__VentaInv__5B4150AC7D126FEE"
+      ],
+      "relaciones": [
+        {
+          "columna": "ExistenciaId",
+          "referencia": "Existencias.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "VentaRegistro",
+      "esquema": "academico",
+      "filas": 0,
+      "columnas": [
+        {
+          "nombre": "VentaId",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "UsuarioId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Solicitud",
+          "tipo": "uniqueidentifier",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CreadoEn",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__VentaReg__5B4150AC335DD0CD",
+        "UQ__VentaReg__76719A898E35D122"
+      ],
+      "relaciones": [
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        },
+        {
+          "columna": "VentaId",
+          "referencia": "Ventas.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Ventas",
+      "esquema": "academico",
+      "filas": 19,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ProductoId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "VendedorId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Fecha",
+          "tipo": "date",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Cantidad",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "PrecioUnitario",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "Impuesto",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "DescuentoNormal",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "DescuentoEspecial",
+          "tipo": "decimal",
+          "pk": false,
+          "nulo": false
+        }
+      ],
+      "indices": [
+        "PK__Ventas__3214EC077E12B483"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "ProductoId",
+          "referencia": "Productos.Id"
+        },
+        {
+          "columna": "VendedorId",
+          "referencia": "Vendedores.Id"
+        }
+      ],
+      "politicas_rls": []
+    },
+    {
+      "nombre": "Visitas",
+      "esquema": "academico",
+      "filas": 38,
+      "columnas": [
+        {
+          "nombre": "Id",
+          "tipo": "int",
+          "pk": true,
+          "nulo": false
+        },
+        {
+          "nombre": "ClienteId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "RutaId",
+          "tipo": "int",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "FechaHora",
+          "tipo": "datetime2",
+          "pk": false,
+          "nulo": false
+        },
+        {
+          "nombre": "CodigoRevision",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "EnRuta",
+          "tipo": "bit",
+          "pk": false,
+          "nulo": true
+        },
+        {
+          "nombre": "Comentario",
+          "tipo": "nvarchar",
+          "pk": false,
+          "nulo": true
+        }
+      ],
+      "indices": [
+        "IX_Academico_Visitas_RutaFechaCliente",
+        "PK_Academico_Visitas"
+      ],
+      "relaciones": [
+        {
+          "columna": "ClienteId",
+          "referencia": "Clientes.Id"
+        },
+        {
+          "columna": "RutaId",
+          "referencia": "Rutas.Id"
+        }
+      ],
+      "politicas_rls": []
+    }
+  ],
+  "control_acceso": "servidor",
+  "verificacion_path": "backend-verification/route-access.service.ts",
+  "verificacion_repositorio": "https://github.com/AllanFl0r3s/ChatbotBackendLocal",
+  "verificacion_origen": "src/route-access/route-access.service.ts",
+  "source": {
+    "environment": "isolated-local-fixture",
+    "description": "Metadatos reales de las bases CI creadas con las migraciones del repositorio. Sin filas individuales; solo cantidades aproximadas. No es una inspeccion de Azure.",
+    "backendCommit": "e40830863d3b1526d0191ab411ab257d876cb94a",
+    "containsRows": false,
+    "universityFormatVerified": true,
+    "formatReference": "https://josuealeman.com/apps/learning/courses/proyecto-graduacion-1/modulo-3/#reto-final",
+    "serverControlUncommitted": false,
+    "backendWorktreeUncommitted": false,
+    "serverControlSha256": "78cda5906e78cf34668fa39dc59bff41005791beb6870962620d5d3d1094f75f"
+  }
+}
